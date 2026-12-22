@@ -72,6 +72,17 @@
         <input type="range" id="budget" min="10" max="120" step="1" value="40" aria-label="Monthly budget">
         <div class="range-ends"><span>$10</span><span>$120</span></div>
       </div>
+      <div class="pref">
+        <span class="lbl" id="prefLabel" style="margin:0"></span>
+        <div class="filters" id="prefs" role="group"></div>
+        <p class="muted small" id="prefHint"></p>
+      </div>
+      <details class="keepbox" id="keepbox">
+        <summary><span id="keepSummaryTxt"></span> <span class="tag em" id="keepCount"></span></summary>
+        <p class="muted small" id="keepHint"></p>
+        <div class="kchips" id="keepChips"></div>
+        <div class="actions keep-actions"><button class="btn" id="keepAllBtn" type="button"></button><button class="btn" id="syncAudit" type="button"></button><button class="btn" id="clearKeep" type="button"></button></div>
+      </details>
       <div class="rec-out" id="recOut" aria-live="polite"></div>
     </div>
   </div>
@@ -406,7 +417,7 @@ const USAGE_TEXT = {
 let LANG = "en", BILLING = "monthly", SEL = {}, SHORTS = 12, VOICE = 20, QUERY = "", CAT = "all";
 const EXAMPLE = { chatgpt: "plus", google: "pro", runway: "standard", elevenlabs: "starter", descript: "hobbyist", midjourney: "basic", make: "core", n8n: "starter" };
 const t = (k) => I18N[LANG][k];
-const L = (id) => { const x = toolById(id); const pn = planOf(id, SEL[id]).name; return (x.id === "google") ? "Google " + pn : (pn.startsWith(x.name) ? pn : x.name + " " + pn); };
+const L = (id) => { const x = toolById(id); const pn = planOf(id, SEL[id] != null ? SEL[id] : KEEP[id]).name; return (x.id === "google") ? "Google " + pn : (pn.startsWith(x.name) ? pn : x.name + " " + pn); };
 function P0(id){ return priceOf(id, SEL[id], BILLING).v; }
 const esc = (s) => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
@@ -761,35 +772,281 @@ function renderRoles() {
   }).join("");
 }
 
+
+/* ================= v5: preferred main AI + must-keep tools ================= */
+let PREF = "auto";
+let KEEP = {}; // tool -> plan
+const PREFS = [
+  { id: "auto", en: "Auto · best value", zh: "自動最省" },
+  { id: "chatgpt", en: "ChatGPT", zh: "ChatGPT" },
+  { id: "claude", en: "Claude", zh: "Claude" },
+  { id: "google", en: "Google", zh: "Google" },
+  { id: "grok", en: "Grok", zh: "Grok" }
+];
+const ASSISTANTS = ["chatgpt", "claude", "google", "grok", "perplexity"];
+const PREF_PLANS = {
+  chatgpt: [["chatgpt", "plus"]],
+  claude: [["claude", "pro"]],
+  google: [["google", "pro"], ["google", "plus"]],
+  grok: [["grok", "plus"]]
+};
+const COMMON_KEEP = ["chatgpt", "claude", "google", "grok", "capcut", "descript", "canva", "elevenlabs"];
+const SLOT_OF = { chatgpt: "assistant", claude: "assistant", google: "assistant", grok: "assistant", perplexity: "assistant",
+  runway: "video", kling: "video", dreamina: "video", synthesia: "avatar", heygen: "avatar",
+  elevenlabs: "voice", descript: "editor", capcut: "editor", midjourney: "design", canva: "design",
+  make: "automation", n8n: "automation", notion: "notes" };
+
+const V5 = {
+en: {
+ prefLabel: "Preferred main AI", prefHint: "Pick the assistant you already use, and the stack is built around it.",
+ keepSummary: "Tools I already use / must keep", keepCount: "selected",
+ keepHint: "Kept tools are locked into the stack first. We then fill only the gaps that complement them, within what's left of your budget.",
+ syncAudit: "Use the tools checked in the audit below", showAll: "Show all 18 tools", showLess: "Show fewer", clearKeep: "Clear kept tools",
+ kept: "Kept", added: "Added", remaining: "Left after kept tools",
+ prefShort: "Your preferred main AI doesn't fit this budget.",
+ prefShortDetail: "The lowest paid plan is", short: "short by", remainingIs: "Budget left",
+ freeHint: "For now you can use its free tier, raise the budget, or pick a cheaper assistant below.",
+ prefFallback: "Assistants that do fit the budget left",
+ prefCovered: "You kept", prefCovered2: "as your main assistant, so the preferred-AI choice is not applied.",
+ keptOver: "Your kept tools already cost more than this budget.", overBy: "over by",
+ keptOverlap: "Overlap among your kept tools", keptNoOverlap: "No clear overlap found among your kept tools.",
+ noRoom: "Nothing complementary fits the budget left.",
+ swapTitle: "Same price range, different strengths",
+ swapGoogle: "Google AI Pro ($19.99) is picked because it also bundles 5 TB storage, Gemini in Docs and Google Flow video credits.",
+ swapOther: "The main assistant here is",
+ swapChatGPT: "If you value voice, image generation or a familiar all-round workflow, ChatGPT Plus ($20) is a same-price swap.",
+ swapClaude: "For long-form writing and coding, Claude Pro ($20; $16.67/mo billed annually) is a strong swap.",
+ swapGoogleAlt: "If you also use Google storage, Docs or Flow, Google AI Pro ($19.99) gives more per dollar.",
+ swapGrok: "For the lowest entry price or live X context, Grok Plus ($8) or Premium ($30) are options.",
+ keptWhy: "You chose to keep this tool."
+},
+zh: {
+ prefLabel: "主力 AI 偏好", prefHint: "選你習慣用的助理，組合會以它為核心來配。",
+ keepSummary: "我已習慣／一定要留的工具", keepCount: "個已選",
+ keepHint: "必留工具會先鎖進組合，再從剩餘預算中只補上真正互補的缺口工具。",
+ syncAudit: "帶入下方健檢已勾選的工具", showAll: "展開全部 18 款", showLess: "收合", clearKeep: "清除必留工具",
+ kept: "已留用", added: "補上", remaining: "扣除必留後剩餘",
+ prefShort: "你偏好的主力 AI 超出這個預算。",
+ prefShortDetail: "最低付費方案是", short: "還差", remainingIs: "剩餘預算",
+ freeHint: "可以先用它的免費方案、提高預算，或改選下面預算內的助理。",
+ prefFallback: "剩餘預算內放得下的助理",
+ prefCovered: "你已把", prefCovered2: "留作主力助理，因此不套用主力 AI 偏好。",
+ keptOver: "你的必留工具月費已經超過這個預算。", overBy: "超出",
+ keptOverlap: "必留工具之間的重疊", keptNoOverlap: "必留工具之間沒有發現明顯重疊。",
+ noRoom: "剩餘預算內沒有合適的互補工具。",
+ swapTitle: "同價位平替建議",
+ swapGoogle: "選 Google AI Pro（$19.99）是因為它另外綁了 5 TB 空間、Docs 內的 Gemini 和 Google Flow 影片點數。",
+ swapOther: "這裡的主力助理是",
+ swapChatGPT: "如果你重視語音、生圖或熟悉的通用工作流程，可同價改選 ChatGPT Plus（$20）。",
+ swapClaude: "如果你重視長文寫作與寫程式，可改選 Claude Pro（$20；年繳折合每月 $16.67）。",
+ swapGoogleAlt: "如果你也會用 Google 空間、Docs 或 Flow，Google AI Pro（$19.99）每塊錢能得到更多。",
+ swapGrok: "如果想要最低門檻或即時的 X 輿情，可考慮 Grok Plus（$8）或 Premium（$30）。",
+ keptWhy: "你選擇保留這個工具。"
+}};
+const v = (k) => V5[LANG][k];
+
+function coverageOf(items) {
+  const cov = new Set();
+  items.forEach(x => {
+    const s = SLOT_OF[x.tool];
+    if (s) cov.add(s);
+    if (x.tool === "descript") cov.add("voice");
+    if (x.tool === "heygen" && x.plan === "creator") cov.add("voice");
+    if (x.tool === "google" && x.plan !== "plus") cov.add("video_light");
+  });
+  return cov;
+}
+
+function keptItems(billing) {
+  return Object.keys(KEEP).map(tl => ({ slot: SLOT_OF[tl] || "other", tool: tl, plan: KEEP[tl], value: 0, price: priceOf(tl, KEEP[tl], billing).v, kept: true }));
+}
+
+function recommendV5(role, budget, billing, pref, keep) {
+  const kept = keptItems(billing);
+  const keptTotal = kept.reduce((s, x) => s + x.price, 0);
+  const notes = [];
+  if (keptTotal > budget + 1e-9) {
+    return { over: true, kept, keptTotal, overBy: keptTotal - budget };
+  }
+  const remaining = budget - keptTotal;
+  const locked = kept.slice();
+  const keptAssist = kept.find(x => ASSISTANTS.includes(x.tool));
+  let prefInfo = null;
+  if (pref !== "auto") {
+    if (keptAssist) {
+      prefInfo = { kind: "covered", keptAssistant: keptAssist };
+    } else {
+      const opts = PREF_PLANS[pref].map(([tl, pl]) => ({ tool: tl, plan: pl, price: priceOf(tl, pl, billing).v }));
+      const fit = opts.find(o => o.price <= remaining + 1e-9);
+      if (fit) {
+        locked.push({ slot: "assistant", tool: fit.tool, plan: fit.plan, value: 0, price: fit.price, preferred: true });
+        prefInfo = { kind: "locked" };
+      } else {
+        const cheapest = opts.slice().sort((a, b) => a.price - b.price)[0];
+        const fallback = [];
+        [["grok","plus"],["google","plus"],["google","pro"],["claude","pro"],["chatgpt","plus"]].forEach(([tl, pl]) => {
+          const pr = priceOf(tl, pl, billing).v;
+          if (tl !== pref && pr <= remaining + 1e-9) fallback.push({ tool: tl, plan: pl, price: pr });
+        });
+        prefInfo = { kind: "short", cheapest, gap: cheapest.price - remaining, remaining, fallback };
+      }
+    }
+  }
+  // candidate pools for this role, plus kept tools' slots are excluded
+  const pools = POOLS[role];
+  const cov = coverageOf(locked);
+  const slots = Object.keys(pools).filter(s => {
+    if (cov.has(s)) return false;
+    if (s === "assistant" && prefInfo && prefInfo.kind === "short") return false;
+    return true;
+  });
+  const lockedTotal = locked.reduce((s, x) => s + x.price, 0);
+  const results = [];
+  const idx = slots.map(() => -1);
+  function walk(i) {
+    if (i === slots.length) {
+      const add = [];
+      slots.forEach((s, k) => { if (idx[k] >= 0) { const [tl, pl, val] = pools[s][idx[k]]; if (!locked.some(l => l.tool === tl)) add.push({ slot: s, tool: tl, plan: pl, value: val, price: priceOf(tl, pl, billing).v }); } });
+      const items = locked.concat(add);
+      const total = items.reduce((s, x) => s + x.price, 0);
+      if (total > budget + 1e-9) return;
+      const core = CORE[role];
+      const coreHit = core.filter(c => items.some(x => x.slot === c) || (c === "editor" && false)).length;
+      let score = add.reduce((s, x) => s + x.value, 0) + coreHit * 3;
+      if (coreHit < core.length) score -= 6;
+      score -= Math.max(0, items.length - 4) * 0.3;
+      const hasTool = (tl) => items.some(x => x.tool === tl);
+      if (role === "talking" && (hasTool("descript") || hasTool("capcut")) && hasTool("elevenlabs")) score -= 1.2;
+      if (role === "talking" && budget >= 24 && !items.some(x => x.slot === "editor")) score -= 4;
+      if (hasTool("midjourney") && (hasTool("chatgpt") || hasTool("google") || hasTool("grok"))) score -= 0.25;
+      // faceless creators: don't count CapCut as a full dedicated generator, but don't add a second editor
+      results.push({ items, add, total, score });
+      return;
+    }
+    idx[i] = -1; walk(i + 1);
+    for (let k = 0; k < pools[slots[i]].length; k++) { idx[i] = k; walk(i + 1); }
+  }
+  walk(0);
+  results.sort((a, b) => b.score - a.score || a.total - b.total);
+  const best = results[0] || { items: locked, add: [], total: lockedTotal, score: 0 };
+  const key = (r) => r.items.map(x => x.tool + ":" + x.plan).sort().join("|");
+  const alt = results.find(r => r.items.length && key(r) !== key(best) && r.items.some(x => !x.kept && !best.items.some(b => b.tool === x.tool)) && r.score >= best.score - 1.5) || null;
+  return { over: false, kept, keptTotal, remaining, locked, best, alt, prefInfo };
+}
+
+function overlapOfKept(billing) {
+  const sel = {}; Object.keys(KEEP).forEach(tl => { sel[tl] = KEEP[tl]; });
+  return analyze(sel, billing, SHORTS, VOICE);
+}
+
+function swapLines(items, pref) {
+  if (pref !== "auto") return [];
+  const a = items.find(x => ASSISTANTS.includes(x.tool) && !x.kept);
+  if (!a) return [];
+  const tier20 = (a.tool === "google" && a.plan === "pro") || (a.tool === "claude" && a.plan === "pro") || (a.tool === "chatgpt" && a.plan === "plus");
+  if (!tier20) return [];
+  const L = [];
+  if (a.tool === "google") L.push(v("swapGoogle")); else L.push(v("swapOther") + " " + labelTP(a.tool, a.plan) + ".");
+  if (a.tool !== "chatgpt") L.push(v("swapChatGPT"));
+  if (a.tool !== "claude") L.push(v("swapClaude"));
+  if (a.tool !== "google") L.push(v("swapGoogleAlt"));
+  L.push(v("swapGrok"));
+  return L;
+}
+
+function renderPrefs() {
+  const zh = LANG === "zh";
+  document.getElementById("prefs").innerHTML = PREFS.map(p => '<button class="pill' + (p.id === PREF ? " act" : "") + '" data-pref="' + p.id + '" aria-pressed="' + (p.id === PREF) + '">' + esc(zh ? p.zh : p.en) + '</button>').join("");
+  document.getElementById("prefLabel").textContent = v("prefLabel");
+  document.getElementById("prefHint").textContent = v("prefHint");
+}
+
+let KEEP_ALL = false;
+function renderKeep() {
+  const zh = LANG === "zh";
+  const n = Object.keys(KEEP).length;
+  document.getElementById("keepSummaryTxt").textContent = v("keepSummary");
+  document.getElementById("keepCount").textContent = n ? n + " " + v("keepCount") : "";
+  document.getElementById("keepHint").textContent = v("keepHint");
+  const ids = KEEP_ALL ? DATA.tools.map(x => x.id) : COMMON_KEEP.concat(Object.keys(KEEP).filter(k => !COMMON_KEEP.includes(k)));
+  const ordered = DATA.tools.filter(x => ids.includes(x.id));
+  document.getElementById("keepChips").innerHTML = ordered.map(x => {
+    const on = KEEP[x.id] != null;
+    return '<span class="kchip' + (on ? " on" : "") + '"><button class="kbtn" data-keep="' + x.id + '" aria-pressed="' + on + '">' + (on ? "✓ " : "+ ") + esc(x.name) + '</button>' +
+      (on && x.plans.length > 1 ? '<select data-keepplan="' + x.id + '" aria-label="' + esc(x.name) + ' plan">' + x.plans.map(p => '<option value="' + p.id + '"' + (p.id === KEEP[x.id] ? " selected" : "") + '>' + esc(zh ? p.name_zh : p.name) + ' · ' + usd(priceOf(x.id, p.id, BILLING).v) + '</option>').join("") + '</select>' : '') +
+      (on && x.plans.length === 1 ? '<span class="kprice">' + esc(x.plans[0].name) + ' · ' + usd(priceOf(x.id, x.plans[0].id, BILLING).v) + '</span>' : '') + '</span>';
+  }).join("");
+  document.getElementById("keepAllBtn").textContent = KEEP_ALL ? v("showLess") : v("showAll");
+  document.getElementById("syncAudit").textContent = v("syncAudit");
+  document.getElementById("clearKeep").textContent = v("clearKeep");
+  document.getElementById("clearKeep").style.display = n ? "" : "none";
+}
+
+function stackRow(x, zh) {
+  const tool = toolById(x.tool);
+  const aff = tool.affiliate && tool.affiliate.verified;
+  const pr = priceOf(x.tool, x.plan, BILLING);
+  const basis = pr.basis === "annual_only" ? ' <span class="tag am">' + esc(t("annualOnly")) + '</span>' : (BILLING === "annual" && pr.basis === "monthly_only" ? ' <span class="tag">' + esc(t("monthlyOnly")) + '</span>' : "");
+  const w = WHY[x.tool + ":" + x.plan];
+  const slotName = SLOT_NAME[x.slot] ? (zh ? SLOT_NAME[x.slot].zh : SLOT_NAME[x.slot].en) : "";
+  const status = x.kept ? '<span class="tag em">' + esc(v("kept")) + '</span>' : (x.preferred ? '<span class="tag in">' + esc(v("prefLabel")) + '</span>' : (Object.keys(KEEP).length ? '<span class="tag">' + esc(v("added")) + '</span>' : ""));
+  return '<li class="' + (x.kept ? "kept" : "") + '"><div><div class="nm">' + esc(labelTP(x.tool, x.plan)) + basis + ' ' + status + '</div><div class="role-tag">' + esc(slotName) + (x.kept ? " · " + esc(v("keptWhy")) : (w ? " · " + esc(zh ? w.zh : w.en) : "")) + '</div>' +
+    '<div class="tags"><a class="tag in" href="' + tool.url + '" target="_blank" rel="noopener">' + esc(u("official")) + ' ↗</a>' + (aff ? '<span class="tag am" title="' + esc(zh ? tool.affiliate.terms_zh : tool.affiliate.terms_en) + '">' + esc(u("affSlot")) + '</span>' : '') + '</div></div>' +
+    '<div class="pr">' + usd(x.price) + '</div></li>';
+}
+
 function renderRec() {
+  renderPrefs(); renderKeep();
   const zh = LANG === "zh";
   document.getElementById("budgetV").textContent = usd(BUDGET) + u("perMo");
   document.getElementById("budgetTwd").textContent = t("approx") + " " + twd(BUDGET);
-  const { best, alt } = recommend(ROLE, BUDGET, BILLING);
+  const R = recommendV5(ROLE, BUDGET, BILLING, PREF, KEEP);
   const el = document.getElementById("recOut");
-  if (!best || !best.items.length) { el.innerHTML = '<p class="muted">' + (zh ? "這個預算內沒有合適的付費組合。" : "No paid stack fits this budget.") + '</p>'; return; }
+  const hasKeep = Object.keys(KEEP).length > 0;
+  let h = "";
+  if (R.over) {
+    h += '<div class="notice bad"><b>' + esc(v("keptOver")) + '</b> ' + esc(v("overBy")) + ' <b>' + usd(R.overBy) + '</b>' + esc(u("perMo")) + ' (' + usd(R.keptTotal) + ' vs ' + usd(BUDGET) + ').</div>';
+    h += '<ul class="stack">' + R.kept.map(x => stackRow(x, zh)).join("") + '</ul>';
+    const a = overlapOfKept(BILLING);
+    const fs = a.findings.filter(f => f.severity !== "info");
+    h += '<div class="why"><div class="box out"><h4>' + esc(v("keptOverlap")) + '</h4>' + (fs.length ? '<ul>' + fs.map(f => '<li>' + esc(RULE_TEXT[f.rule][LANG](Object.assign({ shorts: SHORTS }, f), L)) + '</li>').join("") + '</ul>' : '<p class="small">' + esc(v("keptNoOverlap")) + '</p>') + '</div></div>';
+    h += '<div class="actions"><button class="btn primary" id="useStack">' + esc(u("useStack")) + ' →</button></div>';
+    el.innerHTML = h;
+    window.__recStack = R.kept;
+    return;
+  }
+  const best = R.best;
   const items = best.items;
-  const pct = Math.min(100, best.total / BUDGET * 100);
-  let h = '<div class="rec-head"><div><div class="lbl" style="margin:0">' + esc(u("recFor")) + ' · ' + esc(zh ? ROLES[ROLE].zh : ROLES[ROLE].en) + '</div><div class="total">' + usd(best.total) + '<small>' + esc(u("perMo")) + ' · ' + esc(t("approx")) + ' ' + twd(best.total) + '</small></div></div>' +
-    '<div class="tags"><span class="tag em">' + esc(t(BILLING)) + '</span><span class="tag">' + Math.round(pct) + '% ' + esc(u("ofBudget")) + '</span><span class="tag">' + esc(u("left")) + ' ' + usd(BUDGET - best.total) + '</span></div></div>';
-  h += '<div class="meter"><i style="width:' + pct + '%"></i></div>';
-  h += '<ul class="stack">' + items.map(x => {
-    const tool = toolById(x.tool);
-    const aff = tool.affiliate && tool.affiliate.verified;
-    const pr = priceOf(x.tool, x.plan, BILLING);
-    const basis = pr.basis === "annual_only" ? ' <span class="tag am">' + esc(t("annualOnly")) + '</span>' : (BILLING === "annual" && pr.basis === "monthly_only" ? ' <span class="tag">' + esc(t("monthlyOnly")) + '</span>' : "");
-    const w = WHY[x.tool + ":" + x.plan];
-    return '<li><div><div class="nm">' + esc(labelTP(x.tool, x.plan)) + basis + '</div><div class="role-tag">' + esc(zh ? SLOT_NAME[x.slot].zh : SLOT_NAME[x.slot].en) + (w ? " · " + esc(zh ? w.zh : w.en) : "") + '</div>' +
-      '<div class="tags"><a class="tag in" href="' + tool.url + '" target="_blank" rel="noopener">' + esc(u("official")) + ' ↗</a>' + (aff ? '<span class="tag am" title="' + esc(zh ? tool.affiliate.terms_zh : tool.affiliate.terms_en) + '">' + esc(u("affSlot")) + '</span>' : '') + '</div></div>' +
-      '<div class="pr">' + usd(x.price) + '</div></li>';
-  }).join("") + '</ul>';
-  const annualTotal = items.reduce((s, x) => s + priceOf(x.tool, x.plan, "annual").v, 0);
-  if (BILLING === "monthly" && annualTotal < best.total - 0.005) h += '<p class="alt">' + esc(u("annualHint")) + ' <b>' + usd(annualTotal) + '</b>' + esc(u("annualHint2")) + '</p>';
-  const ol = outputLines(ROLE, items);
-  h += '<div class="why"><div class="box"><h4>' + esc(u("outputTitle")) + '</h4><ul>' + ol.map(s => '<li>' + esc(s) + '</li>').join("") + '</ul></div>';
-  h += '<div class="box out"><h4>' + esc(u("skipTitle")) + '</h4><ul>' + skipLines(ROLE, items, BUDGET).map(s => '<li>' + esc(s) + '</li>').join("") + '</ul></div></div>';
-  if (alt) {
-    h += '<p class="alt"><b>' + esc(u("altTitle")) + ':</b> ' + alt.items.map(x => esc(labelTP(x.tool, x.plan))).join(" + ") + ' · ' + usd(alt.total) + esc(u("perMo")) + '</p>';
+  if (!items.length) {
+    h += '<p class="muted">' + (zh ? "這個預算內沒有合適的付費組合。" : "No paid stack fits this budget.") + '</p>';
+  }
+  const pi = R.prefInfo;
+  if (pi && pi.kind === "short") {
+    h += '<div class="notice warn"><b>' + esc(v("prefShort")) + '</b> ' + esc(v("prefShortDetail")) + ' ' + esc(labelTP(pi.cheapest.tool, pi.cheapest.plan)) + ' (' + usd(pi.cheapest.price) + esc(u("perMo")) + '); ' + esc(v("remainingIs")) + ' ' + usd(pi.remaining) + ', ' + esc(v("short")) + ' <b>' + usd(pi.gap) + '</b>. ' + esc(v("freeHint")) +
+      (pi.fallback.length ? '<div class="small" style="margin-top:4px">' + esc(v("prefFallback")) + ': ' + pi.fallback.map(f => esc(labelTP(f.tool, f.plan)) + ' ' + usd(f.price)).join(' · ') + '</div>' : '') + '</div>';
+  } else if (pi && pi.kind === "covered") {
+    h += '<div class="notice info">' + esc(v("prefCovered")) + ' ' + esc(labelTP(pi.keptAssistant.tool, pi.keptAssistant.plan)) + ' ' + esc(v("prefCovered2")) + '</div>';
+  }
+  if (items.length) {
+    const pct = Math.min(100, best.total / BUDGET * 100);
+    h += '<div class="rec-head"><div><div class="lbl" style="margin:0">' + esc(u("recFor")) + ' · ' + esc(zh ? ROLES[ROLE].zh : ROLES[ROLE].en) + '</div><div class="total">' + usd(best.total) + '<small>' + esc(u("perMo")) + ' · ' + esc(t("approx")) + ' ' + twd(best.total) + '</small></div></div>' +
+      '<div class="tags"><span class="tag em">' + esc(t(BILLING)) + '</span><span class="tag">' + Math.round(pct) + '% ' + esc(u("ofBudget")) + '</span><span class="tag">' + esc(u("left")) + ' ' + usd(BUDGET - best.total) + '</span>' + (hasKeep ? '<span class="tag in">' + esc(v("remaining")) + ' ' + usd(R.remaining) + '</span>' : '') + '</div></div>';
+    h += '<div class="meter"><i style="width:' + pct + '%"></i></div>';
+    h += '<ul class="stack">' + items.map(x => stackRow(x, zh)).join("") + '</ul>';
+    if (hasKeep && (!best.add || !best.add.length)) h += '<p class="alt">' + esc(v("noRoom")) + '</p>';
+    const annualTotal = items.reduce((s, x) => s + priceOf(x.tool, x.plan, "annual").v, 0);
+    if (BILLING === "monthly" && annualTotal < best.total - 0.005) h += '<p class="alt">' + esc(u("annualHint")) + ' <b>' + usd(annualTotal) + '</b>' + esc(u("annualHint2")) + '</p>';
+    const swaps = swapLines(items, PREF);
+    if (swaps.length) h += '<div class="swap"><h4>' + esc(v("swapTitle")) + '</h4><ul>' + swaps.map(s => '<li>' + esc(s) + '</li>').join("") + '</ul></div>';
+    const ol = outputLines(ROLE, items);
+    h += '<div class="why">' + (ol.length ? '<div class="box"><h4>' + esc(u("outputTitle")) + '</h4><ul>' + ol.map(s => '<li>' + esc(s) + '</li>').join("") + '</ul></div>' : '');
+    h += '<div class="box out"><h4>' + esc(u("skipTitle")) + '</h4><ul>' + skipLines(ROLE, items, BUDGET).map(s => '<li>' + esc(s) + '</li>').join("") + '</ul></div></div>';
+    if (hasKeep) {
+      const a = overlapOfKept(BILLING);
+      const fs = a.findings.filter(f => f.severity !== "info" && f.severity !== "low");
+      if (fs.length) h += '<div class="why"><div class="box out"><h4>' + esc(v("keptOverlap")) + '</h4><ul>' + fs.map(f => '<li>' + esc(RULE_TEXT[f.rule][LANG](Object.assign({ shorts: SHORTS }, f), L)) + '</li>').join("") + '</ul></div></div>';
+    }
+    if (R.alt) h += '<p class="alt"><b>' + esc(u("altTitle")) + ':</b> ' + R.alt.items.map(x => esc(labelTP(x.tool, x.plan))).join(" + ") + ' · ' + usd(R.alt.total) + esc(u("perMo")) + '</p>';
   }
   h += '<div class="actions"><button class="btn primary" id="useStack">' + esc(u("useStack")) + ' →</button></div>';
   el.innerHTML = h;
@@ -811,6 +1068,13 @@ function renderTheme() {
 document.addEventListener("click", (e) => {
   const rb = e.target.closest("[data-role]");
   if (rb) { ROLE = rb.dataset.role; try { localStorage.setItem("asa-role", ROLE); } catch (x) {} renderRoles(); renderRec(); return; }
+  const pb = e.target.closest("[data-pref]");
+  if (pb) { PREF = pb.dataset.pref; renderRec(); return; }
+  const kb = e.target.closest("[data-keep]");
+  if (kb) { const id = kb.dataset.keep; if (KEEP[id] != null) delete KEEP[id]; else KEEP[id] = toolById(id).plans[0].id; renderRec(); return; }
+  if (e.target.closest("#keepAllBtn")) { KEEP_ALL = !KEEP_ALL; renderKeep(); return; }
+  if (e.target.closest("#syncAudit")) { KEEP = Object.assign({}, SEL); document.getElementById("keepbox").open = true; renderRec(); return; }
+  if (e.target.closest("#clearKeep")) { KEEP = {}; renderRec(); return; }
   const cb = e.target.closest("[data-capcat]");
   if (cb) { CAPCAT = cb.dataset.capcat; renderCaps(); return; }
   if (e.target.closest("#themeBtn")) { THEME = THEME === "dark" ? "light" : "dark"; try { localStorage.setItem("asa-theme", THEME); } catch (x) {} renderTheme(); return; }
@@ -828,6 +1092,7 @@ document.addEventListener("click", (e) => {
   else if (b.id === "clear") { SEL = {}; renderControls(); renderDash(); }
 });
 document.addEventListener("change", (e) => {
+  if (e.target.dataset.keepplan) { KEEP[e.target.dataset.keepplan] = e.target.value; renderRec(); }
   if (e.target.dataset.plan) { SEL[e.target.dataset.plan] = e.target.value; renderControls(); renderDash(); }
   if (e.target.id === "catfilter") { CAT = e.target.value; renderTable(); }
 });
