@@ -94,11 +94,16 @@
       <div><div class="kicker" data-i18n="auditKicker"></div><h2 data-i18n="s1"></h2><p class="sub" data-i18n="s1sub"></p></div>
       <div class="toolbar"><span class="muted small" data-i18n="billing"></span><div class="seg"><button data-bill="monthly"></button><button data-bill="annual"></button></div></div>
     </div>
+    <div class="purpose card">
+      <div><span class="lbl" id="purposeLabel" style="margin:0"></span><p class="muted small" id="purposeHint"></p></div>
+      <div class="filters" id="purposes" role="group"></div>
+    </div>
     <div class="audit-grid">
       <div class="card panel" id="pick">
         <div class="toolbar"><button class="btn" id="example" data-i18n="example"></button><button class="btn" id="clear" data-i18n="clear"></button></div>
         <div id="cats"></div>
-        <div class="usagebox">
+        <details class="usage-more" id="usageMore"><summary><span></span></summary></details>
+        <div class="usagebox" id="usagebox">
           <div><label for="shorts"><span data-i18n="shorts"></span>: <span id="shortsV"></span></label><input type="range" id="shorts" min="0" max="60" step="1" value="12"></div>
           <div><label for="voice"><span data-i18n="voice"></span>: <span id="voiceV"></span></label><input type="range" id="voice" min="0" max="240" step="5" value="20"></div>
         </div>
@@ -465,6 +470,7 @@ function renderDash(){
   const maxv = Math.max(r.monthly, 1);
   h += '<div class="bars"><div class="bar"><span>' + esc(t("now")) + '</span><div class="track"><div class="fill a" style="width:' + (r.monthly / maxv * 100) + '%"></div></div><b>' + usd(r.monthly) + '</b></div>' +
        '<div class="bar"><span>' + esc(t("lean")) + '</span><div class="track"><div class="fill b" style="width:' + (r.leanMonthly / maxv * 100) + '%"></div></div><b>' + usd(r.leanMonthly) + '</b></div></div>';
+  h += roleFitHtml();
   h += '<h3>' + esc(t("overlap")) + '</h3>';
   const fs = r.findings;
   h += fs.length ? '<div class="alerts">' + fs.map(f => '<div class="alert ' + f.severity + '"><div class="sev">' + ({high: LANG==="zh"?"高重疊":"High overlap", medium: LANG==="zh"?"可能重疊":"Possible overlap", low: LANG==="zh"?"視情況":"Depends on use", info: LANG==="zh"?"提醒":"Note"}[f.severity]) + '</div><div>' + RULE_TEXT[f.rule][LANG](Object.assign({ shorts: SHORTS }, f), L) + '</div></div>').join("") + '</div>'
@@ -483,16 +489,25 @@ function renderDash(){
 function renderTable(){
   const q = QUERY.trim().toLowerCase();
   const rows = [];
+  const cats6 = Object.fromEntries(DATA.categories.map(c => [c.id, LANG === "zh" ? c.zh : c.en]));
+  let g6 = 0;
   DATA.tools.forEach(x => {
     if (CAT !== "all" && x.category !== CAT) return;
+    let first6 = true;
+    const band6 = () => (g6 % 2 ? " tg-b" : " tg-a");
     x.plans.forEach(p => {
       const hay = [x.name, p.name, p.includes_en, p.includes_zh].join(" ").toLowerCase();
       if (q && !hay.includes(q)) return;
       const m = p.monthly == null ? "—" : (p.monthly_is_from ? t("from") + " " : "") + usd(p.monthly);
       const a = p.annual_monthly == null ? "—" : usd(p.annual_monthly);
       const listed = p.listed_currency ? ' <span class="muted">(' + (p.listed_currency === "GBP" ? "£" : "€") + p.listed_monthly + ')</span>' : "";
-      rows.push('<tr><td>' + esc(x.name) + '</td><td>' + esc(p.name) + '</td><td class="num">' + m + listed + '</td><td class="num">' + a + '</td><td>' + esc(LANG === "zh" ? p.includes_zh : p.includes_en) + (x.affiliate && x.affiliate.verified ? '<div class="afftag">' + esc(t("affiliate")) + ": " + esc(LANG === "zh" ? x.affiliate.terms_zh : x.affiliate.terms_en) + '</div>' : '') + '</td><td><a href="' + x.url + '" target="_blank" rel="noopener">' + esc(t("source")) + '</a><div class="muted">' + x.verified_date + '</div></td></tr>');
+      const toolCell6 = first6
+        ? '<div class="tg-name">' + esc(x.name) + '</div><span class="tg-cat">' + esc(cats6[x.category]) + '</span>' + (x.plans.length > 1 ? '<div class="tg-count">' + x.plans.length + (LANG === "zh" ? " 個方案" : " plans") + '</div>' : '')
+        : '<span class="tg-cont" aria-hidden="true">↳</span><span class="sr-only">' + esc(x.name) + ' </span>';
+      rows.push('<tr class="tg cat-' + x.category + band6() + (first6 ? ' tg-first' : ' tg-next') + '"><td class="tg-tool">' + toolCell6 + '</td><td>' + esc(p.name) + '</td><td class="num">' + m + listed + '</td><td class="num">' + a + '</td><td>' + esc(LANG === "zh" ? p.includes_zh : p.includes_en) + (x.affiliate && x.affiliate.verified ? '<div class="afftag">' + esc(t("affiliate")) + ": " + esc(LANG === "zh" ? x.affiliate.terms_zh : x.affiliate.terms_en) + '</div>' : '') + '</td><td><a href="' + x.url + '" target="_blank" rel="noopener">' + esc(t("source")) + '</a><div class="muted">' + x.verified_date + '</div></td></tr>');
+      first6 = false;
     });
+    if (!first6) g6++;
   });
   document.getElementById("tbody").innerHTML = rows.join("");
   const notes = DATA.tools.filter(x => x.notes_en && (CAT === "all" || x.category === CAT)).map(x => '<li><b>' + esc(x.name) + ':</b> ' + esc(LANG === "zh" ? x.notes_zh : x.notes_en) + '</li>').join("");
@@ -542,7 +557,7 @@ function renderStatic(){
   document.getElementById("shortsV").textContent = SHORTS;
   document.getElementById("voiceV").textContent = VOICE;
 }
-function renderAll(){ renderStatic(); renderControls(); renderDash(); renderTable(); renderCaps(); renderAgentic(); renderRoles(); renderRec(); renderTheme(); }
+function renderAll(){ renderStatic(); renderControls(); renderDash(); renderTable(); renderCaps(); renderAgentic(); renderRoles(); renderRec(); renderTheme(); renderPurpose(); }
 
 
 
@@ -918,7 +933,7 @@ function recommendV5(role, budget, billing, pref, keep) {
       const hasTool = (tl) => items.some(x => x.tool === tl);
       if (role === "talking" && (hasTool("descript") || hasTool("capcut")) && hasTool("elevenlabs")) score -= 1.2;
       if (role === "talking" && budget >= 24 && !items.some(x => x.slot === "editor")) score -= 4;
-      if (hasTool("midjourney") && (hasTool("chatgpt") || hasTool("google") || hasTool("grok"))) score -= 0.25;
+      if (hasTool("midjourney") && (hasTool("chatgpt") || hasTool("google") || hasTool("grok"))) score -= (role === "faceless" ? 1.2 : 0.25);
       // faceless creators: don't count CapCut as a full dedicated generator, but don't add a second editor
       results.push({ items, add, total, score });
       return;
@@ -1053,6 +1068,156 @@ function renderRec() {
   window.__recStack = items;
 }
 
+
+/* ================= v6: work purpose in the audit ================= */
+let PURPOSE = "general";
+const PURPOSES = [
+  { id: "general", ic: "", en: "General / Everyday", zh: "不限／一般日常" },
+  { id: "creator", ic: "🎙️", en: "Content Creator", zh: "自媒體創作者" },
+  { id: "developer", ic: "💻", en: "Software Developer", zh: "軟體開發者／工程師" },
+  { id: "solo", ic: "💼", en: "Solopreneur / Freelancer", zh: "一人公司／接案" },
+  { id: "automation", ic: "⚙️", en: "Automation Builder", zh: "自動化／微型生意" },
+  { id: "research", ic: "📚", en: "Student / Researcher", zh: "學生／知識研究" }
+];
+const REC_TO_PURPOSE = { talking: "creator", faceless: "creator", solo: "solo", indie: "automation" };
+const V6 = {
+en: {
+ purposeLabel: "What is your work mainly for?", purposeHint: "The assessment below adapts to this choice. You can switch anytime.",
+ roleFit: "Role-fit assessment", goodFit: "Good fit for this purpose", review: "Not core · review first", swaps: "Role-specific trade-offs and gaps",
+ rfGeneral: "Choose a work purpose above to see which of your tools are core for it, which may be optional, and what might be missing.",
+ usageMore: "Monthly output (optional)",
+ coreNone: "None of the selected tools is a core tool for this purpose.",
+ reviewNone: "No clearly off-purpose tools in this selection."
+},
+zh: {
+ purposeLabel: "你的工作目的是什麼？", purposeHint: "下方的評估會依這個選擇調整，隨時可以切換。",
+ roleFit: "依工作目的評估", goodFit: "對這個目的最核心", review: "非核心・可優先檢視", swaps: "角色專屬取捨與缺口建議",
+ rfGeneral: "在上方選一個工作目的，就會看到你勾選的工具中哪些最核心、哪些可能非必要，以及可能缺少什麼。",
+ usageMore: "每月產量（選填）",
+ coreNone: "目前勾選的工具中，沒有這個目的的核心工具。",
+ reviewNone: "這個組合沒有明顯偏離此目的的工具。"
+}};
+const w6 = (k) => V6[LANG][k];
+
+const CORE_BY_PURPOSE = {
+ creator: ["chatgpt","claude","google","grok","descript","capcut","elevenlabs","runway","kling","dreamina","heygen","synthesia","canva"],
+ developer: ["claude","chatgpt","grok","google"],
+ solo: ["chatgpt","claude","google","grok","notion","canva","make","n8n"],
+ automation: ["make","n8n","claude","chatgpt","grok","google"],
+ research: ["perplexity","google","chatgpt","claude","notion"]
+};
+const OFFROLE_BY_PURPOSE = {
+ developer: ["capcut","descript","dreamina","kling","runway","heygen","synthesia","elevenlabs","midjourney","canva"],
+ research: ["capcut","descript","dreamina","kling","runway","heygen","synthesia","elevenlabs","midjourney"],
+ automation: ["heygen","synthesia","midjourney","dreamina","kling","runway","elevenlabs"],
+ solo: ["heygen","synthesia"],
+ creator: []
+};
+const WHY_CORE = {
+ developer: {
+  claude: { en: "Claude Code and long-context work on large codebases.", zh: "Claude Code 與長上下文，適合處理大型程式碼庫。" },
+  chatgpt: { en: "Codex for coding and building, plus general reasoning.", zh: "Codex 寫程式與建置，加上通用推理。" },
+  grok: { en: "Grok Build for coding; Premium adds cloud agents.", zh: "Grok Build 可寫程式；Premium 另含雲端代理。" },
+  google: { en: "Gemini plus storage and Docs; useful if your work lives in Google.", zh: "Gemini 加上空間與 Docs；工作在 Google 生態時很實用。" }
+ },
+ research: {
+  perplexity: { en: "Research answers with cited sources.", zh: "附來源引用的研究回答。" },
+  google: { en: "Deep Research, Gemini Notebook and 5 TB storage on AI Pro.", zh: "AI Pro 含 Deep Research、Gemini Notebook 和 5 TB 空間。" },
+  notion: { en: "Organize notes and reading.", zh: "整理筆記與閱讀資料。" }
+ }
+};
+
+function purposeName(id) { const p = PURPOSES.find(x => x.id === id); return (p.ic ? p.ic + " " : "") + (LANG === "zh" ? p.zh : p.en); }
+
+function renderPurpose(keepUsageOpen) {
+  document.getElementById("purposeLabel").textContent = w6("purposeLabel");
+  document.getElementById("purposeHint").textContent = w6("purposeHint");
+  document.getElementById("purposes").innerHTML = PURPOSES.map(p => '<button class="pill' + (p.id === PURPOSE ? " act" : "") + '" data-purpose="' + p.id + '" aria-pressed="' + (p.id === PURPOSE) + '">' + esc((p.ic ? p.ic + " " : "") + (LANG === "zh" ? p.zh : p.en)) + '</button>').join("");
+  // shorts slider relevance
+  const videoish = ["runway","kling","dreamina","synthesia","heygen","descript","capcut"].some(id => SEL[id] != null);
+  const relevant = PURPOSE === "creator" || videoish;
+  const box = document.getElementById("usagebox");
+  const more = document.getElementById("usageMore");
+  box.classList.toggle("secondary", !relevant);
+  more.style.display = relevant ? "none" : "";
+  more.querySelector("span").textContent = w6("usageMore");
+  if (relevant) more.open = true;
+  else if (!keepUsageOpen) more.open = false;
+  box.style.display = (!relevant && !more.open) ? "none" : "";
+}
+
+function roleFit(sel, purpose) {
+  const zh = LANG === "zh";
+  const ids = Object.keys(sel);
+  const has = (id) => ids.includes(id);
+  const nm = (id) => toolById(id).name;
+  const list = (arr) => arr.map(nm).join(zh ? "、" : ", ");
+  const good = [], review = [], swaps = [];
+  if (purpose === "general") return null;
+  const core = (CORE_BY_PURPOSE[purpose] || []).filter(has);
+  core.forEach(id => {
+    const why = WHY_CORE[purpose] && WHY_CORE[purpose][id];
+    good.push(nm(id) + (why ? (zh ? "：" : ": ") + (zh ? why.zh : why.en) : ""));
+  });
+  (OFFROLE_BY_PURPOSE[purpose] || []).filter(has).forEach(id => {
+    const tail = {
+      developer: { en: "not core for pure development work; review it first unless you also make content or marketing material.", zh: "對純開發工作來說屬非核心工具，除非你兼做自媒體或行銷，否則可優先檢視。" },
+      research: { en: "not core for study and research; review it first unless you also make videos or content.", zh: "對學習與研究來說屬非核心工具，除非你也做影片或內容，否則可優先檢視。" },
+      automation: { en: "not core for building automated workflows; keep it only if the business itself publishes media.", zh: "對建立自動化流程來說屬非核心工具，除非這個生意本身要發布影音內容，否則可再評估。" },
+      solo: { en: "an avatar video tool; worth it only if you publish avatar videos regularly.", zh: "屬於虛擬人影片工具；只有固定發布虛擬人影片時才值得。" }
+    }[purpose];
+    review.push(nm(id) + (zh ? "：" : ": ") + (zh ? tail.zh : tail.en));
+  });
+  const assistants = ASSISTANTS.filter(has);
+  if (purpose === "developer") {
+    if (has("chatgpt") && has("claude")) swaps.push(zh ? "你同時訂了 ChatGPT 和 Claude。寫程式與長上下文重構通常優先考慮 Claude Pro（或看你用 API／IDE 的方式取捨）；除非 Codex 或 ChatGPT 的其他功能你每天都用，否則不一定要兩個聊天月費都付。" : "You pay for both ChatGPT and Claude. For coding and long-context refactoring, Claude Pro is usually the first to keep (or decide by how you use the API/IDE). Unless you use Codex or other ChatGPT features daily, you may not need both monthly fees.");
+    if (has("make") && has("n8n")) swaps.push(zh ? "你同時訂了 Make 和 n8n。工程師通常更能發揮 n8n 的彈性，而且 n8n 按工作流執行次數計費，步驟多的流程成本較好控制；兩者留一個即可。" : "You pay for both Make and n8n. Developers can usually get more from n8n's flexibility, and its per-execution pricing keeps costs predictable for workflows with many steps. One is enough.");
+    if (!assistants.length) swaps.push(zh ? "目前沒有主力 AI 助理。開發工作通常至少會用一個能寫程式的助理（例如 Claude Pro 或 ChatGPT Plus）。" : "No main AI assistant selected. Development work usually uses at least one coding-capable assistant (for example Claude Pro or ChatGPT Plus).");
+    if (assistants.length === 1) swaps.push(zh ? "只訂一個主力助理很合理；需要時再用 API 按用量付費，通常比再加一個月費訂閱更省。" : "Keeping one main assistant is sensible; paying per use via an API when needed is often cheaper than adding another monthly subscription.");
+  }
+  if (purpose === "creator") {
+    const editors = ["descript","capcut"].filter(has);
+    const vids = ["runway","kling","dreamina"].filter(has);
+    if (editors.length >= 2) swaps.push(zh ? "你同時訂了 Descript 和 CapCut，兩者都能剪輯並上字幕。除非需要其中一個獨有的功能，留一個即可。" : "You pay for both Descript and CapCut, and both edit and caption. Keep one unless you need a feature unique to the other.");
+    if (vids.length >= 2) swaps.push(zh ? "你同時訂了 " + vids.length + " 個專門影片生成工具（" + list(vids) + "）。先把一個用熟，點數不夠再升級方案，通常比同時養多套更省。" : "You pay for " + vids.length + " dedicated video generators (" + list(vids) + "). Learning one and upgrading its plan when credits run out is usually cheaper than keeping several.");
+    if (!editors.length && (assistants.length || vids.length || has("heygen") || has("synthesia"))) swaps.push(zh ? "你有寫作或影片生成工具，但沒有剪輯／字幕工具。如果你的成品需要剪輯和字幕，Descript 或 CapCut 是缺口；如果你用免費剪輯工具，就可以不用加。" : "You have writing or video generation tools but no editor/caption tool. If your finished videos need editing and captions, Descript or CapCut is the gap; if you already use a free editor, you don't need to add one.");
+    if (!assistants.length) swaps.push(zh ? "沒有付費 AI 助理。寫腳本和想標題可以先用免費方案；如果每天都在寫，再考慮一個主力助理。" : "No paid AI assistant. Free tiers can cover scripts and titles; consider one main assistant if you write every day.");
+    if (has("elevenlabs") && (has("descript") || (has("heygen") && sel.heygen === "creator"))) swaps.push(zh ? "ElevenLabs 可能和 Descript 或 HeyGen Creator 內含的語音重疊；只有需要更高品質的配音或聲音複製時再保留。" : "ElevenLabs may overlap with the voice features in Descript or HeyGen Creator; keep it only if you need higher-quality voiceover or voice cloning.");
+  }
+  if (purpose === "solo") {
+    const vids = ["runway","kling","dreamina"].filter(has);
+    if (vids.length >= 2) swaps.push(zh ? "你同時為 " + vids.length + " 款 AI 影片工具付月費（" + list(vids) + "）。如果只是偶爾做影片，留一套就夠。" : "You pay monthly for " + vids.length + " AI video tools (" + list(vids) + "). If you only make videos occasionally, one is enough.");
+    if (assistants.length >= 2) swaps.push(zh ? "你同時訂了 " + assistants.length + " 個 AI 助理（" + list(assistants) + "），它們在提案寫作、客戶文件和研究上大多重疊，通常留一個主力即可。" : "You pay for " + assistants.length + " AI assistants (" + list(assistants) + "). They mostly overlap on proposals, client documents and research, so one main assistant is usually enough.");
+    if (!has("notion")) swaps.push(zh ? "沒有 Notion。如果你用其他工具管理客戶文件和專案就不必加；否則 Notion Plus 可以集中管理提案與交付文件。" : "No Notion. If you already manage client documents and projects elsewhere, you don't need it; otherwise Notion Plus can centralize proposals and deliverables.");
+    if (!has("canva") && !has("midjourney")) swaps.push(zh ? "沒有設計工具。如果常要做提案簡報、社群圖或報價單版面，Canva Pro 可以補這個缺口。" : "No design tool. If you often make proposal decks, social graphics or quote layouts, Canva Pro can fill that gap.");
+    if (!has("make") && !has("n8n")) swaps.push(zh ? "沒有自動化工具。如果常重複同樣的行政步驟（整理表單、寄信、更新表格），Make 或 n8n 可以考慮。" : "No automation tool. If you repeat the same admin steps (collecting forms, sending emails, updating sheets), Make or n8n may be worth considering.");
+  }
+  if (purpose === "automation") {
+    if (has("make") && has("n8n")) swaps.push(zh ? "Make 和 n8n 都是工作流自動化工具，留一個即可。Make 視覺化、入門門檻低；n8n 按執行次數計費，適合步驟多或技術型流程。" : "Make and n8n are both workflow automation tools, so one is enough. Make is visual and easy to start; n8n bills per execution and suits many-step or technical workflows.");
+    if (!has("make") && !has("n8n")) swaps.push(zh ? "沒有工作流工具。自動化生意的骨幹通常是 Make 或 n8n，AI 助理則用來建立和監督流程。" : "No workflow tool. The backbone of an automation business is usually Make or n8n, with an AI assistant used to build and supervise the flows.");
+    if (assistants.length >= 2) swaps.push(zh ? "你同時訂了 " + assistants.length + " 個有代理功能的助理（" + list(assistants) + "）。規則固定的重複工作交給工作流通常更穩，代理類訂閱留一個用來建立和監督流程即可。" : "You pay for " + assistants.length + " agent-capable assistants (" + list(assistants) + "). Fixed, repeatable jobs are usually more reliable in a workflow; one agent subscription is enough to build and supervise flows.");
+    if (has("grok") && sel.grok === "plus") swaps.push(zh ? "Grok Plus 不含 Grok Bot；如果自動化需要 Grok 的代理功能，要升級到 Premium（$30）。" : "Grok Plus does not include Grok Bot; if your automation needs Grok's agent features, that requires Premium ($30).");
+  }
+  if (purpose === "research") {
+    if (has("google") && sel.google !== "plus" && has("perplexity")) swaps.push(zh ? "Google AI Pro 已含 Deep Research、Gemini Notebook 和 5 TB 空間，和 Perplexity Pro 的研究用途重疊。如果你最重視附來源的搜尋，可以留 Perplexity；否則留 Google AI Pro 通常更划算。" : "Google AI Pro already includes Deep Research, Gemini Notebook and 5 TB storage, which overlaps with Perplexity Pro's research use. Keep Perplexity if cited search matters most to you; otherwise Google AI Pro is usually the better value.");
+    if (assistants.length >= 2) swaps.push(zh ? "你同時訂了 " + assistants.length + " 個 AI 助理（" + list(assistants) + "）。除非各自有明確不同的研究用途，否則留一個主力即可。" : "You pay for " + assistants.length + " AI assistants (" + list(assistants) + "). Unless each has a clearly different research use, one main assistant is enough.");
+    if (has("notion") && sel.notion === "plus") swaps.push(zh ? "Notion Plus 的 Notion AI 只是試用；如果是為了 AI 功能而訂 Business，先確認你真的會用到。" : "Notion Plus only includes a trial of Notion AI; if you would upgrade to Business for AI, check that you will actually use it.");
+  }
+  return { good, review, swaps };
+}
+
+function roleFitHtml() {
+  const zh = LANG === "zh";
+  const rf = roleFit(SEL, PURPOSE);
+  let h = '<div class="rolefit"><h3>' + esc(w6("roleFit")) + (rf ? ' · ' + esc(purposeName(PURPOSE)) : '') + '</h3>';
+  if (!rf) return h + '<p class="muted small">' + esc(w6("rfGeneral")) + '</p></div>';
+  const block = (title, arr, empty, cls) => '<div class="rf ' + cls + '"><h4>' + esc(title) + '</h4>' + (arr.length ? '<ul>' + arr.map(x => '<li>' + esc(x) + '</li>').join("") + '</ul>' : '<p class="small muted">' + esc(empty) + '</p>') + '</div>';
+  h += block(w6("goodFit"), rf.good, w6("coreNone"), "good");
+  h += block(w6("review"), rf.review, w6("reviewNone"), "review");
+  if (rf.swaps.length) h += block(w6("swaps"), rf.swaps, "", "swap2");
+  return h + '</div>';
+}
+
 function renderCapFilters() {
   const zh = LANG === "zh";
   document.getElementById("capFilters").innerHTML = '<button class="pill' + (CAPCAT === "all" ? " act" : "") + '" data-capcat="all">' + esc(t("all")) + '</button>' +
@@ -1068,6 +1233,9 @@ function renderTheme() {
 document.addEventListener("click", (e) => {
   const rb = e.target.closest("[data-role]");
   if (rb) { ROLE = rb.dataset.role; try { localStorage.setItem("asa-role", ROLE); } catch (x) {} renderRoles(); renderRec(); return; }
+  const ub = e.target.closest("[data-purpose]");
+  if (ub) { PURPOSE = ub.dataset.purpose; renderPurpose(); renderDash(); return; }
+  if (e.target.closest("#usageMore summary")) { setTimeout(() => { const m = document.getElementById("usageMore"); renderPurpose(true); }, 0); }
   const pb = e.target.closest("[data-pref]");
   if (pb) { PREF = pb.dataset.pref; renderRec(); return; }
   const kb = e.target.closest("[data-keep]");
@@ -1082,18 +1250,18 @@ document.addEventListener("click", (e) => {
   if (e.target.closest("#navlinks a")) { document.getElementById("navlinks").classList.remove("open"); }
   if (e.target.closest("#useStack")) {
     const sel = {}; (window.__recStack || []).forEach(x => { sel[x.tool] = x.plan; });
-    SEL = sel; renderControls(); renderDash(); document.getElementById("audit").scrollIntoView({ behavior: "smooth" }); return;
+    SEL = sel; PURPOSE = REC_TO_PURPOSE[ROLE] || "general"; renderControls(); renderDash(); renderPurpose(); document.getElementById("audit").scrollIntoView({ behavior: "smooth" }); return;
   }
   const b = e.target.closest("button"); if (!b) return;
   if (b.dataset.lang) { LANG = b.dataset.lang; try { localStorage.setItem("asa-lang", LANG); } catch (x) {} renderAll(); }
   else if (b.dataset.bill) { BILLING = b.dataset.bill; renderAll(); }
-  else if (b.dataset.toggle) { const id = b.dataset.toggle; if (SEL[id] != null) delete SEL[id]; else SEL[id] = toolById(id).plans[0].id; renderControls(); renderDash(); }
-  else if (b.id === "example") { SEL = Object.assign({}, EXAMPLE); renderControls(); renderDash(); }
-  else if (b.id === "clear") { SEL = {}; renderControls(); renderDash(); }
+  else if (b.dataset.toggle) { const id = b.dataset.toggle; if (SEL[id] != null) delete SEL[id]; else SEL[id] = toolById(id).plans[0].id; renderControls(); renderDash(); renderPurpose(); }
+  else if (b.id === "example") { SEL = Object.assign({}, EXAMPLE); renderControls(); renderDash(); renderPurpose(); }
+  else if (b.id === "clear") { SEL = {}; renderControls(); renderDash(); renderPurpose(); }
 });
 document.addEventListener("change", (e) => {
   if (e.target.dataset.keepplan) { KEEP[e.target.dataset.keepplan] = e.target.value; renderRec(); }
-  if (e.target.dataset.plan) { SEL[e.target.dataset.plan] = e.target.value; renderControls(); renderDash(); }
+  if (e.target.dataset.plan) { SEL[e.target.dataset.plan] = e.target.value; renderControls(); renderDash(); renderPurpose(); }
   if (e.target.id === "catfilter") { CAT = e.target.value; renderTable(); }
 });
 document.addEventListener("input", (e) => {
