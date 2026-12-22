@@ -1,6 +1,14 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LDKK6961EE"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-LDKK6961EE');
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BundleCut — AI subscription cutter: best AI tool stack for your budget</title>
@@ -1296,11 +1304,12 @@ function renderTheme() {
 }
 
 
+function trackEvent(name, params) { try { if (typeof window.gtag === "function") { window.gtag("event", name, params || {}); } } catch (x) {} }
 document.addEventListener("click", (e) => {
   const rb = e.target.closest("[data-role]");
-  if (rb) { ROLE = rb.dataset.role; try { localStorage.setItem("asa-role", ROLE); } catch (x) {} renderRoles(); renderRec(); return; }
+  if (rb) { ROLE = rb.dataset.role; try { localStorage.setItem("asa-role", ROLE); } catch (x) {} renderRoles(); renderRec(); trackEvent("select_recommender_role", { role_id: ROLE, budget_usd: BUDGET }); return; }
   const ub = e.target.closest("[data-purpose]");
-  if (ub) { const id = ub.dataset.purpose; if (id === "general") PURPOSES_SEL = []; else if (PURPOSES_SEL.includes(id)) PURPOSES_SEL = PURPOSES_SEL.filter(x => x !== id); else PURPOSES_SEL = PURPOSES_SEL.concat([id]); renderPurpose(); renderDash(); return; }
+  if (ub) { const id = ub.dataset.purpose; if (id === "general") PURPOSES_SEL = []; else if (PURPOSES_SEL.includes(id)) PURPOSES_SEL = PURPOSES_SEL.filter(x => x !== id); else PURPOSES_SEL = PURPOSES_SEL.concat([id]); renderPurpose(); renderDash(); trackEvent("select_audit_purpose", { purposes: PURPOSES_SEL.length ? PURPOSES_SEL.join(",") : "general" }); return; }
   if (e.target.closest("#usageMore summary")) { setTimeout(() => { const m = document.getElementById("usageMore"); renderPurpose(true); }, 0); }
   const pb = e.target.closest("[data-pref]");
   if (pb) { PREF = pb.dataset.pref; renderRec(); return; }
@@ -1319,7 +1328,7 @@ document.addEventListener("click", (e) => {
     SEL = sel; PURPOSES_SEL = (REC_TO_PURPOSE[ROLE] || []).slice(); renderControls(); renderDash(); renderPurpose(); document.getElementById("audit").scrollIntoView({ behavior: "smooth" }); return;
   }
   const b = e.target.closest("button"); if (!b) return;
-  if (b.dataset.lang) { LANG = b.dataset.lang; try { localStorage.setItem("asa-lang", LANG); } catch (x) {} renderAll(); }
+  if (b.dataset.lang) { LANG = b.dataset.lang; try { localStorage.setItem("asa-lang", LANG); } catch (x) {} renderAll(); trackEvent("switch_language", { lang: LANG }); }
   else if (b.dataset.bill) { BILLING = b.dataset.bill; renderAll(); }
   else if (b.dataset.toggle) { const id = b.dataset.toggle; if (SEL[id] != null) delete SEL[id]; else SEL[id] = toolById(id).plans[0].id; renderControls(); renderDash(); renderPurpose(); }
   else if (b.id === "example") { SEL = Object.assign({}, EXAMPLE); renderControls(); renderDash(); renderPurpose(); }
