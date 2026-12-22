@@ -1,0 +1,851 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BundleCut — AI subscription cutter: best AI tool stack for your budget</title>
+<meta name="description" content="BundleCut helps you cut overlapping AI subscriptions. Pick your role and monthly budget to get the best-value AI tool stack, audit what you pay for, and compare 18 tools by capability, credits and price. Prices checked 2026-12-22.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://bundlecut.com/">
+<meta property="og:site_name" content="BundleCut">
+<meta property="og:title" content="BundleCut — AI subscription cutter: best AI tool stack for your budget">
+<meta property="og:description" content="BundleCut helps you cut overlapping AI subscriptions. Pick your role and monthly budget to get the best-value AI tool stack, audit what you pay for, and compare 18 tools by capability, credits and price. Prices checked 2026-12-22.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bundlecut.com/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="BundleCut — AI subscription cutter: best AI tool stack for your budget">
+<meta name="twitter:description" content="BundleCut helps you cut overlapping AI subscriptions. Pick your role and monthly budget to get the best-value AI tool stack, audit what you pay for, and compare 18 tools by capability, credits and price. Prices checked 2026-12-22.">
+<link rel="stylesheet" href="assets/site.css">
+<script>
+(function(){try{var t=localStorage.getItem("asa-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var l=localStorage.getItem("asa-lang");if(l==="zh")document.documentElement.lang="zh-Hant";}catch(e){}})();
+</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="logo"><img src="favicon.svg" alt="" width="30" height="30"></span><span class="txt">BundleCut</span><span class="brand-sub" data-i18n="brandSub"></span></a>
+    <button class="iconbtn menu" id="menuBtn" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav class="navlinks" id="navlinks">
+      <a href="#recommend" data-i18n="navRec"></a>
+      <a href="#audit" data-i18n="navAudit"></a>
+      <a href="#caps" data-i18n="navCaps"></a>
+      <a href="#agentic" data-i18n="navAgent"></a>
+      <a href="#compare" data-i18n="navCompare"></a>
+      <a href="#prices" data-i18n="navPrices"></a>
+    </nav>
+    <div class="ctrls">
+      <div class="seg" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="zh">繁中</button></div>
+      <button class="iconbtn" id="themeBtn" aria-label="Toggle theme"><span id="themeIcon">☀</span><span id="themeTxt" class="small"></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow"><span class="dot"></span><span data-i18n="eyebrow"></span></span>
+      <h1><span data-i18n="h1a"></span> <span class="hl" data-i18n="h1b"></span></h1>
+      <p class="lead" data-i18n="lead"></p>
+      <div class="trust">
+        <span class="chip"><b>18</b> <span data-i18n="chipTools"></span></span>
+        <span class="chip" data-i18n="chipChecked"></span>
+        <span class="chip" data-i18n="chipNoLogin"></span>
+        <span class="chip" data-i18n="chipLang"></span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="#audit" data-i18n="ctaAudit"></a>
+        <a class="btn" href="#compare" data-i18n="ctaCompare"></a>
+      </div>
+    </div>
+
+    <div class="card rec" id="recommend">
+      <div class="kicker" data-i18n="recKicker"></div>
+      <h2 data-i18n="recTitle"></h2>
+      <p class="muted small" style="margin-top:4px" data-i18n="recSub"></p>
+      <div class="roles" id="roles" role="radiogroup"></div>
+      <div class="budget">
+        <div class="budget-top"><span class="lbl" style="margin:0" data-i18n="budget"></span><div class="budget-val"><span id="budgetV"></span><small id="budgetTwd"></small></div></div>
+        <input type="range" id="budget" min="10" max="120" step="1" value="40" aria-label="Monthly budget">
+        <div class="range-ends"><span>$10</span><span>$120</span></div>
+      </div>
+      <div class="rec-out" id="recOut" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="audit">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="kicker" data-i18n="auditKicker"></div><h2 data-i18n="s1"></h2><p class="sub" data-i18n="s1sub"></p></div>
+      <div class="toolbar"><span class="muted small" data-i18n="billing"></span><div class="seg"><button data-bill="monthly"></button><button data-bill="annual"></button></div></div>
+    </div>
+    <div class="audit-grid">
+      <div class="card panel" id="pick">
+        <div class="toolbar"><button class="btn" id="example" data-i18n="example"></button><button class="btn" id="clear" data-i18n="clear"></button></div>
+        <div id="cats"></div>
+        <div class="usagebox">
+          <div><label for="shorts"><span data-i18n="shorts"></span>: <span id="shortsV"></span></label><input type="range" id="shorts" min="0" max="60" step="1" value="12"></div>
+          <div><label for="voice"><span data-i18n="voice"></span>: <span id="voiceV"></span></label><input type="range" id="voice" min="0" max="240" step="5" value="20"></div>
+        </div>
+      </div>
+      <div class="card panel sticky" id="result">
+        <h3 data-i18n="s2"></h3>
+        <div id="dash" class="dash" style="margin-top:12px"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="caps">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="kicker" data-i18n="capsKicker"></div><h2 data-i18n="s4"></h2><p class="sub" data-i18n="s4sub"></p></div>
+      <div class="filters" id="capFilters"></div>
+    </div>
+    <div id="capgrid" class="capgrid"></div>
+  </div>
+</section>
+
+<section class="block" id="agentic">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="kicker">Agentic</div><h2 data-i18n="s5"></h2><p class="sub" id="agintro"></p></div></div>
+    <div class="tblwrap agtable-wrap"><table class="agtable">
+      <thead><tr><th data-i18n="platform"></th><th data-i18n="can"></th><th data-i18n="limits"></th><th data-i18n="advice"></th></tr></thead>
+      <tbody id="agbody"></tbody>
+    </table></div>
+    <div class="agcards" id="agcards"></div>
+    <h3 style="margin-top:22px" data-i18n="personas"></h3>
+    <div class="personas" id="personas"></div>
+  </div>
+</section>
+
+<section class="block" id="compare">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="kicker" data-i18n="cmpKicker"></div><h2 data-i18n="cmpTitle"></h2><p class="sub" data-i18n="cmpSub"></p></div></div>
+    <div class="cmp-grid">
+      <a class="cmp" href="compare/dreamina-vs-kling-vs-runway.html"><span class="tag in" style="width:fit-content" data-i18n="cmpTagVideo"></span><h3>Dreamina vs Kling vs Runway</h3><p data-i18n="cmp1"></p><span class="more" data-i18n="cmpMore"></span></a>
+      <a class="cmp" href="compare/google-ai-pro-vs-chatgpt-plus-vs-grok.html"><span class="tag em" style="width:fit-content" data-i18n="cmpTagBundle"></span><h3>Google AI Pro vs ChatGPT Plus vs Grok</h3><p data-i18n="cmp2"></p><span class="more" data-i18n="cmpMore"></span></a>
+      <a class="cmp" href="compare/make-vs-n8n-vs-ai-agents.html"><span class="tag am" style="width:fit-content" data-i18n="cmpTagAuto"></span><h3>Make vs n8n vs AI Agents</h3><p data-i18n="cmp3"></p><span class="more" data-i18n="cmpMore"></span></a>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="prices">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="kicker" data-i18n="priceKicker"></div><h2 data-i18n="s3"></h2><p class="sub" data-i18n="s3sub"></p></div></div>
+    <div class="toolbar" style="margin-bottom:12px"><input type="search" id="search" data-i18n-ph="search" aria-label="Search"><select id="catfilter" aria-label="Category"></select></div>
+    <div class="tblwrap"><table>
+      <thead><tr><th data-i18n="tool"></th><th data-i18n="plan"></th><th data-i18n="mPrice"></th><th data-i18n="aPrice"></th><th data-i18n="inc"></th><th data-i18n="src"></th></tr></thead>
+      <tbody id="tbody"></tbody>
+    </table></div>
+    <h3 style="margin:20px 0 8px" data-i18n="notes"></h3>
+    <ul class="notes" id="notes"></ul>
+    <p class="notes" data-i18n="disclaimer" style="padding-left:0"></p>
+  </div>
+</section>
+
+<section class="block" id="alerts">
+  <div class="wrap">
+    <div class="news">
+      <div>
+        <span class="tag am" data-i18n="newsTag"></span>
+        <h2 style="margin-top:10px" data-i18n="newsTitle"></h2>
+        <p data-i18n="newsText"></p>
+      </div>
+      <div>
+        <form id="newsForm" novalidate>
+          <input type="email" id="newsEmail" data-i18n-ph="newsPh" aria-label="Email" autocomplete="email">
+          <button class="btn primary" type="submit" data-i18n="newsBtn"></button>
+        </form>
+        <div class="msg" id="newsMsg"></div>
+        <div class="beehiiv-slot" data-beehiiv-embed="placeholder" data-i18n="newsSlot"></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap cols">
+    <div data-i18n="footer"></div>
+    <div><a href="#recommend" data-i18n="navRec"></a> · <a href="#audit" data-i18n="navAudit"></a> · <a href="compare/dreamina-vs-kling-vs-runway.html">Dreamina vs Kling vs Runway</a> · <a href="compare/google-ai-pro-vs-chatgpt-plus-vs-grok.html">Google AI Pro vs ChatGPT Plus vs Grok</a> · <a href="compare/make-vs-n8n-vs-ai-agents.html">Make vs n8n vs AI Agents</a></div>
+  </div>
+</footer>
+<script>
+const DATA = {"meta": {"project": "AI stack audit MVP", "verified_date": "2026-12-22", "currency": "USD", "fx": {"source": "https://open.er-api.com/v6/latest/USD", "updated": "Tue, 22 Dec 2026 00:02:31 +0000", "usd_twd": 33.043897, "usd_eur": 0.934632, "usd_gbp": 0.782516}, "price_policy": "Regular listed prices; first-month and holiday promos excluded. Taxes excluded.", "version": 2, "tool_count": 18}, "categories": [{"id": "bundle", "en": "AI bundles & assistants", "zh": "大廠綜合套餐／AI 助理"}, {"id": "video", "en": "AI video", "zh": "AI 影片生成"}, {"id": "audio", "en": "Voice, editing & captions", "zh": "語音／剪輯／字幕"}, {"id": "image", "en": "Image & design", "zh": "圖片／設計"}, {"id": "automation", "en": "Automation & productivity", "zh": "自動化／效率"}], "tools": [{"id": "chatgpt", "name": "ChatGPT", "category": "bundle", "url": "https://chatgpt.com/pricing/", "plans": [{"id": "plus", "name": "Plus", "name_zh": "Plus", "monthly": 20, "annual_monthly": null, "annual_total": null, "includes_en": "GPT-6.3 advanced reasoning, image creation, deep research, Codex, voice with live video", "includes_zh": "GPT-6.3 進階推理、生圖、深度研究、Codex、語音含即時視訊"}, {"id": "pro", "name": "Pro", "name_zh": "Pro", "monthly": 100, "annual_monthly": null, "annual_total": null, "monthly_is_from": true, "includes_en": "From $100/mo; higher usage, frontier Pro model, up to $500/mo API credits", "includes_zh": "每月 $100 起；更高用量、Pro 旗艦模型、每月最高 $500 API 額度"}], "notes_en": "Official FAQ: individual Go/Plus are monthly plans only.", "notes_zh": "官方 FAQ：個人版 Go／Plus 只有月繳方案。", "affiliate": null, "verified_date": "2026-12-22", "capability": {"models_en": "GPT-6.3 and GPT-6 family; Pro adds the frontier Pro model", "models_zh": "GPT-6.3 與 GPT-6 系列；Pro 另有 Pro 旗艦模型", "strengths_en": "All-round assistant: writing, image creation, deep research, Codex coding, voice with live video, scheduled tasks and agentic actions across apps and files.", "strengths_zh": "全方位助理：寫作、生圖、深度研究、Codex 寫程式、語音含即時視訊、排程任務，以及跨 App 與檔案的代理操作。", "weaknesses_en": "Official page gives message/usage limits only as 'expanded' or 'maximum', no token counts. Individual Plus has no annual plan.", "weaknesses_zh": "官方只寫用量「擴充」或「最大」，沒有公布 token 數；個人版 Plus 沒有年繳。", "output_en": "Plus $20: expanded deep research, image creation, Codex and scheduled tasks. Exact counts per month are not published.", "output_zh": "Plus $20：擴充版深度研究、生圖、Codex 與排程任務。每月可用次數官方未公布。", "cp_en": "Good value as a single main assistant if you use research, images and tasks together.", "cp_zh": "如果研究、生圖和任務功能都會用到，作為單一主力助理 CP 值不錯。", "basis": "official (no token numbers published)"}}, {"id": "claude", "name": "Claude", "category": "bundle", "url": "https://claude.com/pricing", "plans": [{"id": "pro", "name": "Pro", "name_zh": "Pro", "monthly": 20, "annual_monthly": 16.67, "annual_total": 200, "includes_en": "Claude Code, projects, more Claude models, Claude in Chrome and Microsoft 365", "includes_zh": "Claude Code、專案、更多 Claude 模型、Chrome 與 Microsoft 365 版 Claude"}, {"id": "max", "name": "Max", "name_zh": "Max", "monthly": 100, "annual_monthly": null, "annual_total": null, "includes_en": "5x Pro usage, Fable up to half weekly limit, $100/mo API credits", "includes_zh": "Pro 5 倍用量、Fable（最多用每週上限一半）、每月 $100 API 額度"}, {"id": "ultra", "name": "Ultra", "name_zh": "Ultra", "monthly": 200, "annual_monthly": null, "annual_total": null, "includes_en": "10x Pro weekly usage, Fable, $200/mo API credits", "includes_zh": "Pro 每週用量 10 倍、Fable、每月 $200 API 額度"}], "notes_en": "Max and Ultra are billed monthly.", "notes_zh": "Max 與 Ultra 只提供月繳。", "affiliate": null, "verified_date": "2026-12-22", "capability": {"models_en": "Claude Opus / Sonnet / Haiku; Max and Ultra add Fable (up to half the weekly limit)", "models_zh": "Claude Opus／Sonnet／Haiku；Max 與 Ultra 另含 Fable（最多用每週上限一半）", "strengths_en": "Long-form writing and editing, coding with Claude Code, Research, handing off and scheduling tasks, Claude in Chrome and Microsoft 365.", "strengths_zh": "長文寫作與修改、Claude Code 寫程式、Research 研究、交付與排程任務、Chrome 與 Microsoft 365 版 Claude。", "weaknesses_en": "No native image/video generation focus; usage limits are time-window based (every 5 hours and weekly).", "weaknesses_zh": "不以生圖／生影片為主；用量以時間區間計算（每 5 小時與每週）。", "output_en": "Pro: more usage than Free every 5 hours and weekly. Max: 5x Pro usage. Ultra: 10x Pro weekly usage. No token counts published.", "output_zh": "Pro：每 5 小時與每週用量高於免費版。Max：Pro 的 5 倍。Ultra：每週用量為 Pro 的 10 倍。官方未公布 token 數。", "cp_en": "Strong for writing, document work and coding; Pro annual ($16.67/mo) is one of the cheaper $20-class assistants.", "cp_zh": "寫作、文件與程式很強；Pro 年繳折合每月 $16.67，是 20 美元級助理中較便宜的。", "basis": "official (no token numbers published)"}}, {"id": "google", "name": "Google AI", "category": "bundle", "url": "https://one.google.com/about/google-ai-plans/", "plans": [{"id": "plus", "name": "AI Plus", "name_zh": "AI Plus", "monthly": 4.99, "annual_monthly": null, "annual_total": null, "includes_en": "Gemini Helium, Google Flow (more access), Gemini Notebook, 400 GB storage", "includes_zh": "Gemini Helium、Google Flow（更多用量）、Gemini Notebook、400 GB 空間", "storage": "400 GB"}, {"id": "pro", "name": "AI Pro", "name_zh": "AI Pro", "monthly": 19.99, "annual_monthly": 16.67, "annual_total": 199.99, "includes_en": "Gemini Neon, Gemini in Docs/Sheets/Drive, Google Flow, Gemini Notebook, Deep Research, 5 TB storage, YouTube Premium Lite (select countries)", "includes_zh": "Gemini Neon、Docs/Sheets/Drive 內的 Gemini、Google Flow、Gemini Notebook、Deep Research、5 TB 空間、YouTube Premium Lite（部分國家）", "storage": "5 TB"}, {"id": "ultra", "name": "AI Ultra (5x)", "name_zh": "AI Ultra（5x）", "monthly": 99.99, "annual_monthly": null, "annual_total": null, "includes_en": "Gemini Carbon, highest limits, 20 TB storage, YouTube Premium family (select countries)", "includes_zh": "Gemini Carbon、最高用量上限、20 TB 空間、YouTube Premium 家庭方案（部分國家）", "storage": "20 TB"}, {"id": "ultra20", "name": "AI Ultra (20x)", "name_zh": "AI Ultra（20x）", "monthly": 199.99, "annual_monthly": null, "annual_total": null, "includes_en": "20x tier, 30 TB storage", "includes_zh": "20x 等級、30 TB 空間", "storage": "30 TB"}], "notes_en": "Storage is 5 TB on AI Pro as of the check date (not 2 TB). Flow credits per comparison table: Plus 1,000 / Pro 10,000 / Ultra 5x 25,000 per month.", "notes_zh": "查證日 AI Pro 內含 5 TB 空間（不是 2 TB）。比較表的 Flow 點數：Plus 每月 1,000／Pro 10,000／Ultra 5x 25,000。", "affiliate": null, "verified_date": "2026-12-22", "capability": {"models_en": "Gemini Neon (Pro), Gemini Carbon (Ultra), Nano Banana 3 images, Gemini Omni video, Veo 3 in Google Photos", "models_zh": "Gemini Neon（Pro）、Gemini Carbon（Ultra）、Nano Banana 3 生圖、Gemini Omni 影片、Google Photos 內的 Veo 3", "strengths_en": "Bundle value: Gemini, Deep Research, Gemini Notebook, Flow video credits, 5 TB storage (Pro), Gemini inside Gmail/Docs, YouTube Premium Lite (select countries).", "strengths_zh": "套餐價值：Gemini、Deep Research、Gemini Notebook、Flow 影片點數、5 TB 空間（Pro）、Gmail／Docs 內的 Gemini、YouTube Premium Lite（部分國家）。", "weaknesses_en": "Several features are limited to select countries; Flow credits are not published as seconds.", "weaknesses_zh": "部分功能只在特定國家提供；Flow 點數沒有公布可換算的秒數。", "output_en": "Google Flow credits/month: AI Plus 1,000 · AI Pro 10,000 · Ultra 5x 25,000 (comparison table). Seconds per credit not published.", "output_zh": "Google Flow 每月點數：AI Plus 1,000・AI Pro 10,000・Ultra 5x 25,000（比較表）。每點可生成幾秒官方未公布。", "cp_en": "Best bundle value per dollar if you also use Google storage, Docs and Flow.", "cp_zh": "如果雲端空間、Docs 和 Flow 都會用到，每美元的套餐價值最高。", "basis": "official"}}, {"id": "perplexity", "name": "Perplexity", "category": "bundle", "url": "https://www.perplexity.ai/pro", "plans": [{"id": "pro", "name": "Pro", "name_zh": "Pro", "monthly": null, "annual_monthly": 17, "annual_total": null, "includes_en": "Pro Search, top models (GPT-6.2 Sol, Claude Sonnet 5.5, Gemini 4 Neon), image and limited video generation, file analysis", "includes_zh": "Pro Search、頂級模型（GPT-6.2 Sol、Claude Sonnet 5.5、Gemini 4 Neon）、生圖與有限的影片生成、檔案分析"}], "notes_en": "Public pricing page shows only '$17/month when billed annually'. Monthly-billing price was not displayed, so totals use $17 as a lower-bound estimate and flag it.", "notes_zh": "公開定價頁只顯示「年繳折合每月 $17」，未顯示月繳價；試算以 $17 估算並標註。", "affiliate": null, "verified_date": "2026-12-22", "capability": {"models_en": "Choice of GPT-6.2 Sol, Claude Sonnet 5.5, Gemini 4 Neon and others", "models_zh": "可選 GPT-6.2 Sol、Claude Sonnet 5.5、Gemini 4 Neon 等", "strengths_en": "Answers with citations, Pro Search, Research reports, file analysis, Create files and apps, Perplexity Computer, Comet browser agent.", "strengths_zh": "附引用來源的回答、Pro Search、Research 報告、檔案分析、Create files and apps、Perplexity Computer、Comet 瀏覽器代理。", "weaknesses_en": "Pro limits are described as 'average use' weekly/monthly limits without numbers; monthly-billing price not shown publicly.", "weaknesses_zh": "Pro 的上限只寫「一般用量」的每週／每月限制，沒有數字；公開頁未顯示月繳價。", "output_en": "Pro: weekly Pro Search limit (average use), monthly Research and browser-agent limits. Enterprise Pro for reference lists 400 Pro Searches/week and 50 Research queries/month.", "output_zh": "Pro：Pro Search 每週上限（一般用量），Research 與瀏覽器代理為每月上限。企業版 Enterprise Pro 列出每週 400 次 Pro Search、每月 50 次 Research，僅供參考。", "cp_en": "Worth it mainly if cited research is your core need; otherwise overlaps with other assistants.", "cp_zh": "主要用途是需要附來源的研究時才划算，否則容易和其他助理重疊。", "basis": "official (limits partly unpublished)"}}, {"id": "grok", "name": "Grok", "category": "bundle", "url": "https://grok.com/plans", "plans": [{"id": "plus", "name": "Plus", "name_zh": "Plus", "monthly": 8, "annual_monthly": 6.67, "annual_total": 80, "includes_en": "Introductory plan: shared AI usage pool; Grok Chat, Voice, Imagine, Build; Grok API; X Premium checkmark", "includes_zh": "入門方案：共用 AI 用量池；Grok Chat、Voice、Imagine、Build；Grok API；X Premium 勾勾"}, {"id": "premium", "name": "Premium", "name_zh": "Premium", "monthly": 30, "annual_monthly": 25, "annual_total": 300, "includes_en": "4x Plus usage; Grok Bot, latest Grok models, AI images & videos, cloud agents & automations, code hosting & AI code reviews", "includes_zh": "Plus 4 倍用量；Grok Bot、最新 Grok 模型、AI 圖片與影片、雲端代理與自動化、程式碼託管與 AI 程式碼審查"}, {"id": "super", "name": "Super", "name_zh": "Super", "monthly": 100, "annual_monthly": 83.33, "annual_total": 1000, "includes_en": "15x Plus usage; priority model access at peak times; faster responses", "includes_zh": "Plus 15 倍用量；尖峰時段優先使用模型；回應更快"}, {"id": "ultra", "name": "Ultra", "name_zh": "Ultra", "monthly": 200, "annual_monthly": 166.67, "annual_total": 2000, "includes_en": "50x Plus usage; most powerful chat models; earliest access", "includes_zh": "Plus 50 倍用量；最強聊天模型；最早體驗新功能"}], "notes_en": "grok.com/plans (checked 2026-12-22). Usage is one shared weekly pool across Chat, Imagine, Voice and Build, shown as a percentage; no token numbers are published. X Premium+ includes SuperGrok access and Grok Bot per X Help, but X Premium pricing is localized ('starting at $3/month'), so no single USD price is listed.", "notes_zh": "grok.com/plans（2026-12-22 查證）。用量是 Chat、Imagine、Voice、Build 共用的每週額度池，以百分比顯示，官方未公布 token 數字。依 X 說明中心，X Premium+ 含 SuperGrok 與 Grok Bot，但 X Premium 價格依地區而異（「每月 $3 起」），因此不列單一美元價格。", "affiliate": null, "verified_date": "2026-12-22", "capability": {"models_en": "Latest Grok models (Grok 4.7 is the current first-party model in Grok Build); Grok Imagine for images and video", "models_zh": "最新 Grok 模型（Grok Build 目前的第一方模型為 Grok 4.7）；Grok Imagine 生圖與影片", "strengths_en": "Chat, Voice, Imagine image/video, Grok Build coding; Premium adds Grok Bot agents, cloud agents and automations. Plans include X Premium features.", "strengths_zh": "聊天、語音、Imagine 圖片／影片、Grok Build 寫程式；Premium 另含 Grok Bot 代理、雲端代理與自動化。方案也包含 X Premium 功能。", "weaknesses_en": "Usage is a shared weekly pool shown as a percentage; video and long coding tasks use much more of it than chat.", "weaknesses_zh": "用量是共用的每週額度池，以百分比顯示；生成影片或長時間寫程式消耗的額度遠高於聊天。", "output_en": "Relative weekly usage vs Plus: Premium 4x · Super 15x · Ultra 50x. Absolute token or video counts are not published.", "output_zh": "相對 Plus 的每週用量：Premium 4 倍・Super 15 倍・Ultra 50 倍。官方未公布實際 token 或影片數量。", "cp_en": "Plus at $8 is the cheapest paid assistant here; Premium $30 makes sense if you also want Grok Bot and X features.", "cp_zh": "Plus 每月 $8 是這裡最便宜的付費助理；如果也想用 Grok Bot 和 X 功能，Premium $30 才合適。", "basis": "official (relative usage only)"}}, {"id": "runway", "name": "Runway", "category": "video", "url": "https://runway.com/pricing", "plans": [{"id": "standard", "name": "Standard", "name_zh": "Standard", "monthly": 15, "annual_monthly": 12, "annual_total": 144, "includes_en": "625 credits/mo = 52s Gen-4.5; all video & image models, voice & music generation", "includes_zh": "每月 625 點＝52 秒 Gen-4.5；所有影片與圖像模型、語音與音樂生成", "gen45_seconds": 52}, {"id": "pro", "name": "Pro", "name_zh": "Pro", "monthly": 35, "annual_monthly": 28, "annual_total": 336, "includes_en": "2,250 credits/mo = 187s Gen-4.5; 1 custom voice clone", "includes_zh": "每月 2,250 點＝187 秒 Gen-4.5；1 個自訂聲音複製", "gen45_seconds": 187}], "affiliate": {"program": "Runway Rewards", "terms_en": "$15 per new subscriber using your code (application reviewed)", "terms_zh": "每推薦一位使用你折扣碼的新訂戶得 $15（需申請審核）", "url": "https://runway.com/reward", "verified": true}, "verified_date": "2026-12-22", "capability": {"models_en": "Gen-4.5, Aleph 2.0, plus third-party models such as Seedance 2.6, Kling 4.5, Nano Banana", "models_zh": "Gen-4.5、Aleph 2.0，以及 Seedance 2.6、Kling 4.5、Nano Banana 等第三方模型", "strengths_en": "High-control video generation and editing, many models in one workspace, voice/music generation.", "strengths_zh": "可控度高的影片生成與編輯，同一工作區可用多種模型，另有語音／音樂生成。", "weaknesses_en": "Standard credits are small for regular short-video output.", "weaknesses_zh": "如果固定產出短影音，Standard 的點數偏少。", "output_en": "Gen-4.5 costs 60 credits per 5 s. Standard 625 credits ≈ 52 s; Pro 2,250 ≈ 187 s. Gen-4 Image 1080p: 8 credits/image (Standard ≈ 78 images).", "output_zh": "Gen-4.5 每 5 秒 60 點。Standard 625 點≈52 秒；Pro 2,250 點≈187 秒。Gen-4 Image 1080p 每張 8 點（Standard 約 78 張）。", "cp_en": "Standard ≈ $0.29 per generated second of Gen-4.5 at $15 (estimate from official credit rates); Pro ≈ $0.19/s.", "cp_zh": "以官方點數換算估算：Standard 每生成 1 秒 Gen-4.5 約 $0.29（月繳 $15）；Pro 約每秒 $0.19。", "basis": "official rates + estimate"}}, {"id": "synthesia", "name": "Synthesia", "category": "video", "url": "https://www.synthesia.io/pricing", "plans": [{"id": "starter", "name": "Starter", "name_zh": "Starter", "monthly": 19, "annual_monthly": 14, "annual_total": 168, "includes_en": "1,250 credits/mo; AI avatar videos (current plan lineup is Basic / Starter / Pro, no Creator plan)", "includes_zh": "每月 1,250 點；AI 虛擬人影片（目前方案為 Basic／Starter／Pro，已無 Creator）"}, {"id": "pro", "name": "Pro", "name_zh": "Pro", "monthly": 89, "annual_monthly": 59, "annual_total": 708, "includes_en": "5 personal avatars, branded video pages, interactive videos", "includes_zh": "5 個個人虛擬人、品牌影片頁、互動影片"}], "notes_en": "Page showed a holiday first-month promo; regular prices recorded.", "notes_zh": "頁面顯示節日首月優惠，此處記錄原價。", "affiliate": {"program": "Synthesia Affiliate", "terms_en": "25% commission, 60-day cookie", "terms_zh": "25% 分潤，cookie 60 天", "url": "https://www.synthesia.io/partners/affiliates", "verified": true}, "verified_date": "2026-12-22", "capability": {"models_en": "AI avatars, Syren AI video agent, Seedance 2.6", "models_zh": "AI 虛擬人、Syren AI 影片代理、Seedance 2.6", "strengths_en": "Presenter/avatar videos from a script, dubbing and translation, training-style videos.", "strengths_zh": "用腳本生成虛擬人主講影片、配音與翻譯，適合教學型影片。", "weaknesses_en": "Less suited to cinematic or stylized short-form clips; Pro is expensive for solo creators.", "weaknesses_zh": "比較不適合電影感或風格化短片；Pro 對個人創作者偏貴。", "output_en": "Starter 1,250 credits/mo. Official: a 1-min Syren video typically uses 1,000–2,000 credits, so Starter ≈ 0.6–1.25 min of Syren video (estimate).", "output_zh": "Starter 每月 1,250 點。官方：1 分鐘 Syren 影片通常用 1,000–2,000 點，因此 Starter 約可做 0.6–1.25 分鐘 Syren 影片（估算）。", "cp_en": "Pay for avatar presenting, not for volume.", "cp_zh": "買的是虛擬人主講功能，不是產量。", "basis": "official + estimate"}}, {"id": "kling", "name": "Kling AI", "category": "video", "url": "https://app.klingai.com/global/membership/membership-plan", "plans": [{"id": "standard", "name": "Standard", "name_zh": "Standard", "monthly": 10, "annual_monthly": 10, "annual_total": 120, "includes_en": "660 credits/mo", "includes_zh": "每月 660 點", "credits": 660}, {"id": "pro", "name": "Pro", "name_zh": "Pro", "monthly": 37, "annual_monthly": 37, "annual_total": 444, "includes_en": "3,000 credits/mo", "includes_zh": "每月 3,000 點", "credits": 3000}], "notes_en": "Regular prices. Page showed first-month (monthly) and yearly promos (34% off), which are not used.", "notes_zh": "記錄原價；頁面顯示的首月與年繳促銷（34% off）不採用。", "affiliate": null, "verified_date": "2026-12-22", "capability": {"models_en": "Kling 4.5 Preview, Kling 4.0 Dolby Vision, Video 2.6 voice control, Kling Image 4.0", "models_zh": "Kling 4.5 Preview、Kling 4.0 Dolby Vision、Video 2.6 語音控制、Kling Image 4.0", "strengths_en": "Low entry price for video generation, 1080p/4K options on higher tiers.", "strengths_zh": "影片生成入門價低，高階方案有 1080p／4K 選項。", "weaknesses_en": "Official page does not state credits per second, so output per plan can't be converted reliably.", "weaknesses_zh": "官方頁沒有寫每秒消耗多少點，無法可靠換算各方案產量。", "output_en": "Standard 660 credits/mo · Pro 3,000 credits/mo. Output in seconds not published.", "output_zh": "Standard 每月 660 點・Pro 每月 3,000 點。可生成秒數官方未公布。", "cp_en": "Cheapest dedicated video plan in this list ($10), but compare output yourself before switching.", "cp_zh": "這份清單中最便宜的專門影片方案（$10），但換過去之前建議自己比較實際產量。", "basis": "official"}}, {"id": "dreamina", "name": "Dreamina (即夢)", "category": "video", "url": "https://dreamina.capcut.com/pricing/dreamina-price", "plans": [{"id": "basic", "name": "Basic", "name_zh": "Basic", "monthly": 15, "annual_monthly": 14.0, "annual_total": 167.99, "includes_en": "1,575 credits/mo (US); watermark removal, video extension, upscaling, lip sync; fast queue", "includes_zh": "每月 1,575 點（美國）；去浮水印、影片延長、畫質提升、對嘴配音；快速佇列", "credits": 1575}, {"id": "standard", "name": "Standard", "name_zh": "Standard", "monthly": 36, "annual_monthly": 34.17, "annual_total": 409.99, "includes_en": "3,885 credits/mo (US); same core benefits as Basic, more credits", "includes_zh": "每月 3,885 點（美國）；核心權益同 Basic，點數更多", "credits": 3885}], "notes_en": "Official US web regular renewal prices (Dreamina FAQ, reviewed Nov 17, 2026). The live plan cards on this computer showed GBP prices with first-period promos, which are not used. Annual renewals: Basic $167.99/yr, Standard $409.99/yr. Higher tiers: Advanced $79 (8,645 credits) / $159 (17,600), Ultra $520 (59,000). A separate '1-month' tab showed Basic $18, Standard $42.", "notes_zh": "官方美國網頁版原價續訂價（Dreamina FAQ，2026-11-17 核對）。這台電腦看到的方案卡顯示英鎊價格與首期優惠，不採用。年繳續訂：Basic 每年 $167.99、Standard 每年 $409.99。更高方案：Advanced $79（8,645 點）／$159（17,600 點）、Ultra $520（59,000 點）。另一個「1-month」分頁顯示 Basic $18、Standard $42。", "affiliate": null, "verified_date": "2026-12-22", "capability": {"models_en": "Seedance 2.5 / 2.0 video series, Seedream 5.0 / 5.5 images, Nano Banana Pro / Nano Banana 3, GPT Image", "models_zh": "Seedance 2.5／2.0 影片系列、Seedream 5.0／5.5 生圖、Nano Banana Pro／Nano Banana 3、GPT Image", "strengths_en": "Image + video + avatar/lip sync in one plan; popular with short-video creators; editing tools (extend, upscale, remove background).", "strengths_zh": "同一方案可生圖、生影片、虛擬人／對嘴；短影音創作者常用；另有延長、畫質提升、去背等編輯工具。", "weaknesses_en": "Credit cost varies by model, resolution and duration; many first-month promotions make real renewal cost easy to miss. Unlimited offers are model- and time-limited.", "weaknesses_zh": "點數消耗依模型、解析度和長度而不同；首月優惠多，容易忽略真正的續訂價。「無限生成」只限特定模型與期間。", "output_en": "Basic 1,575 credits · Standard 3,885 credits per month (US). Official says pricing-page video counts assume 5-second 720p Seedance 2.0 Mini clips; a paid-account Recreate job was quoted at 370 credits (Basic ≈ 4 such attempts). Regional cards showed ≈4 credits per GPT Image 2.5 image.", "output_zh": "Basic 每月 1,575 點・Standard 3,885 點（美國）。官方說明定價頁的影片數量以 5 秒 720p Seedance 2.0 Mini 估算；付費帳號一次 Recreate 任務報價 370 點（Basic 約可做 4 次）。地區方案卡顯示 GPT Image 2.5 每張約 4 點。", "cp_en": "Basic $15 buys 1,575 credits; heavier video users should compare Standard ($36) by their own credit quotes.", "cp_zh": "Basic $15 有 1,575 點；影片用量大的人，建議用自己任務的點數報價比較 Standard（$36）。", "basis": "official + estimate"}}, {"id": "heygen", "name": "HeyGen", "category": "video", "url": "https://www.heygen.com/pricing", "plans": [{"id": "creator", "name": "Creator", "name_zh": "Creator", "monthly": 29, "annual_monthly": 24, "annual_total": null, "includes_en": "600 credits; 1080p export, custom video avatar, up to 10 h text to speech", "includes_zh": "600 點；1080p 輸出、自訂虛擬人、最多 10 小時文字轉語音"}, {"id": "pro", "name": "Pro", "name_zh": "Pro", "monthly": 49, "annual_monthly": null, "annual_total": null, "monthly_is_from": true, "includes_en": "From $49/mo; 1,000 credits, 4K export", "includes_zh": "每月 $49 起；1,000 點、4K 輸出"}], "notes_en": "FAQ: Creator $29/month or $24/month annually.", "notes_zh": "官方 FAQ：Creator 月繳 $29，年繳折合每月 $24。", "affiliate": {"program": "HeyGen affiliate", "terms_en": "Not usable for this site per earlier check (program excludes pure SEO sites)", "terms_zh": "先前查核：該計畫排除純 SEO 站，本站不適用", "url": "https://www.heygen.com/", "verified": false}, "verified_date": "2026-12-22", "capability": {"models_en": "Avatar 6 / Avatar 6 Turbo, Video Agent, HeyGen Video 1, Seedance 2.5 (Pro)", "models_zh": "Avatar 6／Avatar 6 Turbo、Video Agent、HeyGen Video 1、Seedance 2.5（Pro）", "strengths_en": "Realistic talking avatars, custom avatar with your own voice, translation; up to 10 h text to speech on Creator.", "strengths_zh": "擬真說話虛擬人、用自己聲音的自訂虛擬人、翻譯；Creator 最多 10 小時文字轉語音。", "weaknesses_en": "Credits vary by model and duration; no official minutes-per-credit figure on the pricing page.", "weaknesses_zh": "點數依模型和長度而不同；定價頁沒有公布每點可做幾分鐘。", "output_en": "Creator 600 credits · Pro 1,000 credits. Minutes per credit not published.", "output_zh": "Creator 600 點・Pro 1,000 點。每點可做幾分鐘官方未公布。", "cp_en": "Good if you need avatar presenters; overlaps with Synthesia.", "cp_zh": "需要虛擬人主講時適合；和 Synthesia 功能重疊。", "basis": "official"}}, {"id": "elevenlabs", "name": "ElevenLabs", "category": "audio", "url": "https://elevenlabs.io/pricing", "plans": [{"id": "starter", "name": "Starter", "name_zh": "Starter", "monthly": 6, "annual_monthly": 5, "annual_total": 60, "includes_en": "30k credits/mo, ~30 min TTS, commercial license, instant voice cloning", "includes_zh": "每月 3 萬點、約 30 分鐘文字轉語音、商業授權、即時聲音複製", "tts_minutes": 30}, {"id": "creator", "name": "Creator", "name_zh": "Creator", "monthly": 22, "annual_monthly": 18.33, "annual_total": 220, "includes_en": "121k credits/mo, ~121 min TTS, professional voice cloning", "includes_zh": "每月 12.1 萬點、約 121 分鐘文字轉語音、專業聲音複製", "tts_minutes": 121}], "notes_en": "Annual = '2 months free' ($60/yr, $220/yr). First-month promos ignored.", "notes_zh": "年繳等於「送 2 個月」（每年 $60、$220）；首月優惠不採用。", "affiliate": {"program": "ElevenLabs Affiliates", "terms_en": "22% of payments for first 12 months", "terms_zh": "首 12 個月付款的 22%", "url": "https://elevenlabs.io/affiliates", "verified": true}, "verified_date": "2026-12-22", "capability": {"models_en": "Eleven v4 / v3 text to speech, voice cloning, dubbing, speech to text", "models_zh": "Eleven v4／v3 文字轉語音、聲音複製、配音翻譯、語音轉文字", "strengths_en": "Natural voiceovers, voice cloning, dubbing.", "strengths_zh": "自然的配音、聲音複製、翻譯配音。", "weaknesses_en": "Credits are shared across TTS, music, sound effects and dubbing, so mixed use lowers voice minutes.", "weaknesses_zh": "點數由文字轉語音、音樂、音效、配音翻譯共用，混用會讓可配音分鐘數變少。", "output_en": "Starter 30k credits ≈ 30 min TTS · Creator 121k credits ≈ 121 min TTS (plan cards).", "output_zh": "Starter 3 萬點≈30 分鐘文字轉語音・Creator 12.1 萬點≈121 分鐘（方案卡）。", "cp_en": "≈ $0.20 per TTS minute on Starter and ≈ $0.18 on Creator (official 'extra minute' rates shown on the page).", "cp_zh": "官方頁顯示的「額外每分鐘」價格：Starter 約每分鐘 $0.20、Creator 約 $0.18。", "basis": "official"}}, {"id": "descript", "name": "Descript", "category": "audio", "url": "https://www.descript.com/pricing", "plans": [{"id": "hobbyist", "name": "Hobbyist", "name_zh": "Hobbyist", "monthly": 24, "annual_monthly": 16, "annual_total": 192, "includes_en": "10 media hours/mo, 400 AI credits, transcription, Studio Sound, AI speech with voice clones, 1080p", "includes_zh": "每月 10 小時素材、400 AI 點數、轉錄、Studio Sound、AI 語音與聲音複製、1080p", "media_hours": 10}, {"id": "creator", "name": "Creator", "name_zh": "Creator", "monthly": 35, "annual_monthly": 24, "annual_total": 288, "includes_en": "30 media hours/mo, 800 AI credits, 4k export, AI video generation", "includes_zh": "每月 30 小時素材、800 AI 點數、4K 輸出、AI 影片生成", "media_hours": 30}], "affiliate": {"program": "Descript Affiliate", "terms_en": "$25 per new subscriber", "terms_zh": "每位新訂戶 $25", "url": "https://www.descript.com/affiliate", "verified": true}, "verified_date": "2026-12-22", "capability": {"models_en": "Underlord AI co-editor, Studio Sound, AI speech and voice clones", "models_zh": "Underlord AI 共同剪輯、Studio Sound、AI 語音與聲音複製", "strengths_en": "Edit video by editing text, transcription, captions, filler-word removal, clips.", "strengths_zh": "用改文字的方式剪影片、轉錄、字幕、去除口頭禪、切精華片段。", "weaknesses_en": "AI credits are shared by many AI features; exact credit cost per feature not listed in the summary.", "weaknesses_zh": "AI 點數由多種 AI 功能共用；摘要中未列出各功能消耗點數。", "output_en": "Hobbyist 10 media hours + 400 AI credits/mo · Creator 30 media hours + 800 AI credits/mo.", "output_zh": "Hobbyist 每月 10 小時素材＋400 AI 點數・Creator 每月 30 小時素材＋800 AI 點數。", "cp_en": "Strong value if you publish talking-head videos regularly: editing, captions and basic voice in one tool.", "cp_zh": "如果固定發布口播影片，剪輯、字幕和基本語音一個工具搞定，CP 值高。", "basis": "official"}}, {"id": "capcut", "name": "CapCut", "category": "audio", "url": "https://www.capcut.com/pricing", "plans": [{"id": "pro", "name": "Pro", "name_zh": "Pro", "monthly": 28.1, "annual_monthly": 21.3, "annual_total": 255.57, "listed_currency": "GBP", "listed_monthly": 21.99, "listed_annual_total": 199.99, "includes_en": "1,200 monthly AI credits, premium templates and Pro features, 1 TB storage, Seedance video generation", "includes_zh": "每月 1,200 AI 點數、進階範本與 Pro 功能、1 TB 空間、Seedance 影片生成"}], "notes_en": "Official page rendered prices in GBP (Pro £21.99/mo, £199.99/yr) from this computer. USD values are conversions at 1 GBP = 1.2779 USD (open.er-api.com, 2026-12-22) and will differ from US store pricing.", "notes_zh": "官方頁在這台電腦上顯示英鎊價格（Pro 每月 £21.99、每年 £199.99）。美元為換算值（1 英鎊 = 1.2779 美元，open.er-api.com，2026-12-22），可能與美國商店價格不同。", "affiliate": null, "verified_date": "2026-12-22", "capability": {"models_en": "CapCut editing suite with AI features, Seedance 2.5 / 2.0 Mini generation", "models_zh": "CapCut 剪輯工具含 AI 功能、Seedance 2.5／2.0 Mini 生成", "strengths_en": "Fast short-video editing, templates, captions, built-in AI generation.", "strengths_zh": "快速剪短影音、範本、字幕、內建 AI 生成。", "weaknesses_en": "Prices vary by region and platform; this check saw GBP pricing.", "weaknesses_zh": "價格依地區與平台不同；這次查到的是英鎊價格。", "output_en": "Pro: 1,200 monthly AI credits; 'generate up to 240 s at 720p or 600 s at 480p with Seedance 2.0 Mini'.", "output_zh": "Pro：每月 1,200 AI 點數；官方寫「使用 Seedance 2.0 Mini 最多可生成 240 秒 720p 或 600 秒 480p」。", "cp_en": "Good all-in-one editor; overlaps with Descript.", "cp_zh": "整合型剪輯工具，表現不錯；和 Descript 功能重疊。", "basis": "official"}}, {"id": "midjourney", "name": "Midjourney", "category": "image", "url": "https://docs.midjourney.com/hc/en-us/articles/27870484040333-Comparing-Midjourney-Plans", "plans": [{"id": "basic", "name": "Basic", "name_zh": "Basic", "monthly": 10, "annual_monthly": 8, "annual_total": 96, "includes_en": "3.3 fast GPU hr/mo (~800 images), no Relax mode", "includes_zh": "每月 3.3 小時快速 GPU（約 800 張圖）、無 Relax 模式"}, {"id": "standard", "name": "Standard", "name_zh": "Standard", "monthly": 30, "annual_monthly": 24, "annual_total": 288, "includes_en": "15 fast GPU hr/mo, unlimited Relax images", "includes_zh": "每月 15 小時快速 GPU、Relax 模式無限生圖"}], "affiliate": null, "verified_date": "2026-12-22", "capability": {"models_en": "Midjourney image and video models", "models_zh": "Midjourney 圖像與影片模型", "strengths_en": "Distinctive image style and control; Relax mode unlimited images from Standard up.", "strengths_zh": "獨特的圖像風格與控制；Standard 以上有 Relax 模式無限生圖。", "weaknesses_en": "Basic has no Relax mode; overlaps with image generation inside ChatGPT and Google AI.", "weaknesses_zh": "Basic 沒有 Relax 模式；和 ChatGPT、Google AI 內建的生圖功能重疊。", "output_en": "Basic 3.3 fast GPU hr/mo ≈ 800 images · Standard 15 fast hr ≈ plus unlimited Relax images.", "output_zh": "Basic 每月 3.3 小時快速 GPU≈800 張・Standard 15 小時快速 GPU，另有 Relax 無限生圖。", "cp_en": "Basic ≈ $0.0125 per image at $10 (estimate from official ~800 images).", "cp_zh": "以官方約 800 張估算，Basic 每張約 $0.0125（月繳 $10）。", "basis": "official + estimate"}}, {"id": "canva", "name": "Canva", "category": "image", "url": "https://www.canva.com/pricing/", "plans": [{"id": "pro", "name": "Pro", "name_zh": "Pro", "monthly": 18, "annual_monthly": 12, "annual_total": 144, "includes_en": "Premium templates and elements, 5 Brand Kits, high AI allowance, social scheduling", "includes_zh": "進階範本與素材、5 組 Brand Kit、高 AI 用量、社群排程"}], "affiliate": null, "verified_date": "2026-12-22", "capability": {"models_en": "Canva AI design tools, Magic-style generation, Affinity", "models_zh": "Canva AI 設計工具、AI 生成、Affinity", "strengths_en": "Templates, thumbnails, social posts, brand kits, scheduling.", "strengths_zh": "範本、縮圖、社群貼文、品牌套件、排程。", "weaknesses_en": "Not a specialist generator; AI allowance described only as 'high'.", "weaknesses_zh": "不是專門的生成工具；AI 用量只寫「高」。", "output_en": "Pro: high AI allowance, 5 Brand Kits, premium templates.", "output_zh": "Pro：高 AI 用量、5 組 Brand Kit、進階範本。", "cp_en": "Good value for design output rather than raw generation.", "cp_zh": "價值在設計產出，而不是單純生成。", "basis": "official"}}, {"id": "make", "name": "Make", "category": "automation", "url": "https://www.make.com/en/pricing", "plans": [{"id": "core", "name": "Core", "name_zh": "Core", "monthly": 16, "annual_monthly": 12, "annual_total": 144, "includes_en": "Price shown for 10,000 credits/mo tier; unlimited active scenarios, Make API", "includes_zh": "頁面顯示每月 10,000 點級距的價格；無限啟用情境、Make API"}, {"id": "pro", "name": "Pro", "name_zh": "Pro", "monthly": 28, "annual_monthly": 21, "annual_total": 252, "includes_en": "Price shown for 10,000 credits/mo tier; priority execution, custom variables", "includes_zh": "頁面顯示每月 10,000 點級距的價格；優先執行、自訂變數"}], "affiliate": {"program": "Make Affiliate", "terms_en": "35% for 12 months, 30-day cookie", "terms_zh": "12 個月內 35%，cookie 30 天", "url": "https://www.make.com/en/affiliate", "verified": true}, "verified_date": "2026-12-22", "capability": {"models_en": "Make AI Agents (beta), Make AI Toolkit, Maia", "models_zh": "Make AI Agents（beta）、Make AI Toolkit、Maia", "strengths_en": "Visual automation across 3,500+ apps; agents that use tools.", "strengths_zh": "跨 3,500+ 應用的視覺化自動化；可使用工具的代理。", "weaknesses_en": "Credit use grows with each module action; complex AI steps cost more.", "weaknesses_zh": "每個模組動作都消耗點數；複雜的 AI 步驟成本較高。", "output_en": "Price shown for the 10,000 credits/mo tier; each module action ≈ 1 credit.", "output_zh": "頁面顯示每月 10,000 點級距的價格；每個模組動作約 1 點。", "cp_en": "Core annual $12/mo is the cheapest automation plan here.", "cp_zh": "Core 年繳折合每月 $12，是這裡最便宜的自動化方案。", "basis": "official"}}, {"id": "n8n", "name": "n8n Cloud", "category": "automation", "url": "https://n8n.io/pricing/", "plans": [{"id": "starter", "name": "Starter", "name_zh": "Starter", "monthly": 25.68, "annual_monthly": 21.4, "annual_total": 256.79, "listed_currency": "EUR", "listed_monthly": 24, "listed_annual_monthly": 20, "includes_en": "2.5K workflow executions/mo, unlimited users and workflows, AI nodes", "includes_zh": "每月 2,500 次工作流執行、不限使用者與工作流、AI 節點"}, {"id": "pro", "name": "Pro", "name_zh": "Pro", "monthly": 64.2, "annual_monthly": 53.5, "annual_total": 641.96, "listed_currency": "EUR", "listed_monthly": 60, "listed_annual_monthly": 50, "includes_en": "10K workflow executions/mo, admin roles, workflow history", "includes_zh": "每月 1 萬次工作流執行、管理員角色、工作流歷史"}], "notes_en": "Official prices in EUR: Starter €24 monthly / €20 annual-monthly; Pro €60 / €50. USD converted at 1 EUR = 1.0699 USD (open.er-api.com, 2026-12-22).", "notes_zh": "官方以歐元計價：Starter 月繳 €24／年繳折合每月 €20；Pro €60／€50。美元以 1 歐元 = 1.0699 美元換算（open.er-api.com，2026-12-22）。", "affiliate": {"program": "n8n Affiliates", "terms_en": "30% for first 12 months", "terms_zh": "首 12 個月 30%", "url": "https://n8n.io/affiliates/", "verified": true}, "verified_date": "2026-12-22", "capability": {"models_en": "AI Agent node, AI steps, MCP client/server, Assistant", "models_zh": "AI Agent 節點、AI 步驟、MCP 用戶端／伺服器、Assistant", "strengths_en": "Flexible workflows and agents, self-host option, charged per workflow execution.", "strengths_zh": "彈性的工作流與代理，可自行架設，按工作流執行次數計費。", "weaknesses_en": "More technical to learn; priced in EUR.", "weaknesses_zh": "學習門檻較技術；以歐元計價。", "output_en": "Starter 2.5K executions/mo · Pro 10K executions/mo; unlimited steps per execution.", "output_zh": "Starter 每月 2,500 次執行・Pro 每月 1 萬次；每次執行不限步驟。", "cp_en": "Good for technical users running many steps per workflow.", "cp_zh": "適合每個工作流步驟多的技術型使用者。", "basis": "official"}}, {"id": "notion", "name": "Notion", "category": "automation", "url": "https://www.notion.com/pricing", "plans": [{"id": "plus", "name": "Plus", "name_zh": "Plus", "monthly": 12, "annual_monthly": 10, "annual_total": 120, "includes_en": "Trial of Notion AI only; forms, sites, charts", "includes_zh": "Notion AI 僅提供試用；表單、網站、圖表"}, {"id": "business", "name": "Business", "name_zh": "Business", "monthly": 24, "annual_monthly": 20, "annual_total": 240, "includes_en": "Notion Agent, Custom Agents, Notetaker, Enterprise Search; 1,500 AI credits/seat/mo", "includes_zh": "Notion Agent、Custom Agents、Notetaker、跨應用搜尋；每席每月 1,500 AI 點數"}], "notes_en": "Prices from the pricing page data (per seat).", "notes_zh": "價格取自定價頁資料（每席）。", "affiliate": null, "verified_date": "2026-12-22", "capability": {"models_en": "Notion Agent, Custom Agents, Notetaker", "models_zh": "Notion Agent、Custom Agents、Notetaker", "strengths_en": "Docs, databases and AI in one workspace; agents on Business.", "strengths_zh": "文件、資料庫和 AI 在同一個工作區；Business 才有完整代理。", "weaknesses_en": "Plus only has a trial of Notion AI.", "weaknesses_zh": "Plus 的 Notion AI 只是試用。", "output_en": "Business: 1,500 standard AI credits + 500 select credits per seat/month.", "output_zh": "Business：每席每月 1,500 標準 AI 點數＋500 select 點數。", "cp_en": "Worth it if your notes and content planning already live in Notion.", "cp_zh": "如果你的筆記和內容規劃本來就在 Notion，才比較划算。", "basis": "official"}}], "overlap_rules": [{"id": "chat_multi", "type": "duplicate_assistants", "severity": "high", "tools": ["chatgpt", "claude", "perplexity", "google", "grok"], "min_count": 2, "title_en": "Two or more paid AI assistants", "title_zh": "同時付費訂閱兩個以上 AI 助理", "detail_en": "ChatGPT, Claude, Perplexity, Google AI and Grok all cover general chat, writing, research and file analysis. Most solo creators can keep one main assistant. Keep the bundle if it also gives you storage or video credits you use.", "detail_zh": "ChatGPT、Claude、Perplexity、Google AI、Grok 都能處理一般對話、寫作、研究和檔案分析，多數個人創作者留一個主力就夠。若套餐附的雲端空間或影片點數你真的有用到，就保留套餐。"}, {"id": "google_storage", "type": "bundle_includes", "severity": "medium", "bundle": "google", "bundle_plans": ["plus", "pro", "ultra", "ultra20"], "included": "cloud_storage", "title_en": "Google AI already includes cloud storage", "title_zh": "Google AI 已內含雲端空間", "detail_en": "Google AI Plus includes 400 GB, AI Pro 5 TB, Ultra 5x 20 TB. If you pay separately for Google One storage, that may be duplicated. (A storage plan is not in this calculator's list.)", "detail_zh": "Google AI Plus 含 400 GB、AI Pro 含 5 TB、Ultra 5x 含 20 TB。如果你另外付費訂 Google One 空間，可能重複付費。（本試算清單未列空間方案。）"}, {"id": "google_video", "type": "bundle_may_cover", "severity": "medium", "bundle": "google", "bundle_plans": ["pro", "ultra", "ultra20"], "covered": ["runway", "kling", "dreamina"], "usage": "video_seconds", "title_en": "Google AI Pro/Ultra includes Google Flow video credits", "title_zh": "Google AI Pro／Ultra 已內含 Google Flow 影片點數", "detail_en": "If your AI video needs are light, Google Flow inside Google AI Pro may cover them, so a separate Runway, Kling or Dreamina plan may be optional. Flow credit-to-seconds conversion is not published, so check your own usage before cancelling.", "detail_zh": "如果你的 AI 影片需求不大，Google AI Pro 內含的 Google Flow 可能就夠用，另外訂 Runway、Kling 或 Dreamina 可以再評估。Flow 點數換算成秒數官方未公布，取消前請先看自己的實際用量。"}, {"id": "chatgpt_image", "type": "bundle_may_cover", "severity": "low", "bundle": "chatgpt", "bundle_plans": ["plus", "pro"], "covered": ["midjourney"], "title_en": "ChatGPT Plus already creates images", "title_zh": "ChatGPT Plus 已可生圖", "detail_en": "ChatGPT Plus lists more complex and accurate image creation, and Google AI lists image generation and editing. If you only need occasional images or thumbnails, a separate Midjourney plan may overlap. Midjourney still has strengths for style control.", "detail_zh": "ChatGPT Plus 內含更複雜精準的生圖，Google AI 也內含生圖與編輯。如果你只是偶爾做圖或縮圖，另外訂 Midjourney 可能重疊；但 Midjourney 在風格控制上仍有優勢。"}, {"id": "google_image", "type": "bundle_may_cover", "severity": "low", "bundle": "google", "bundle_plans": ["plus", "pro", "ultra", "ultra20"], "covered": ["midjourney"], "title_en": "Google AI already generates and edits images", "title_zh": "Google AI 已可生圖與修圖", "detail_en": "Google AI plans list image generation and editing (Nano Banana). Occasional image needs may not require Midjourney.", "detail_zh": "Google AI 方案內含生圖與編輯（Nano Banana）。偶爾做圖的話，不一定需要 Midjourney。"}, {"id": "google_research", "type": "bundle_may_cover", "severity": "medium", "bundle": "google", "bundle_plans": ["pro", "ultra", "ultra20"], "covered": ["perplexity"], "title_en": "Google AI Pro includes Deep Research and Gemini Notebook", "title_zh": "Google AI Pro 已內含 Deep Research 與 Gemini Notebook", "detail_en": "Perplexity Pro is mainly a research/answer tool. Google AI Pro includes Gemini Deep Research and Gemini Notebook, so paying for both may overlap.", "detail_zh": "Perplexity Pro 主要是研究與問答工具；Google AI Pro 已含 Gemini Deep Research 與 Gemini Notebook，兩個都付費可能重疊。"}, {"id": "descript_voice", "type": "tool_may_cover", "severity": "medium", "keeper": "descript", "covered": ["elevenlabs"], "usage": "voice_minutes", "title_en": "Descript includes transcription and AI speech", "title_zh": "Descript 已內含轉錄與 AI 語音", "detail_en": "Descript includes transcription, captions, Studio Sound and AI speech with custom voice clones. If you mostly need transcription/captions or basic voiceover, a separate ElevenLabs plan may overlap. ElevenLabs is still stronger for premium voice cloning and dubbing.", "detail_zh": "Descript 內含轉錄、字幕、Studio Sound，以及可自訂聲音複製的 AI 語音。如果你主要需要轉錄／字幕或基本配音，另外訂 ElevenLabs 可能重疊；但 ElevenLabs 在高品質聲音複製與配音上仍較強。"}, {"id": "heygen_voice", "type": "tool_may_cover", "severity": "low", "keeper": "heygen", "covered": ["elevenlabs"], "title_en": "HeyGen Creator includes up to 10 hours of text to speech", "title_zh": "HeyGen Creator 內含最多 10 小時文字轉語音", "detail_en": "If your voiceovers are for avatar videos made in HeyGen, its built-in HeyGen Voice may be enough.", "detail_zh": "如果你的配音是用在 HeyGen 做的虛擬人影片，內建的 HeyGen Voice 可能就夠。"}, {"id": "edit_dup", "type": "same_category", "severity": "medium", "tools": ["descript", "capcut"], "min_count": 2, "title_en": "Descript and CapCut both edit and caption short videos", "title_zh": "Descript 與 CapCut 都能剪輯並上字幕", "detail_en": "Both handle editing, captions and AI cleanup. Keeping one main editor is usually enough unless you rely on a feature unique to the other.", "detail_zh": "兩者都能剪輯、上字幕和 AI 修音。除非你依賴其中一個獨有的功能，通常留一個主力剪輯工具就夠。"}, {"id": "automation_dup", "type": "same_category", "severity": "high", "tools": ["make", "n8n"], "min_count": 2, "title_en": "Make and n8n do the same job", "title_zh": "Make 與 n8n 功能定位相同", "detail_en": "Both are workflow automation platforms. Running both paid plans is rarely needed for a solo creator.", "detail_zh": "兩者都是工作流程自動化平台，個人創作者很少需要同時付費訂兩個。"}, {"id": "notion_ai", "type": "info", "severity": "low", "tools": ["notion"], "title_en": "Notion Plus only has a trial of Notion AI", "title_zh": "Notion Plus 的 Notion AI 只是試用", "detail_en": "Full Notion AI (Notion Agent) is on Business. If you pay for Plus expecting AI, check which plan you actually have.", "detail_zh": "完整的 Notion AI（Notion Agent）在 Business 方案。如果你是為了 AI 訂 Plus，請確認自己實際的方案。"}, {"id": "same_category_choice", "note": "For Make+n8n and Descript+CapCut duplicates the prototype suggests dropping the more expensive one (keep the cheaper). Users can override."}, {"id": "video_dup", "type": "same_category", "severity": "medium", "tools": ["runway", "kling", "dreamina"], "min_count": 2, "title_en": "Two or more dedicated AI video generators", "title_zh": "同時訂兩個以上專門的 AI 影片生成工具", "detail_en": "Runway, Kling and Dreamina all generate AI video clips (Dreamina also makes images). Unless you need a specific model from each, keeping one and using its credits fully is usually cheaper. Compare by your own credit quotes, because each tool prices credits differently.", "detail_zh": "Runway、Kling、Dreamina 都能生成 AI 影片片段（Dreamina 也能生圖）。除非你需要各自特定的模型，通常留一個、把點數用好用滿比較省。各家點數計價方式不同，建議用自己任務的點數報價來比較。"}, {"id": "grok_imagine", "type": "bundle_may_cover", "severity": "low", "bundle": "grok", "bundle_plans": ["plus", "premium", "super", "ultra"], "covered": ["midjourney"], "title_en": "Grok includes Imagine image generation", "title_zh": "Grok 已內含 Imagine 生圖", "detail_en": "Grok plans list Imagine for images (and videos on Premium). If you only need occasional images, a separate Midjourney plan may overlap. Imagine shares Grok's weekly usage pool.", "detail_zh": "Grok 方案內含 Imagine 生圖（Premium 另含影片）。如果你只是偶爾做圖，另外訂 Midjourney 可能重疊。Imagine 和 Grok 其他功能共用每週額度池。"}], "usage_model": {"video": {"input": "shorts_per_month", "assumptions": {"generated_seconds_per_short": 6, "retries_multiplier": 3, "seconds_per_short_with_retries": 18}, "assumption_note_en": "Estimate only: assumes ~6 s of generated AI footage per short and ~3x credits for retries/variations, i.e. ~18 s of generated video per short. Real usage varies a lot by model and style.", "assumption_note_zh": "僅為估算：假設每支短影音約用 6 秒 AI 生成畫面，加上重試／多版本約 3 倍點數，即每支約 18 秒生成影片。實際用量會因模型與風格差很多。", "capacities": [{"tool": "runway", "plan": "standard", "gen45_seconds": 52, "shorts_estimate": 2}, {"tool": "runway", "plan": "pro", "gen45_seconds": 187, "shorts_estimate": 10}, {"tool": "kling", "plan": "standard", "credits": 660}, {"tool": "kling", "plan": "pro", "credits": 3000}]}, "voice": {"input": "voice_minutes_per_month", "capacities": [{"tool": "elevenlabs", "plan": "starter", "tts_minutes": 30}, {"tool": "elevenlabs", "plan": "creator", "tts_minutes": 121}], "note_en": "ElevenLabs plan cards list ~30 min (Starter) and ~121 min (Creator) of text to speech.", "note_zh": "ElevenLabs 方案卡列出文字轉語音約 30 分鐘（Starter）與約 121 分鐘（Creator）。"}}, "agentic": {"verified_date": "2026-12-22", "intro_en": "Agentic features let an AI plan and carry out multi-step work (research, files, browser, apps) instead of only answering. They save time on repeatable work, but they use more of your allowance and still need your review.", "intro_zh": "Agentic（代理）功能讓 AI 不只回答問題，還能規劃並執行多步驟工作（研究、檔案、瀏覽器、App）。處理重複性工作能省時間，但會消耗更多額度，而且仍需要你最後把關。", "platforms": [{"id": "chatgpt", "name": "ChatGPT", "source": "https://chatgpt.com/pricing/", "can_en": "Agentic actions across apps and files, scheduled tasks, built-in browser, deep research reports, Codex for coding and building, proactive assistant 'Dots' (Plus and up).", "can_zh": "跨 App 與檔案的代理操作、排程任務、內建瀏覽器、深度研究報告、Codex 寫程式與建置，以及主動式助理「Dots」（Plus 以上）。", "limits_en": "Plus usage is 'expanded', not unlimited; long agent runs and deep research use more. Check outputs and anything it sends or changes.", "limits_zh": "Plus 的用量是「擴充」而非無限；長時間代理任務和深度研究會消耗更多。它送出或修改的內容都要檢查。", "advice_en": "Good default for a solo creator who wants one assistant for research, drafts and simple recurring tasks.", "advice_zh": "適合想用一個助理處理研究、草稿和簡單例行任務的個人創作者。"}, {"id": "claude", "name": "Claude", "source": "https://claude.com/product/cowork", "can_en": "Cowork works in folders and tools you choose and delivers work for review; built-in browser for web tasks; scheduled recurring tasks that run with the laptop closed; Research; Claude Code for building tools and sites.", "can_zh": "Cowork 會在你指定的資料夾與工具中工作，完成後交給你審閱；內建瀏覽器處理網頁任務；可排程重複任務，闔上筆電也會繼續跑；Research 研究；Claude Code 可做工具和網站。", "limits_en": "Cowork desktop app is on Pro, Max, Ultra and Team. Usage is limited per 5 hours and per week; big tasks can hit limits.", "limits_zh": "Cowork 桌面版在 Pro、Max、Ultra、Team 方案提供。用量以每 5 小時和每週計算，大型任務可能很快用完。", "advice_en": "Strong for writing-heavy work, organizing files, recurring reports, and building small tools.", "advice_zh": "適合大量寫作、整理檔案、定期報告，以及製作小工具。"}, {"id": "google", "name": "Google Gemini", "source": "https://one.google.com/about/google-ai-plans/", "can_en": "Deep Research browses and analyzes many sites into a report; Tasks in Gemini plans steps, browses and keeps working in the background; Gemini agent (rolling out in some countries); Gemini inside Gmail, Docs, Sheets.", "can_zh": "Deep Research 會瀏覽並分析大量網站，整理成報告；Tasks in Gemini 會規劃步驟、瀏覽網頁並在背景持續處理；Gemini agent（部分國家陸續推出）；Gmail、Docs、Sheets 內的 Gemini。", "limits_en": "Availability varies by country; Google AI subscribers get more access to Tasks. Background tasks still need review before acting on results.", "limits_zh": "功能依國家而異；Google AI 訂閱者可使用更多 Tasks。背景任務的結果在採用前仍需檢查。", "advice_en": "Best if your work already lives in Google Drive, Gmail and Docs, and you want storage plus Flow in the same plan.", "advice_zh": "如果你的工作本來就在 Google Drive、Gmail、Docs，又想同時有雲端空間和 Flow，這是最合適的。"}, {"id": "perplexity", "name": "Perplexity", "source": "https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you", "can_en": "Research reports, Create files and apps, Perplexity Computer with Brain memory (Pro), Comet browser agent.", "can_zh": "Research 報告、Create files and apps、Perplexity Computer 與 Brain 記憶（Pro）、Comet 瀏覽器代理。", "limits_en": "Pro has monthly limits on Research, browser agent and file/app creation; exact Pro numbers are not published.", "limits_zh": "Pro 的 Research、瀏覽器代理、檔案／App 建立都有每月上限；Pro 的實際數字官方未公布。", "advice_en": "Choose it when cited research is the main job; otherwise it often overlaps with your main assistant.", "advice_zh": "主要工作是需要附來源的研究時再選它；否則常和主力助理重疊。"}, {"id": "grok", "name": "Grok", "source": "https://grok.com/plans", "can_en": "Grok Build for coding and building; Premium adds Grok Bot (AI teammates that work in your tools, with scheduled routines and approval), cloud agents and automations.", "can_zh": "Grok Build 可寫程式與建置；Premium 另含 Grok Bot（在你的工具中工作的 AI 隊友，可設定例行任務並需要核准）、雲端代理與自動化。", "limits_en": "Grok Bot is listed from Premium ($30), not Plus ($8). Agents draw from the shared weekly usage pool, and long runs use much more than chat.", "limits_zh": "Grok Bot 從 Premium（$30）開始提供，Plus（$8）沒有。代理會消耗共用的每週額度池，長時間執行比聊天耗用多很多。", "advice_en": "Plus is a low-cost assistant; upgrade to Premium only if you will actually use Grok Bot or the higher usage.", "advice_zh": "Plus 是低價助理；只有真的會用到 Grok Bot 或需要更多用量時，再升級 Premium。"}, {"id": "make_n8n", "name": "Make / n8n", "source": "https://n8n.io/ai-agents/", "can_en": "Workflow automation across apps on a schedule or trigger; AI agent steps where judgment is needed; n8n can mix fixed workflows with agents and shows every step for review.", "can_zh": "依排程或觸發條件跨 App 自動執行工作流；需要判斷的地方可加入 AI 代理步驟；n8n 能把固定流程和代理混用，並可查看每一步以便檢查。", "limits_en": "You design and maintain the flow; Make charges credits per module action, n8n per workflow execution. Model calls may add API costs.", "limits_zh": "流程需要自己設計和維護；Make 按模組動作扣點數，n8n 按工作流執行次數計費。呼叫模型可能另有 API 費用。", "advice_en": "For repeatable, rule-based jobs (moving data, posting drafts to a sheet, daily reports), a workflow is usually more predictable and cheaper than an open-ended agent.", "advice_zh": "對於可重複、規則明確的工作（搬資料、把草稿寫進表格、每日報表），工作流通常比開放式代理更穩定、更省。"}], "personas": [{"en_name": "Content creator", "zh_name": "純內容創作者", "en": "Keep one main assistant (for scripts, research, images) plus one editor. Add a video generator only if your output needs it. Avoid paying for two assistants.", "zh": "留一個主力助理（寫腳本、研究、生圖）加一個剪輯工具。影片生成工具只在產出真的需要時再加。避免同時付費兩個助理。"}, {"en_name": "One-person business / freelancer", "zh_name": "一人公司／接案", "en": "One assistant with agent features for research, documents and recurring reports (ChatGPT Plus, Claude Pro or Google AI Pro), plus one automation tool if you repeat the same admin steps.", "zh": "選一個有代理功能的助理處理研究、文件和定期報告（ChatGPT Plus、Claude Pro 或 Google AI Pro）；如果常重複同樣的行政步驟，再加一個自動化工具。"}, {"en_name": "Building an automated side business", "zh_name": "想搭自動化小生意的人", "en": "Use Make or n8n as the reliable backbone for scheduled jobs, and call an AI model only in steps that need judgment. Keep agent subscriptions only for building and supervising those flows.", "zh": "用 Make 或 n8n 當排程工作的穩定骨幹，只在需要判斷的步驟呼叫 AI 模型。代理類訂閱只保留用來建立和監督這些流程。"}]}};
+
+// Shared calculation logic (plain JS)
+const FX_TWD = DATA.meta.fx.usd_twd;
+const SEC_PER_SHORT = DATA.usage_model.video.assumptions.seconds_per_short_with_retries;
+function toolById(id){ return DATA.tools.find(t => t.id === id); }
+function planOf(id, pid){ const t = toolById(id); return t.plans.find(p => p.id === pid) || t.plans[0]; }
+function priceOf(id, pid, billing){
+  const p = planOf(id, pid);
+  if (billing === "annual" && p.annual_monthly != null) return { v: p.annual_monthly, basis: "annual" };
+  if (p.monthly != null) return { v: p.monthly, basis: p.annual_monthly != null && billing === "annual" ? "monthly_only" : "monthly" };
+  return { v: p.annual_monthly, basis: "annual_only" };
+}
+function usd(n){ return "$" + (Math.round(n * 100) / 100).toLocaleString("en-US", {minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2}); }
+function twd(n){ return "NT$" + Math.round(n * FX_TWD).toLocaleString("en-US"); }
+
+function analyze(sel, billing, shorts, voiceMin){
+  const ids = Object.keys(sel);
+  const items = ids.map(id => { const pr = priceOf(id, sel[id], billing); return { id, plan: sel[id], price: pr.v, basis: pr.basis, tool: toolById(id) }; });
+  const monthly = items.reduce((s, x) => s + x.price, 0);
+  const removed = {}; // id -> {saving, rule}
+  const findings = [];
+  const P = (id) => priceOf(id, sel[id], billing).v;
+  const has = (id) => ids.includes(id);
+  const label = (id) => { const t = toolById(id); return t.name + " " + planOf(id, sel[id]).name; };
+
+  // 1. multiple assistants
+  const assistants = ["chatgpt","claude","perplexity","google","grok"].filter(has);
+  if (assistants.length >= 2) {
+    let keep;
+    if (has("google") && sel.google !== "plus") keep = "google";
+    else keep = assistants.slice().sort((a,b) => P(b) - P(a))[0];
+    const drop = assistants.filter(a => a !== keep);
+    drop.forEach(d => { removed[d] = { rule: "chat_multi" }; });
+    findings.push({ rule: "chat_multi", severity: "high", keep, drop, saving: drop.reduce((s,d) => s + P(d), 0) });
+  }
+  // 2. automation duplicate
+  if (has("make") && has("n8n")) {
+    const drop = P("make") >= P("n8n") ? "make" : "n8n";
+    const keep = drop === "make" ? "n8n" : "make";
+    removed[drop] = { rule: "automation_dup" };
+    findings.push({ rule: "automation_dup", severity: "high", keep, drop: [drop], saving: P(drop) });
+  }
+  // 3. editors duplicate
+  if (has("descript") && has("capcut")) {
+    const drop = P("descript") >= P("capcut") ? "descript" : "capcut";
+    const keep = drop === "descript" ? "capcut" : "descript";
+    if (!removed[drop]) removed[drop] = { rule: "edit_dup" };
+    findings.push({ rule: "edit_dup", severity: "medium", keep, drop: [drop], saving: removed[drop].rule === "edit_dup" ? P(drop) : 0 });
+  }
+  const estVideoSec = shorts * SEC_PER_SHORT;
+  const g = has("google") && sel.google !== "plus";
+  // 4. Google bundle may cover video
+  if (g) {
+    const cov = ["runway","kling","dreamina"].filter(has);
+    if (cov.length) {
+      const light = estVideoSec <= 52;
+      const drop = [];
+      cov.forEach(c => { if (light && !removed[c]) { removed[c] = { rule: "google_video" }; drop.push(c); } });
+      findings.push({ rule: "google_video", severity: "medium", keep: "google", drop, candidates: cov, light, saving: drop.reduce((s,d) => s + P(d), 0), estVideoSec });
+    }
+  }
+  // 4b. multiple dedicated video generators
+  const vids = ["runway","kling","dreamina"].filter(id => has(id) && !removed[id]);
+  if (vids.length >= 2) {
+    const keep = vids.slice().sort((a,b) => P(a) - P(b))[0];
+    const drop = vids.filter(v => v !== keep);
+    drop.forEach(x => { removed[x] = { rule: "video_dup" }; });
+    findings.push({ rule: "video_dup", severity: "medium", keep, drop, saving: drop.reduce((s,x) => s + P(x), 0) });
+  }
+  // 5. research overlap
+  if (g && has("perplexity")) {
+    const already = !!removed["perplexity"];
+    if (!already) removed["perplexity"] = { rule: "google_research" };
+    findings.push({ rule: "google_research", severity: "medium", keep: "google", drop: already ? [] : ["perplexity"], saving: already ? 0 : P("perplexity") });
+  }
+  // 6. image overlap
+  const imgKeepers = [];
+  if (has("chatgpt")) imgKeepers.push("chatgpt");
+  if (has("google")) imgKeepers.push("google");
+  if (has("midjourney") && imgKeepers.length) {
+    findings.push({ rule: has("chatgpt") ? "chatgpt_image" : "google_image", severity: "low", keep: imgKeepers[0], drop: [], candidates: ["midjourney"], saving: 0, optional: P("midjourney") });
+  }
+  if (has("grok") && has("midjourney") && !imgKeepers.length) {
+    findings.push({ rule: "grok_imagine", severity: "low", keep: "grok", drop: [], candidates: ["midjourney"], saving: 0, optional: P("midjourney") });
+  }
+  // 7. Descript covers voice
+  if (has("descript") && has("elevenlabs") && !removed["descript"]) {
+    findings.push({ rule: "descript_voice", severity: "medium", keep: "descript", drop: [], candidates: ["elevenlabs"], saving: 0, optional: removed["elevenlabs"] ? 0 : P("elevenlabs") });
+  }
+  if (has("heygen") && has("elevenlabs")) {
+    findings.push({ rule: "heygen_voice", severity: "low", keep: "heygen", drop: [], candidates: ["elevenlabs"], saving: 0, optional: P("elevenlabs") });
+  }
+  if (has("google")) findings.push({ rule: "google_storage", severity: "info", keep: "google", drop: [], saving: 0 });
+  if (has("notion") && sel.notion === "plus") findings.push({ rule: "notion_ai", severity: "info", keep: "notion", drop: [], saving: 0 });
+
+  const saving = Object.keys(removed).reduce((s, id) => s + P(id), 0);
+  const lean = items.filter(x => !removed[x.id]);
+
+  // usage checks
+  const usage = [];
+  if (has("elevenlabs")) {
+    const cap = planOf("elevenlabs", sel.elevenlabs).tts_minutes;
+    usage.push({ kind: "voice", plan: label("elevenlabs"), need: voiceMin, cap, ok: voiceMin <= cap,
+      upgrade: sel.elevenlabs === "starter" && voiceMin > 30 && voiceMin <= 121 });
+  } else if (voiceMin > 0) {
+    usage.push({ kind: "voice_none", need: voiceMin });
+  }
+  if (shorts > 0) {
+    if (has("runway")) {
+      const cap = planOf("runway", sel.runway).gen45_seconds;
+      usage.push({ kind: "video_runway", plan: label("runway"), need: estVideoSec, cap, ok: estVideoSec <= cap, shorts });
+    }
+    if (g) usage.push({ kind: "video_google", plan: label("google"), need: estVideoSec, shorts });
+    if (!has("runway") && !g && !has("kling") && !has("dreamina") && !has("synthesia") && !has("heygen")) usage.push({ kind: "video_none", shorts });
+  }
+  return { items, monthly, yearly: monthly * 12, findings, removed, saving, lean, leanMonthly: monthly - saving, usage, estVideoSec, count: items.length };
+}
+
+const I18N = {
+en: {
+ title: "BundleCut", tagline: "See what your AI subscriptions really cost, where bundles overlap, and what a leaner creator stack could look like.",
+ proto: "Prototype · prices checked 2026-12-22 on official pricing pages · estimates only",
+ langLabel: "Language", billing: "Billing", monthly: "Monthly", annual: "Annual",
+ s1: "Your AI subscriptions", s1sub: "Turn on what you pay for, then pick the plan.",
+ usage: "Your monthly output", shorts: "Short videos per month", voice: "Voiceover minutes per month",
+ example: "Load example stack", clear: "Clear all", off: "Not subscribed",
+ s2: "Your bill and overlap check", subs: "Subscriptions", perMonth: "per month", perYear: "per year", approx: "approx.",
+ now: "Current stack", lean: "After suggested cuts", saveM: "Estimated savings / month", saveY: "Estimated savings / year",
+ overlap: "Overlap alerts", noSel: "Turn on at least one subscription above to see your bill.",
+ noOverlap: "No clear overlap found in this selection.", leanTitle: "Leaner stack suggestion", leanEmpty: "Nothing selected.",
+ cut: "Suggested cut", keepL: "Keep", affiliate: "Public affiliate program", usageTitle: "Does your plan fit your output?",
+ s3: "Verified prices and what's included", search: "Search tools or features", all: "All", tool: "Tool", plan: "Plan", mPrice: "Monthly", aPrice: "Annual /mo", inc: "Main inclusions", src: "Official page", checked: "Checked",
+ source: "Source", verified: "Verified", est: "estimate",
+ notes: "Notes", 
+ disclaimer: "Prices are regular list prices in USD before tax, checked on 2026-12-22. Promotions are excluded. Overlap suggestions are general guidance, not a guarantee that one tool fully replaces another. Check your own usage and each tool's terms before cancelling. TWD figures use 1 USD ≈ NT$33.04.",
+ annualNote: "annual price", monthlyOnly: "monthly only", annualOnly: "annual price only", from: "from",
+ footer: "© 2026 BundleCut · Independent site, not affiliated with any tool maker. No sign-up, no payment.",
+ s4: "Model capability and credit output (value)", s4sub: "Price alone doesn't show value. Each card lists the main models, strengths, weak spots, and what the credits or usage allowance roughly produce.",
+ s5: "AI agentic features: what they actually do and who should use them", models: "Main models", strengths: "Strengths", weak: "Weaker spots", output: "Credits / usage in plain terms", cp: "Value note", basis: "Basis",
+ can: "What it can do for you", limits: "Limits and pitfalls", advice: "Who it suits", personas: "Suggestions by user type", persona: "User type", suggestion: "Suggestion", platform: "Platform",
+ from: "from",
+ resetDone: ""
+},
+zh: {
+ title: "BundleCut", tagline: "看清楚你的 AI 訂閱實際花多少、哪些套餐功能重疊，以及更精簡的創作者工具組合長什麼樣。",
+ proto: "原型 · 價格於 2026-12-22 依官方定價頁核對 · 僅為估算",
+ langLabel: "語言", billing: "付款週期", monthly: "月繳", annual: "年繳",
+ s1: "你的 AI 訂閱清單", s1sub: "打開你有付費的工具，再選擇方案。",
+ usage: "你的每月產量", shorts: "每月短影音支數", voice: "每月配音分鐘數",
+ example: "載入範例組合", clear: "全部清除", off: "未訂閱",
+ s2: "帳單與重疊檢查", subs: "訂閱數", perMonth: "每月", perYear: "每年", approx: "約",
+ now: "目前組合", lean: "建議精簡後", saveM: "預估每月可省", saveY: "預估每年可省",
+ overlap: "套餐重疊警示", noSel: "請先在上方打開至少一個訂閱，就會顯示帳單。",
+ noOverlap: "這個組合沒有發現明顯重疊。", leanTitle: "推薦的精簡組合", leanEmpty: "尚未選擇。",
+ cut: "建議停訂", keepL: "保留", affiliate: "有公開聯盟計畫", usageTitle: "方案額度夠你的產量嗎？",
+ s3: "已查證的官方價格與內含功能", search: "搜尋工具或功能", all: "全部", tool: "工具", plan: "方案", mPrice: "月繳", aPrice: "年繳折合月價", inc: "主要內含", src: "官方頁面", checked: "查證日",
+ source: "來源", verified: "已查證", est: "估算",
+ notes: "備註",
+ s4: "模型能力與點數產出換算（CP 值）", s4sub: "只看價格看不出 CP 值。每張卡片列出主力模型、強項、短板，以及點數或用量額度大約能做出多少東西。",
+ s5: "AI Agentic 能力：實際能幫你做什麼、適合誰", models: "主力模型", strengths: "強項", weak: "短板", output: "點數／用量換算成人話", cp: "CP 值評語", basis: "依據",
+ can: "實際能幫你做什麼", limits: "限制與踩坑提醒", advice: "適合誰", personas: "依使用者類型的建議", persona: "使用者類型", suggestion: "建議", platform: "平台",
+ disclaimer: "價格為 2026-12-22 查證的美元原價（未含稅），不含促銷價。重疊建議只是一般性參考，不代表某個工具能完全取代另一個；停訂前請依自己的實際用量與各工具條款確認。台幣以 1 美元 ≈ NT$33.04 換算。",
+ annualNote: "年繳價", monthlyOnly: "僅月繳", annualOnly: "僅年繳價", from: "起",
+ footer: "© 2026 BundleCut · AI 訂閱瘦身站。獨立製作，與任何工具廠商無關。不需註冊，也不會收款。",
+ resetDone: ""
+}};
+
+const RULE_TEXT = {
+ chat_multi: {
+  en: (f, L) => "You pay for " + (f.drop.length + 1) + " AI assistants. They overlap on chat, writing, research and file analysis. Keeping " + L(f.keep) + " and dropping " + f.drop.map(L).join(", ") + " could save about " + usd(f.saving) + "/mo.",
+  zh: (f, L) => "你同時付費訂了 " + (f.drop.length + 1) + " 個 AI 助理，它們在對話、寫作、研究和檔案分析上高度重疊。保留 " + L(f.keep) + "、停訂 " + f.drop.map(L).join("、") + "，每月約可省 " + usd(f.saving) + "。"},
+ automation_dup: {
+  en: (f, L) => "Make and n8n are both workflow automation tools. Keeping " + L(f.keep) + " and dropping " + L(f.drop[0]) + " could save about " + usd(f.saving) + "/mo.",
+  zh: (f, L) => "Make 和 n8n 都是工作流程自動化工具。保留 " + L(f.keep) + "、停訂 " + L(f.drop[0]) + "，每月約可省 " + usd(f.saving) + "。"},
+ edit_dup: {
+  en: (f, L) => "Descript and CapCut both edit and caption short videos. Unless you need a feature unique to one, keeping " + L(f.keep) + " and dropping " + L(f.drop[0]) + " could save about " + usd(P0(f.drop[0])) + "/mo.",
+  zh: (f, L) => "Descript 和 CapCut 都能剪輯短影音並上字幕。除非你需要其中一個獨有的功能，保留 " + L(f.keep) + "、停訂 " + L(f.drop[0]) + "，每月約可省 " + usd(P0(f.drop[0])) + "。"},
+ google_video: {
+  en: (f, L) => f.light
+    ? L(f.keep) + " includes Google Flow video credits. At about " + f.shorts + " shorts/month (~" + f.estVideoSec + " s of generated video, estimate), " + f.candidates.map(L).join(", ") + " may be optional." + (f.drop.length ? " Suggested saving about " + usd(f.saving) + "/mo." : " (Already counted elsewhere.)")
+    : L(f.keep) + " includes Google Flow, but at about " + f.shorts + " shorts/month (~" + f.estVideoSec + " s of generated video, estimate) you may still need a dedicated video tool such as " + f.candidates.map(L).join(", ") + ". Compare before cancelling.",
+  zh: (f, L) => f.light
+    ? L(f.keep) + " 已內含 Google Flow 影片點數。以每月約 " + f.shorts + " 支短影音（估計約 " + f.estVideoSec + " 秒生成影片）來看，" + f.candidates.map(L).join("、") + " 可以再評估是否需要。" + (f.drop.length ? "建議每月約可省 " + usd(f.saving) + "。" : "（已在其他項目計算。）")
+    : L(f.keep) + " 雖然內含 Google Flow，但每月約 " + f.shorts + " 支短影音（估計約 " + f.estVideoSec + " 秒生成影片），可能仍需要 " + f.candidates.map(L).join("、") + " 這類專門的影片工具，取消前請先比較。"},
+ google_research: {
+  en: (f, L) => L(f.keep) + " includes Gemini Deep Research and Gemini Notebook, which overlap with Perplexity Pro's research use." + (f.drop.length ? " If research is your main use, dropping Perplexity Pro could save about " + usd(f.saving) + "/mo." : ""),
+  zh: (f, L) => L(f.keep) + " 已內含 Gemini Deep Research 與 Gemini Notebook，和 Perplexity Pro 的研究用途重疊。" + (f.drop.length ? "如果主要用途是做研究，停訂 Perplexity Pro 每月約可省 " + usd(f.saving) + "。" : "")},
+ chatgpt_image: {
+  en: (f, L) => "ChatGPT Plus/Pro already creates images. If you only make occasional images or thumbnails, Midjourney (" + usd(f.optional) + "/mo) may overlap. Not counted in savings.",
+  zh: (f, L) => "ChatGPT Plus／Pro 本身就能生圖。如果你只是偶爾做圖或縮圖，Midjourney（每月 " + usd(f.optional) + "）可能重疊。此項不計入節省金額。"},
+ google_image: {
+  en: (f, L) => "Google AI already generates and edits images. If you only make occasional images, Midjourney (" + usd(f.optional) + "/mo) may overlap. Not counted in savings.",
+  zh: (f, L) => "Google AI 本身就能生圖與修圖。如果你只是偶爾做圖，Midjourney（每月 " + usd(f.optional) + "）可能重疊。此項不計入節省金額。"},
+ descript_voice: {
+  en: (f, L) => "Descript includes transcription, captions and AI speech with voice clones. If you mainly need those or basic voiceover, ElevenLabs (" + usd(f.optional) + "/mo) may overlap. ElevenLabs is stronger for premium voice cloning. Not counted in savings.",
+  zh: (f, L) => "Descript 已內含轉錄、字幕，以及可複製聲音的 AI 語音。如果你主要需要這些或基本配音，ElevenLabs（每月 " + usd(f.optional) + "）可能重疊；但高品質聲音複製仍是 ElevenLabs 較強。此項不計入節省金額。"},
+ video_dup: {
+  en: (f, L) => "You pay for " + (f.drop.length + 1) + " dedicated AI video generators (Runway, Kling, Dreamina). Unless you need a specific model from each, keeping " + L(f.keep) + " (the cheaper one) and dropping " + f.drop.map(L).join(", ") + " could save about " + usd(f.saving) + "/mo. Compare output with your own credit quotes.",
+  zh: (f, L) => "你同時付費訂了 " + (f.drop.length + 1) + " 個專門的 AI 影片生成工具（Runway、Kling、Dreamina）。除非你需要各自特定的模型，保留較便宜的 " + L(f.keep) + "、停訂 " + f.drop.map(L).join("、") + "，每月約可省 " + usd(f.saving) + "。實際產量請用自己任務的點數報價比較。"},
+ grok_imagine: {
+  en: (f, L) => "Grok includes Imagine image generation. If you only make occasional images, Midjourney (" + usd(f.optional) + "/mo) may overlap. Not counted in savings.",
+  zh: (f, L) => "Grok 已內含 Imagine 生圖。如果你只是偶爾做圖，Midjourney（每月 " + usd(f.optional) + "）可能重疊。此項不計入節省金額。"},
+ heygen_voice: {
+  en: (f, L) => "HeyGen Creator includes up to 10 hours of text to speech. If your voiceovers are for HeyGen avatar videos, ElevenLabs may be optional. Not counted in savings.",
+  zh: (f, L) => "HeyGen Creator 內含最多 10 小時文字轉語音。如果你的配音是用在 HeyGen 虛擬人影片，ElevenLabs 可以再評估。此項不計入節省金額。"},
+ google_storage: {
+  en: (f, L) => L(f.keep) + " already includes cloud storage (" + (planOf("google", SEL.google).storage || "") + "). If you also pay for Google One storage separately, check for duplication.",
+  zh: (f, L) => L(f.keep) + " 已內含雲端空間（" + (planOf("google", SEL.google).storage || "") + "）。如果你另外付費訂 Google One 空間，請檢查是否重複。"},
+ notion_ai: {
+  en: () => "Notion Plus only includes a trial of Notion AI. Full Notion AI (Notion Agent) is on the Business plan.",
+  zh: () => "Notion Plus 的 Notion AI 只是試用版，完整的 Notion AI（Notion Agent）在 Business 方案。"}
+};
+
+const USAGE_TEXT = {
+ voice: { en: (u) => u.ok ? u.plan + ": ~" + u.cap + " min of text to speech included, and you entered " + u.need + " min. Likely enough." : u.plan + ": ~" + u.cap + " min included, but you entered " + u.need + " min." + (u.upgrade ? " Creator (~121 min) may fit better." : " You may need a higher tier or top-ups."),
+          zh: (u) => u.ok ? u.plan + "：內含約 " + u.cap + " 分鐘文字轉語音，你輸入 " + u.need + " 分鐘，應該夠用。" : u.plan + "：內含約 " + u.cap + " 分鐘，但你輸入 " + u.need + " 分鐘。" + (u.upgrade ? "Creator（約 121 分鐘）可能比較適合。" : "可能需要更高方案或加購。") },
+ voice_none: { en: (u) => "You entered " + u.need + " voiceover min/month but no voice tool is selected. Some editors and avatar tools include basic AI voice.",
+               zh: (u) => "你輸入每月 " + u.need + " 分鐘配音，但沒有選語音工具。部分剪輯或虛擬人工具本身就有基本 AI 語音。" },
+ video_runway: { en: (u) => u.plan + ": about " + u.cap + " s of Gen-4.5 per month. Your " + u.shorts + " shorts need roughly " + u.need + " s (estimate). " + (u.ok ? "Likely enough." : "May run out; retries add up."),
+                 zh: (u) => u.plan + "：每月約 " + u.cap + " 秒 Gen-4.5。你每月 " + u.shorts + " 支短影音估計需要約 " + u.need + " 秒。" + (u.ok ? "應該夠用。" : "可能不夠，重試會再消耗點數。") },
+ video_google: { en: (u) => u.plan + " includes Google Flow credits. There is no official seconds-per-credit figure comparable across tools, so check Flow usage in your account.",
+                 zh: (u) => u.plan + " 內含 Google Flow 點數。官方沒有可跨工具比較的「點數換秒數」數字，請到帳戶查看 Flow 實際用量。" },
+ video_none: { en: (u) => "You entered " + u.shorts + " shorts/month but no AI video tool or bundle is selected.",
+               zh: (u) => "你輸入每月 " + u.shorts + " 支短影音，但沒有選 AI 影片工具或套餐。" }
+};
+
+let LANG = "en", BILLING = "monthly", SEL = {}, SHORTS = 12, VOICE = 20, QUERY = "", CAT = "all";
+const EXAMPLE = { chatgpt: "plus", google: "pro", runway: "standard", elevenlabs: "starter", descript: "hobbyist", midjourney: "basic", make: "core", n8n: "starter" };
+const t = (k) => I18N[LANG][k];
+const L = (id) => { const x = toolById(id); const pn = planOf(id, SEL[id]).name; return (x.id === "google") ? "Google " + pn : (pn.startsWith(x.name) ? pn : x.name + " " + pn); };
+function P0(id){ return priceOf(id, SEL[id], BILLING).v; }
+const esc = (s) => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function priceLabel(id, pid){
+  const p = planOf(id, pid);
+  const pr = priceOf(id, pid, BILLING);
+  let s = (p.monthly_is_from ? t("from") + " " : "") + usd(pr.v);
+  if (pr.basis === "annual") s += " · " + t("annualNote");
+  if (pr.basis === "annual_only") s += " · " + t("annualOnly");
+  if (BILLING === "annual" && p.annual_monthly == null && p.monthly != null) s += " · " + t("monthlyOnly");
+  return s;
+}
+
+function renderControls(){
+  const root = document.getElementById("cats");
+  root.innerHTML = DATA.categories.map(c => {
+    const tools = DATA.tools.filter(x => x.category === c.id);
+    return '<div class="cat"><h3>' + esc(LANG === "zh" ? c.zh : c.en) + '</h3><div class="grid">' + tools.map(x => {
+      const on = SEL[x.id] != null;
+      const pid = on ? SEL[x.id] : x.plans[0].id;
+      const p = planOf(x.id, pid);
+      const aff = x.affiliate && x.affiliate.verified;
+      return '<div class="tool' + (on ? " on" : "") + '">' +
+        '<div class="row"><button class="sw" role="switch" aria-checked="' + on + '" data-toggle="' + x.id + '" aria-label="' + esc(x.name) + '"><span></span></button>' +
+        '<div class="nm">' + esc(x.name) + (aff ? ' <span class="aff" title="' + esc(t("affiliate")) + '">$</span>' : '') + '</div>' +
+        '<div class="pr">' + (on ? esc(priceLabel(x.id, pid)) : '<span class="muted">' + esc(t("off")) + '</span>') + '</div></div>' +
+        (on ? '<select data-plan="' + x.id + '" aria-label="' + esc(x.name) + ' plan">' + x.plans.map(pp => '<option value="' + pp.id + '"' + (pp.id === pid ? " selected" : "") + '>' + esc(LANG === "zh" ? pp.name_zh : pp.name) + '</option>').join("") + '</select>' +
+          '<div class="inc">' + esc(LANG === "zh" ? p.includes_zh : p.includes_en) + '</div>' : '') +
+        '</div>';
+    }).join("") + '</div></div>';
+  }).join("");
+}
+
+function renderDash(){
+  const r = analyze(SEL, BILLING, SHORTS, VOICE);
+  const el = document.getElementById("dash");
+  if (!r.count) { el.innerHTML = '<p class="muted">' + esc(t("noSel")) + '</p>'; return; }
+  const stat = (lab, val, sub, cls) => '<div class="stat ' + (cls || "") + '"><div class="lab">' + esc(lab) + '</div><div class="val">' + val + '</div><div class="sub">' + sub + '</div></div>';
+  let h = '<div class="stats">' +
+    stat(t("now") + " · " + t("perMonth"), usd(r.monthly), t("approx") + " " + twd(r.monthly) + " · " + r.count + " " + t("subs")) +
+    stat(t("now") + " · " + t("perYear"), usd(r.yearly), t("approx") + " " + twd(r.yearly)) +
+    stat(t("saveM"), usd(r.saving), t("approx") + " " + twd(r.saving), r.saving > 0 ? "good" : "") +
+    stat(t("lean") + " · " + t("perMonth"), usd(r.leanMonthly), t("approx") + " " + twd(r.leanMonthly) + " · " + t("perYear") + " " + usd(r.leanMonthly * 12)) +
+    '</div>';
+  const maxv = Math.max(r.monthly, 1);
+  h += '<div class="bars"><div class="bar"><span>' + esc(t("now")) + '</span><div class="track"><div class="fill a" style="width:' + (r.monthly / maxv * 100) + '%"></div></div><b>' + usd(r.monthly) + '</b></div>' +
+       '<div class="bar"><span>' + esc(t("lean")) + '</span><div class="track"><div class="fill b" style="width:' + (r.leanMonthly / maxv * 100) + '%"></div></div><b>' + usd(r.leanMonthly) + '</b></div></div>';
+  h += '<h3>' + esc(t("overlap")) + '</h3>';
+  const fs = r.findings;
+  h += fs.length ? '<div class="alerts">' + fs.map(f => '<div class="alert ' + f.severity + '"><div class="sev">' + ({high: LANG==="zh"?"高重疊":"High overlap", medium: LANG==="zh"?"可能重疊":"Possible overlap", low: LANG==="zh"?"視情況":"Depends on use", info: LANG==="zh"?"提醒":"Note"}[f.severity]) + '</div><div>' + RULE_TEXT[f.rule][LANG](Object.assign({ shorts: SHORTS }, f), L) + '</div></div>').join("") + '</div>'
+                 : '<p class="muted">' + esc(t("noOverlap")) + '</p>';
+  h += '<h3>' + esc(t("leanTitle")) + '</h3><ul class="lean">';
+  r.items.forEach(x => {
+    const cut = r.removed[x.id];
+    const aff = x.tool.affiliate && x.tool.affiliate.verified;
+    h += '<li class="' + (cut ? "cut" : "") + '"><span>' + esc(L(x.id)) + (aff ? ' <span class="afftag">' + esc(t("affiliate")) + ": " + esc(LANG === "zh" ? x.tool.affiliate.terms_zh : x.tool.affiliate.terms_en) + '</span>' : '') + '</span><span>' + (cut ? '<s>' + usd(x.price) + '</s> <span class="cuttag">' + esc(t("cut")) + '</span>' : usd(x.price)) + '</span></li>';
+  });
+  h += '</ul>';
+  if (r.usage.length) h += '<h3>' + esc(t("usageTitle")) + '</h3><ul class="usage">' + r.usage.map(u => '<li>' + esc(USAGE_TEXT[u.kind][LANG](u)) + '</li>').join("") + '</ul>';
+  el.innerHTML = h;
+}
+
+function renderTable(){
+  const q = QUERY.trim().toLowerCase();
+  const rows = [];
+  DATA.tools.forEach(x => {
+    if (CAT !== "all" && x.category !== CAT) return;
+    x.plans.forEach(p => {
+      const hay = [x.name, p.name, p.includes_en, p.includes_zh].join(" ").toLowerCase();
+      if (q && !hay.includes(q)) return;
+      const m = p.monthly == null ? "—" : (p.monthly_is_from ? t("from") + " " : "") + usd(p.monthly);
+      const a = p.annual_monthly == null ? "—" : usd(p.annual_monthly);
+      const listed = p.listed_currency ? ' <span class="muted">(' + (p.listed_currency === "GBP" ? "£" : "€") + p.listed_monthly + ')</span>' : "";
+      rows.push('<tr><td>' + esc(x.name) + '</td><td>' + esc(p.name) + '</td><td class="num">' + m + listed + '</td><td class="num">' + a + '</td><td>' + esc(LANG === "zh" ? p.includes_zh : p.includes_en) + (x.affiliate && x.affiliate.verified ? '<div class="afftag">' + esc(t("affiliate")) + ": " + esc(LANG === "zh" ? x.affiliate.terms_zh : x.affiliate.terms_en) + '</div>' : '') + '</td><td><a href="' + x.url + '" target="_blank" rel="noopener">' + esc(t("source")) + '</a><div class="muted">' + x.verified_date + '</div></td></tr>');
+    });
+  });
+  document.getElementById("tbody").innerHTML = rows.join("");
+  const notes = DATA.tools.filter(x => x.notes_en && (CAT === "all" || x.category === CAT)).map(x => '<li><b>' + esc(x.name) + ':</b> ' + esc(LANG === "zh" ? x.notes_zh : x.notes_en) + '</li>').join("");
+  document.getElementById("notes").innerHTML = notes;
+}
+
+function renderCaps(){
+  const zh = LANG === "zh";
+  renderCapFilters();
+  const cats = Object.fromEntries(DATA.categories.map(c => [c.id, zh ? c.zh : c.en]));
+  document.getElementById("capgrid").innerHTML = DATA.tools.filter(x => CAPCAT === "all" || x.category === CAPCAT).map(x => {
+    const c = x.capability; if (!c) return "";
+    const kv = (k, v, cls) => '<div class="' + (cls || "") + '"><div class="k">' + esc(t(k)) + '</div><div class="v">' + esc(v) + '</div></div>';
+    return '<div class="cap"><div class="hd"><b>' + esc(x.name) + '</b><span class="cat">' + esc(cats[x.category]) + '</span></div>' +
+      kv("models", zh ? c.models_zh : c.models_en) +
+      kv("strengths", zh ? c.strengths_zh : c.strengths_en) +
+      kv("weak", zh ? c.weaknesses_zh : c.weaknesses_en) +
+      kv("output", zh ? c.output_zh : c.output_en, "out") +
+      kv("cp", zh ? c.cp_zh : c.cp_en, "cpv") +
+      '<div class="basis">' + esc(t("basis")) + ': ' + esc(c.basis) + ' · <a href="' + x.url + '" target="_blank" rel="noopener">' + esc(t("source")) + '</a> · ' + x.verified_date + '</div></div>';
+  }).join("");
+}
+
+function renderAgentic(){
+  const zh = LANG === "zh";
+  const A = DATA.agentic;
+  document.getElementById("agintro").textContent = zh ? A.intro_zh : A.intro_en;
+  document.getElementById("agbody").innerHTML = A.platforms.map(p => '<tr><td><b>' + esc(p.name) + '</b><div><a href="' + p.source + '" target="_blank" rel="noopener">' + esc(t("source")) + '</a></div></td><td>' + esc(zh ? p.can_zh : p.can_en) + '</td><td>' + esc(zh ? p.limits_zh : p.limits_en) + '</td><td>' + esc(zh ? p.advice_zh : p.advice_en) + '</td></tr>').join("");
+  document.getElementById("agcards").innerHTML = A.platforms.map(p => '<div class="agcard"><h4>' + esc(p.name) + '</h4>' +
+    '<div class="k">' + esc(t("can")) + '</div><div class="v">' + esc(zh ? p.can_zh : p.can_en) + '</div>' +
+    '<div class="k">' + esc(t("limits")) + '</div><div class="v">' + esc(zh ? p.limits_zh : p.limits_en) + '</div>' +
+    '<div class="k">' + esc(t("advice")) + '</div><div class="v">' + esc(zh ? p.advice_zh : p.advice_en) + '</div></div>').join("");
+  document.getElementById("personas").innerHTML = A.personas.map(p => '<div class="persona"><b>' + esc(zh ? p.zh_name : p.en_name) + '</b><div>' + esc(zh ? p.zh : p.en) + '</div></div>').join("");
+}
+
+function renderStatic(){
+  document.documentElement.lang = LANG === "zh" ? "zh-Hant" : "en";
+  document.querySelectorAll("[data-i18n]").forEach(e => { const key = e.getAttribute("data-i18n"); const v = UI[LANG][key] != null ? UI[LANG][key] : I18N[LANG][key]; if (v != null) e.textContent = v; });
+  document.title = LANG === "zh" ? "BundleCut｜AI 訂閱瘦身站 — 依預算配出最佳 AI 工具組合" : "BundleCut — AI subscription cutter: best AI tool stack for your budget";
+  document.querySelectorAll("[data-i18n-ph]").forEach(e => { const key = e.getAttribute("data-i18n-ph"); e.placeholder = UI[LANG][key] != null ? UI[LANG][key] : t(key); });
+  document.querySelectorAll("[data-lang]").forEach(b => b.classList.toggle("act", b.getAttribute("data-lang") === LANG));
+  document.querySelectorAll("[data-bill]").forEach(b => { b.classList.toggle("act", b.getAttribute("data-bill") === BILLING); b.textContent = t(b.getAttribute("data-bill")); });
+  const cf = document.getElementById("catfilter");
+  cf.innerHTML = '<option value="all">' + esc(t("all")) + '</option>' + DATA.categories.map(c => '<option value="' + c.id + '">' + esc(LANG === "zh" ? c.zh : c.en) + '</option>').join("");
+  cf.value = CAT;
+  document.querySelectorAll("th[data-i18n]").forEach(e => { e.textContent = t(e.getAttribute("data-i18n")); });
+  document.getElementById("shortsV").textContent = SHORTS;
+  document.getElementById("voiceV").textContent = VOICE;
+}
+function renderAll(){ renderStatic(); renderControls(); renderDash(); renderTable(); renderCaps(); renderAgentic(); renderRoles(); renderRec(); renderTheme(); }
+
+
+
+/* ---------- preferences ---------- */
+let THEME = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+try { const l = localStorage.getItem("asa-lang"); if (l === "zh" || l === "en") LANG = l; } catch (e) {}
+let ROLE = "talking", BUDGET = 40, CAPCAT = "all";
+try { const r = localStorage.getItem("asa-role"); if (r && ROLES[r]) ROLE = r; } catch (e) {}
+
+const UI = {
+en: {
+ brandSub: "AI subscription cutter",
+ eyebrow: "Prices checked on official pages · 2026-12-22",
+ h1a: "Build the AI stack you need,", h1b: "without paying twice.",
+ lead: "Choose your role and monthly budget to get a best-value AI tool stack in seconds. Already paying for several tools? Audit the overlap and see what you can cut.",
+ chipTools: "AI tools compared", chipChecked: "Official prices · checked 2026-12-22", chipNoLogin: "No sign-up", chipLang: "EN / 繁中",
+ ctaAudit: "Audit my current subscriptions", ctaCompare: "Head-to-head comparisons",
+ navRec: "Recommend", navAudit: "Overlap audit", navCaps: "Capability & value", navAgent: "AI agents", navCompare: "Comparisons", navPrices: "Prices",
+ recKicker: "Smart Stack Recommender", recTitle: "Best-value stack for your budget", recSub: "Pick what you do and drag the budget. The stack updates instantly and always stays within budget.",
+ budget: "Monthly budget", perMo: "/mo",
+ recFor: "Recommended stack", left: "left in budget", ofBudget: "of budget",
+ outputTitle: "Estimated monthly output", whyTitle: "Why this stack", skipTitle: "What you don't need to add", altTitle: "Other option within budget",
+ useStack: "Check this stack in the audit", official: "Official", affSlot: "Affiliate link slot",
+ annualHint: "Annual billing would bring this stack to about", annualHint2: "/mo.",
+ light: "Light", dark: "Dark",
+ auditKicker: "Overlap audit", capsKicker: "Capability & value", s3sub: "Every plan below was checked on the official pricing page on 2026-12-22. Regular prices, promotions excluded.",
+ cmpKicker: "Comparisons", cmpTitle: "Head-to-head comparisons", cmpSub: "Real prices and credit conversions for the decisions people actually search for.",
+ cmpTagVideo: "AI video", cmpTagBundle: "AI assistants", cmpTagAuto: "Automation", cmpMore: "Read the comparison →",
+ cmp1: "Credits, and the real cost per generated second where official rates allow it.",
+ cmp2: "Main AI assistants from $8 to $30, and what each bundle includes.",
+ cmp3: "Workflow automation tools vs open-ended AI agents: which one to use for what.",
+ newsTag: "Coming soon", newsTitle: "Monthly AI Price & Bundle Change Alert",
+ newsText: "One short email a month: which AI plans changed price, which bundles added features you already pay for elsewhere, and what you could cancel.",
+ newsPh: "you@example.com", newsBtn: "Notify me", newsSlot: "beehiiv embed slot (not connected yet)",
+ newsOk: "Thanks! Alerts aren't live yet, so nothing was sent or stored.", newsBad: "Please enter a valid email address.",
+ basisOfficial: "official", basisEst: "includes estimate"
+},
+zh: {
+ brandSub: "AI 訂閱瘦身站",
+ eyebrow: "價格依官方定價頁核對 · 2026-12-22",
+ h1a: "配出你需要的 AI 工具組合，", h1b: "不再重複付錢。",
+ lead: "選好你的角色和每月預算，幾秒內得到 CP 值最高的 AI 工具組合。已經訂了好幾個工具？檢查哪些功能重疊、哪些可以停訂。",
+ chipTools: "款 AI 工具比較", chipChecked: "官方價格 · 查證日 2026-12-22", chipNoLogin: "免註冊", chipLang: "EN / 繁中",
+ ctaAudit: "檢查我目前的訂閱", ctaCompare: "看工具對決比較",
+ navRec: "一鍵配組合", navAudit: "重疊瘦身", navCaps: "能力與 CP 值", navAgent: "AI 代理", navCompare: "對決比較", navPrices: "價格表",
+ recKicker: "預算一鍵配組合", recTitle: "這個預算內 CP 值最高的組合", recSub: "選你的用途、拖拉預算，組合會即時更新，而且一定控制在預算內。",
+ budget: "每月預算", perMo: "／月",
+ recFor: "推薦組合", left: "預算剩餘", ofBudget: "佔預算",
+ outputTitle: "預估每月產出能力", whyTitle: "為什麼這樣配", skipTitle: "不用再多訂的工具", altTitle: "預算內的另一個選擇",
+ useStack: "把這套組合放進瘦身檢查", official: "官方", affSlot: "聯盟連結位子",
+ annualHint: "如果改年繳，這套組合每月約", annualHint2: "。",
+ light: "淺色", dark: "深色",
+ auditKicker: "套餐重疊瘦身", capsKicker: "模型能力與 CP 值", s3sub: "以下每個方案都在 2026-12-22 依官方定價頁核對，記錄原價，不含促銷。",
+ cmpKicker: "對決比較", cmpTitle: "熱門工具對決比較", cmpSub: "針對大家真正會搜尋的選擇題，整理真實價格與點數換算。",
+ cmpTagVideo: "AI 影片", cmpTagBundle: "AI 助理", cmpTagAuto: "自動化", cmpMore: "閱讀比較 →",
+ cmp1: "比較點數，以及官方點數率能換算時的每秒真實成本。",
+ cmp2: "每月 $8～$30 的主力 AI 助理，以及各套餐綁售的功能。",
+ cmp3: "自動化工作流工具 vs 開放式 AI Agent：什麼情況該用哪一個。",
+ newsTag: "即將推出", newsTitle: "每月 AI 漲降價與套餐異動警報",
+ newsText: "每月一封簡短電子報：哪些 AI 方案漲價或降價、哪些套餐新增了你已經在別處付費的功能，以及你可以停訂什麼。",
+ newsPh: "you@example.com", newsBtn: "通知我", newsSlot: "beehiiv 嵌入位子（尚未串接）",
+ newsOk: "謝謝！警報功能尚未上線，所以沒有送出或儲存任何資料。", newsBad: "請輸入有效的 Email。",
+ basisOfficial: "官方資料", basisEst: "含估算"
+}};
+const u = (k) => UI[LANG][k];
+
+/* ---------- recommender ---------- */
+const ROLES = {
+ talking: { ic: "🎙️", en: "Talking-Head Shorts Creator", zh: "口播短影音創作者", den: "You film yourself; editing, captions, scripts", dzh: "自己入鏡；剪輯、字幕、腳本" },
+ faceless: { ic: "🎬", en: "AI Video / Faceless Creator", zh: "無人臉／AI 生成影片創作者", den: "Generated footage, AI voice, scripts", dzh: "AI 生成畫面、AI 配音、腳本" },
+ solo: { ic: "💼", en: "Solopreneur / Freelancer", zh: "一人公司／接案工作者", den: "Writing, client docs, design, admin", dzh: "寫作、客戶文件、設計、行政" },
+ indie: { ic: "⚙️", en: "Indie Hacker / Automation Builder", zh: "自動化微型生意／獨立開發", den: "Workflows, small tools, sites", dzh: "工作流程、小工具、網站" }
+};
+// Candidate pools per slot: [tool, plan, editorial value]
+const POOLS = {
+ talking: {
+  assistant: [["grok","plus",1],["google","plus",0.9],["claude","pro",1.8],["chatgpt","plus",1.8],["google","pro",2.1],["grok","premium",2.0],["claude","max",2.4],["chatgpt","pro",2.4]],
+  editor: [["descript","hobbyist",3],["capcut","pro",2.7],["descript","creator",3.4]],
+  voice: [["elevenlabs","starter",0.6],["elevenlabs","creator",0.8]],
+  design: [["canva","pro",1.2]],
+ },
+ faceless: {
+  video: [["kling","standard",2.6],["dreamina","basic",2.8],["runway","standard",3.0],["runway","pro",3.6],["dreamina","standard",3.3],["kling","pro",3.2]],
+  voice: [["elevenlabs","starter",1.6],["elevenlabs","creator",1.9]],
+  assistant: [["grok","plus",1.1],["google","plus",0.9],["claude","pro",1.6],["chatgpt","plus",1.6],["google","pro",1.9]],
+  editor: [["descript","hobbyist",1.8],["capcut","pro",2.0],["descript","creator",2.1]],
+  design: [["canva","pro",0.9],["midjourney","basic",0.6]]
+ },
+ solo: {
+  assistant: [["grok","plus",1.2],["google","plus",0.8],["claude","pro",2.4],["chatgpt","plus",2.4],["google","pro",2.7],["grok","premium",2.3],["perplexity","pro",1.6],["claude","max",2.8],["chatgpt","pro",2.8]],
+  notes: [["notion","plus",1.0],["notion","business",1.3]],
+  design: [["canva","pro",1.3]],
+  automation: [["make","core",1.5],["n8n","starter",1.2],["make","pro",1.7]],
+  editor: [["descript","hobbyist",0.8],["capcut","pro",0.7]]
+ },
+ indie: {
+  automation: [["make","core",3.0],["n8n","starter",2.8],["make","pro",3.3],["n8n","pro",3.1]],
+  assistant: [["grok","plus",1.2],["claude","pro",2.6],["chatgpt","plus",2.6],["google","pro",2.0],["grok","premium",2.2],["claude","max",3.0],["chatgpt","pro",3.0]],
+  notes: [["notion","plus",0.9],["notion","business",1.1]],
+  design: [["canva","pro",0.7]]
+ }
+};
+const SLOT_NAME = {
+ assistant: { en: "Scripts, research & writing", zh: "腳本、研究與寫作" },
+ editor: { en: "Editing & captions", zh: "剪輯與字幕" },
+ voice: { en: "AI voiceover", zh: "AI 配音" },
+ design: { en: "Thumbnails & design", zh: "縮圖與設計" },
+ avatar: { en: "AI avatar presenter", zh: "AI 虛擬人主講" },
+ video: { en: "AI video generation", zh: "AI 影片生成" },
+ notes: { en: "Notes & content planning", zh: "筆記與內容規劃" },
+ automation: { en: "Workflow automation", zh: "工作流程自動化" }
+};
+const WHY = {
+ "grok:plus": { en: "Lowest-priced paid assistant here ($8) for scripts, ideas and research; includes Imagine images.", zh: "這裡最便宜的付費助理（$8），可寫腳本、想點子、做研究，也內含 Imagine 生圖。" },
+ "google:plus": { en: "Cheapest bundle ($4.99): Gemini, some Flow video access and 400 GB storage.", zh: "最便宜的套餐（$4.99）：Gemini、部分 Flow 影片用量和 400 GB 空間。" },
+ "claude:pro": { en: "Strong for writing, long documents and building small tools with Claude Code; $16.67/mo billed annually.", zh: "寫作、長文件和用 Claude Code 做小工具都很強；年繳折合每月 $16.67。" },
+ "chatgpt:plus": { en: "All-round assistant: reasoning, images, deep research, Codex and scheduled tasks.", zh: "全能型助理：推理、生圖、深度研究、Codex 與排程任務。" },
+ "google:pro": { en: "Assistant plus 5 TB storage, Gemini in Docs, Deep Research and Google Flow video credits in one plan.", zh: "一個方案同時有助理、5 TB 空間、Docs 內的 Gemini、Deep Research 和 Google Flow 影片點數。" },
+ "grok:premium": { en: "Adds Grok Bot, cloud agents and automations, with 4x Plus usage.", zh: "另含 Grok Bot、雲端代理與自動化，用量是 Plus 的 4 倍。" },
+ "perplexity:pro": { en: "Best when cited research is the main job.", zh: "主要工作是需要附來源的研究時最適合。" },
+ "claude:max": { en: "5x Pro usage for heavy daily writing or coding.", zh: "Pro 5 倍用量，適合每天大量寫作或寫程式。" },
+ "chatgpt:pro": { en: "Higher usage and the frontier Pro model for heavy users.", zh: "更高用量與 Pro 旗艦模型，適合重度使用者。" },
+ "descript:hobbyist": { en: "Edit by editing text, plus transcription, captions and AI speech with voice clones: 10 media hours/mo.", zh: "用改文字的方式剪片，另含轉錄、字幕和可複製聲音的 AI 語音：每月 10 小時媒體。" },
+ "descript:creator": { en: "30 media hours, 800 AI credits, 4K export and AI video generation.", zh: "30 小時媒體、800 AI 點數、4K 匯出與 AI 影片生成。" },
+ "capcut:pro": { en: "All-in-one editor with 1,200 AI credits; Pro also generates up to 240 s at 720p with Seedance 2.0 Mini.", zh: "整合型剪輯工具，含 1,200 AI 點數；Pro 也能用 Seedance 2.0 Mini 生成最多 240 秒 720p 影片。" },
+ "elevenlabs:starter": { en: "About 30 min of natural text to speech per month, commercial license.", zh: "每月約 30 分鐘自然的文字轉語音，含商用授權。" },
+ "elevenlabs:creator": { en: "About 121 min of text to speech and professional voice cloning.", zh: "約 121 分鐘文字轉語音，並支援專業聲音複製。" },
+ "canva:pro": { en: "Fast thumbnails, covers and branded templates.", zh: "快速做縮圖、封面和品牌模板。" },
+ "midjourney:basic": { en: "About 800 images/mo (official estimate) for stylized visuals.", zh: "每月約 800 張圖（官方估算），適合風格化視覺。" },
+ "synthesia:starter": { en: "AI avatar presenter videos; 1,250 credits/mo.", zh: "AI 虛擬人主講影片；每月 1,250 點。" },
+ "heygen:creator": { en: "Custom video avatar, 600 credits and up to 10 h text to speech.", zh: "自訂影片虛擬人、600 點，並含最多 10 小時文字轉語音。" },
+ "kling:standard": { en: "Lowest entry price for a dedicated video generator ($10), 660 credits/mo.", zh: "專門影片生成工具中入門價最低（$10），每月 660 點。" },
+ "kling:pro": { en: "3,000 credits/mo for higher video volume.", zh: "每月 3,000 點，適合較大的影片產量。" },
+ "dreamina:basic": { en: "Image + video + lip sync in one plan; 1,575 credits/mo (US).", zh: "同一方案可生圖、生影片、對嘴；每月 1,575 點（美國）。" },
+ "dreamina:standard": { en: "3,885 credits/mo (US) for heavier image and video output.", zh: "每月 3,885 點（美國），適合較大量的圖片與影片產出。" },
+ "runway:standard": { en: "High-control video with published credit rates: 625 credits ≈ 52 s of Gen-4.5.", zh: "可控度高，且官方公布點數率：625 點 ≈ 52 秒 Gen-4.5。" },
+ "runway:pro": { en: "2,250 credits ≈ 187 s of Gen-4.5, enough for regular short-video output.", zh: "2,250 點 ≈ 187 秒 Gen-4.5，足以支應固定的短影音產出。" },
+ "notion:plus": { en: "Organize notes, scripts and content calendar (Notion AI is trial only on Plus).", zh: "整理筆記、腳本和內容行事曆（Plus 的 Notion AI 只是試用）。" },
+ "notion:business": { en: "Full Notion AI (Notion Agent) for docs and planning.", zh: "完整的 Notion AI（Notion Agent），適合文件與規劃。" },
+ "make:core": { en: "Visual automation across 3,500+ apps; annual billing is $12/mo.", zh: "視覺化串接 3,500+ 個 App 的自動化；年繳每月 $12。" },
+ "make:pro": { en: "Priority execution and custom variables for busier workflows.", zh: "優先執行與自訂變數，適合較繁忙的流程。" },
+ "n8n:starter": { en: "Per-execution pricing and AI Agent nodes; suits technical workflows with many steps.", zh: "按工作流執行次數計費，並有 AI Agent 節點；適合步驟多的技術型流程。" },
+ "n8n:pro": { en: "10K executions/mo, admin roles and workflow history.", zh: "每月 10K 次執行、管理員角色與工作流歷史。" }
+};
+const CORE = { talking: ["editor"], faceless: ["video"], solo: ["assistant"], indie: ["automation", "assistant"] };
+
+function planPrice(tool, plan, billing) { return priceOf(tool, plan, billing).v; }
+
+function recommend(role, budget, billing) {
+  const pools = POOLS[role];
+  const slots = Object.keys(pools);
+  let best = null, alt = null;
+  const results = [];
+  const idx = slots.map(() => -1);
+  function walk(i) {
+    if (i === slots.length) {
+      const items = [];
+      slots.forEach((s, k) => { if (idx[k] >= 0) { const [tl, pl, v] = pools[s][idx[k]]; items.push({ slot: s, tool: tl, plan: pl, value: v, price: planPrice(tl, pl, billing) }); } });
+      const total = items.reduce((s, x) => s + x.price, 0);
+      if (total > budget + 1e-9) return;
+      const core = CORE[role];
+      const coreHit = core.filter(c => items.some(x => x.slot === c)).length;
+      let score = items.reduce((s, x) => s + x.value, 0) + coreHit * 3;
+      if (coreHit < core.length) score -= 6;
+      // diminishing: many small extras shouldn't beat core upgrades
+      score -= Math.max(0, items.length - 4) * 0.3;
+      const hasTool = (tl) => items.some(x => x.tool === tl);
+      // an editor that already includes AI speech makes a separate voice tool low value
+      if (role === "talking" && (hasTool("descript") || hasTool("capcut")) && hasTool("elevenlabs")) score -= 1.2;
+      // talking-head creators need an editor before a standalone voice tool
+      if (role === "talking" && budget >= 24 && !items.some(x => x.slot === "editor")) score -= 4;
+      // assistants that already generate images overlap with Midjourney
+      if (hasTool("midjourney") && (hasTool("chatgpt") || hasTool("google") || hasTool("grok"))) score -= 0.25;
+      results.push({ items, total, score });
+      return;
+    }
+    idx[i] = -1; walk(i + 1);
+    for (let k = 0; k < pools[slots[i]].length; k++) { idx[i] = k; walk(i + 1); }
+  }
+  walk(0);
+  results.sort((a, b) => b.score - a.score || a.total - b.total);
+  best = results[0];
+  const key = (r) => r.items.map(x => x.tool + ":" + x.plan).sort().join("|");
+  const coreOk = (r) => CORE[role].every(c => !best.items.some(b => b.slot === c) || r.items.some(x => x.slot === c));
+  alt = results.find(r => r.items.length && key(r) !== key(best) && coreOk(r) && r.items.some(x => !best.items.some(b => b.tool === x.tool)) && r.score >= best.score - 1.5) || null;
+  return { best, alt };
+}
+
+function labelTP(tool, plan) { const x = toolById(tool); const p = planOf(tool, plan); return tool === "google" ? "Google " + p.name : (p.name.startsWith(x.name) ? p.name : x.name + " " + p.name); }
+
+function outputLines(role, items) {
+  const zh = LANG === "zh";
+  const out = [];
+  const has = (tl, pl) => items.some(x => x.tool === tl && (!pl || x.plan === pl));
+  items.forEach(x => {
+    const c = toolById(x.tool).capability;
+    if (["video","editor","voice","avatar"].includes(x.slot) || x.tool === "google" || x.tool === "midjourney") {
+      out.push(labelTP(x.tool, x.plan) + "：" .replace("：", zh ? "：" : ": ") + (zh ? c.output_zh : c.output_en));
+    }
+  });
+  if (has("runway")) out.push(zh ? "估算：每支短影音約需 18 秒生成影片（含重試），所以 Runway " + (has("runway","pro") ? "Pro 約 187 秒 ≈ 10 支" : "Standard 約 52 秒 ≈ 2 支") + "。" : "Estimate: about 18 s of generated video per short including retries, so Runway " + (has("runway","pro") ? "Pro (~187 s) ≈ 10 shorts" : "Standard (~52 s) ≈ 2 shorts") + ".");
+  if (!items.some(x => x.slot === "assistant")) out.push(zh ? "這套組合沒有付費 AI 助理：腳本與點子可先用各家免費方案。" : "No paid AI assistant in this stack: use free assistant tiers for scripts and ideas.");
+  return out;
+}
+
+function skipLines(role, items, budget) {
+  const zh = LANG === "zh";
+  const tools = items.map(x => x.tool);
+  const L = [];
+  const asst = tools.filter(tl => ["chatgpt","claude","perplexity","google","grok"].includes(tl));
+  if (asst.length) L.push(zh ? "第二個 AI 助理（ChatGPT、Claude、Gemini、Perplexity、Grok 在對話、寫作、研究上高度重疊）。" : "A second AI assistant (ChatGPT, Claude, Gemini, Perplexity and Grok overlap heavily on chat, writing and research).");
+  const vids = tools.filter(tl => ["runway","kling","dreamina"].includes(tl));
+  if (vids.length) L.push(zh ? "第二個專門影片生成工具（Runway、Kling、Dreamina）；先把一個用熟，點數不夠再升級方案。" : "A second dedicated video generator (Runway, Kling, Dreamina); learn one first and upgrade its plan if credits run out.");
+  if (tools.includes("descript") && !tools.includes("elevenlabs")) L.push(zh ? "ElevenLabs：Descript 已內含 AI 語音與聲音複製；只有需要更高品質的聲音複製時再加。" : "ElevenLabs: Descript already includes AI speech and voice clones; add it only for higher-quality voice cloning.");
+  if (tools.includes("descript") || tools.includes("capcut")) L.push(zh ? "另一個剪輯工具（Descript 與 CapCut 都能剪輯並上字幕）。" : "A second editor (Descript and CapCut both edit and caption).");
+  if (tools.includes("make") || tools.includes("n8n")) L.push(zh ? "同時訂 Make 和 n8n：兩者都是工作流自動化工具，一個就夠。" : "Both Make and n8n: both are workflow automation tools, one is enough.");
+  if ((tools.includes("chatgpt") || tools.includes("google") || tools.includes("grok")) && !tools.includes("midjourney")) L.push(zh ? "Midjourney：主力助理已能生圖，除非你需要它特有的風格。" : "Midjourney: your assistant already creates images, unless you need its specific style.");
+  if (tools.includes("google")) L.push(zh ? "另外付費的 Google One 空間：Google AI 方案已內含空間。" : "A separate Google One storage plan: Google AI plans already include storage.");
+  if (!L.length) L.push(zh ? "預算有限時，先不要加第二個同類型工具。" : "On a tight budget, avoid adding a second tool of the same type.");
+  return L;
+}
+
+function renderRoles() {
+  document.getElementById("roles").innerHTML = Object.keys(ROLES).map(k => {
+    const r = ROLES[k];
+    return '<button class="role' + (k === ROLE ? " act" : "") + '" role="radio" aria-checked="' + (k === ROLE) + '" data-role="' + k + '"><span class="ic">' + r.ic + '</span><span><b>' + esc(LANG === "zh" ? r.zh : r.en) + '</b><small>' + esc(LANG === "zh" ? r.dzh : r.den) + '</small></span></button>';
+  }).join("");
+}
+
+function renderRec() {
+  const zh = LANG === "zh";
+  document.getElementById("budgetV").textContent = usd(BUDGET) + u("perMo");
+  document.getElementById("budgetTwd").textContent = t("approx") + " " + twd(BUDGET);
+  const { best, alt } = recommend(ROLE, BUDGET, BILLING);
+  const el = document.getElementById("recOut");
+  if (!best || !best.items.length) { el.innerHTML = '<p class="muted">' + (zh ? "這個預算內沒有合適的付費組合。" : "No paid stack fits this budget.") + '</p>'; return; }
+  const items = best.items;
+  const pct = Math.min(100, best.total / BUDGET * 100);
+  let h = '<div class="rec-head"><div><div class="lbl" style="margin:0">' + esc(u("recFor")) + ' · ' + esc(zh ? ROLES[ROLE].zh : ROLES[ROLE].en) + '</div><div class="total">' + usd(best.total) + '<small>' + esc(u("perMo")) + ' · ' + esc(t("approx")) + ' ' + twd(best.total) + '</small></div></div>' +
+    '<div class="tags"><span class="tag em">' + esc(t(BILLING)) + '</span><span class="tag">' + Math.round(pct) + '% ' + esc(u("ofBudget")) + '</span><span class="tag">' + esc(u("left")) + ' ' + usd(BUDGET - best.total) + '</span></div></div>';
+  h += '<div class="meter"><i style="width:' + pct + '%"></i></div>';
+  h += '<ul class="stack">' + items.map(x => {
+    const tool = toolById(x.tool);
+    const aff = tool.affiliate && tool.affiliate.verified;
+    const pr = priceOf(x.tool, x.plan, BILLING);
+    const basis = pr.basis === "annual_only" ? ' <span class="tag am">' + esc(t("annualOnly")) + '</span>' : (BILLING === "annual" && pr.basis === "monthly_only" ? ' <span class="tag">' + esc(t("monthlyOnly")) + '</span>' : "");
+    const w = WHY[x.tool + ":" + x.plan];
+    return '<li><div><div class="nm">' + esc(labelTP(x.tool, x.plan)) + basis + '</div><div class="role-tag">' + esc(zh ? SLOT_NAME[x.slot].zh : SLOT_NAME[x.slot].en) + (w ? " · " + esc(zh ? w.zh : w.en) : "") + '</div>' +
+      '<div class="tags"><a class="tag in" href="' + tool.url + '" target="_blank" rel="noopener">' + esc(u("official")) + ' ↗</a>' + (aff ? '<span class="tag am" title="' + esc(zh ? tool.affiliate.terms_zh : tool.affiliate.terms_en) + '">' + esc(u("affSlot")) + '</span>' : '') + '</div></div>' +
+      '<div class="pr">' + usd(x.price) + '</div></li>';
+  }).join("") + '</ul>';
+  const annualTotal = items.reduce((s, x) => s + priceOf(x.tool, x.plan, "annual").v, 0);
+  if (BILLING === "monthly" && annualTotal < best.total - 0.005) h += '<p class="alt">' + esc(u("annualHint")) + ' <b>' + usd(annualTotal) + '</b>' + esc(u("annualHint2")) + '</p>';
+  const ol = outputLines(ROLE, items);
+  h += '<div class="why"><div class="box"><h4>' + esc(u("outputTitle")) + '</h4><ul>' + ol.map(s => '<li>' + esc(s) + '</li>').join("") + '</ul></div>';
+  h += '<div class="box out"><h4>' + esc(u("skipTitle")) + '</h4><ul>' + skipLines(ROLE, items, BUDGET).map(s => '<li>' + esc(s) + '</li>').join("") + '</ul></div></div>';
+  if (alt) {
+    h += '<p class="alt"><b>' + esc(u("altTitle")) + ':</b> ' + alt.items.map(x => esc(labelTP(x.tool, x.plan))).join(" + ") + ' · ' + usd(alt.total) + esc(u("perMo")) + '</p>';
+  }
+  h += '<div class="actions"><button class="btn primary" id="useStack">' + esc(u("useStack")) + ' →</button></div>';
+  el.innerHTML = h;
+  window.__recStack = items;
+}
+
+function renderCapFilters() {
+  const zh = LANG === "zh";
+  document.getElementById("capFilters").innerHTML = '<button class="pill' + (CAPCAT === "all" ? " act" : "") + '" data-capcat="all">' + esc(t("all")) + '</button>' +
+    DATA.categories.map(c => '<button class="pill' + (CAPCAT === c.id ? " act" : "") + '" data-capcat="' + c.id + '">' + esc(zh ? c.zh : c.en) + '</button>').join("");
+}
+function renderTheme() {
+  document.documentElement.setAttribute("data-theme", THEME);
+  document.getElementById("themeIcon").textContent = THEME === "dark" ? "☀" : "☾";
+  document.getElementById("themeTxt").textContent = THEME === "dark" ? u("light") : u("dark");
+}
+
+
+document.addEventListener("click", (e) => {
+  const rb = e.target.closest("[data-role]");
+  if (rb) { ROLE = rb.dataset.role; try { localStorage.setItem("asa-role", ROLE); } catch (x) {} renderRoles(); renderRec(); return; }
+  const cb = e.target.closest("[data-capcat]");
+  if (cb) { CAPCAT = cb.dataset.capcat; renderCaps(); return; }
+  if (e.target.closest("#themeBtn")) { THEME = THEME === "dark" ? "light" : "dark"; try { localStorage.setItem("asa-theme", THEME); } catch (x) {} renderTheme(); return; }
+  if (e.target.closest("#menuBtn")) { const n = document.getElementById("navlinks"); const open = n.classList.toggle("open"); document.getElementById("menuBtn").setAttribute("aria-expanded", open); return; }
+  if (e.target.closest("#navlinks a")) { document.getElementById("navlinks").classList.remove("open"); }
+  if (e.target.closest("#useStack")) {
+    const sel = {}; (window.__recStack || []).forEach(x => { sel[x.tool] = x.plan; });
+    SEL = sel; renderControls(); renderDash(); document.getElementById("audit").scrollIntoView({ behavior: "smooth" }); return;
+  }
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.lang) { LANG = b.dataset.lang; try { localStorage.setItem("asa-lang", LANG); } catch (x) {} renderAll(); }
+  else if (b.dataset.bill) { BILLING = b.dataset.bill; renderAll(); }
+  else if (b.dataset.toggle) { const id = b.dataset.toggle; if (SEL[id] != null) delete SEL[id]; else SEL[id] = toolById(id).plans[0].id; renderControls(); renderDash(); }
+  else if (b.id === "example") { SEL = Object.assign({}, EXAMPLE); renderControls(); renderDash(); }
+  else if (b.id === "clear") { SEL = {}; renderControls(); renderDash(); }
+});
+document.addEventListener("change", (e) => {
+  if (e.target.dataset.plan) { SEL[e.target.dataset.plan] = e.target.value; renderControls(); renderDash(); }
+  if (e.target.id === "catfilter") { CAT = e.target.value; renderTable(); }
+});
+document.addEventListener("input", (e) => {
+  if (e.target.id === "shorts") { SHORTS = +e.target.value; document.getElementById("shortsV").textContent = SHORTS; renderDash(); }
+  if (e.target.id === "voice") { VOICE = +e.target.value; document.getElementById("voiceV").textContent = VOICE; renderDash(); }
+  if (e.target.id === "search") { QUERY = e.target.value; renderTable(); }
+  if (e.target.id === "budget") { BUDGET = +e.target.value; renderRec(); }
+});
+document.getElementById("newsForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const v = document.getElementById("newsEmail").value.trim();
+  const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+  document.getElementById("newsMsg").textContent = ok ? u("newsOk") : u("newsBad");
+});
+SEL = Object.assign({}, EXAMPLE);
+renderAll();
+
+</script>
+</body>
+</html>
