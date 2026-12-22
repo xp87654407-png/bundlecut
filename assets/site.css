@@ -372,3 +372,12 @@ html[data-theme="light"] #prices{--c-bundle:#4f46e5;--c-video:#db2777;--c-audio:
   #prices .tg-name{font-size:13.5px}
   #prices tbody tr.tg-next td.tg-tool{padding-left:20px}
 }
+
+/* v7: five recommender roles */
+@media (min-width:721px){
+  .roles{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .roles .role{grid-column:span 2}
+  .roles .role:nth-child(4){grid-column:2 / span 2}
+  .roles .role:nth-child(5){grid-column:4 / span 2}
+}
+#purposes .pill[aria-pressed="true"]{font-weight:700}
