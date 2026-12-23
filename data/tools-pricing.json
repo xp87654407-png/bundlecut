@@ -128,10 +128,10 @@
       "notes_en": "Max and Ultra are billed monthly.",
       "notes_zh": "Max 與 Ultra 只提供月繳。",
       "affiliate": null,
-      "verified_date": "2026-12-22",
+      "verified_date": "2026-12-23",
       "capability": {
-        "models_en": "Claude Opus / Sonnet / Haiku; Max and Ultra add Fable (up to half the weekly limit)",
-        "models_zh": "Claude Opus／Sonnet／Haiku；Max 與 Ultra 另含 Fable（最多用每週上限一半）",
+        "models_en": "Claude Opus 5.6 / Sonnet 5.6 / Haiku; Max and Ultra add Fable (up to half the weekly limit)",
+        "models_zh": "Claude Opus 5.6／Sonnet 5.6／Haiku；Max 與 Ultra 另含 Fable（最多用每週上限一半）",
         "strengths_en": "Long-form writing and editing, coding with Claude Code, Research, handing off and scheduling tasks, Claude in Chrome and Microsoft 365.",
         "strengths_zh": "長文寫作與修改、Claude Code 寫程式、Research 研究、交付與排程任務、Chrome 與 Microsoft 365 版 Claude。",
         "weaknesses_en": "No native image/video generation focus; usage limits are time-window based (every 5 hours and weekly).",
@@ -141,6 +141,13 @@
         "cp_en": "Strong for writing, document work and coding; Pro annual ($16.67/mo) is one of the cheaper $20-class assistants.",
         "cp_zh": "寫作、文件與程式很強；Pro 年繳折合每月 $16.67，是 20 美元級助理中較便宜的。",
         "basis": "official (no token numbers published)"
+      },
+      "promo": {
+        "en": "Holiday 2× usage until Jan 4",
+        "zh": "節慶用量加倍，至 1/4",
+        "expires": "2027-01-04",
+        "detail_en": "Temporary Anthropic promotion: eligible paid plans get up to 2× usage until Jan 4, 2027 (08:00 Taipei time). Monthly prices unchanged.",
+        "detail_zh": "Anthropic 限時活動：符合資格的付費方案用量最多加倍，至 2027/1/4 08:00（台北時間）。月費不變。"
       }
     },
     {
@@ -225,17 +232,17 @@
           "monthly": null,
           "annual_monthly": 17,
           "annual_total": null,
-          "includes_en": "Pro Search, top models (GPT-6.2 Sol, Claude Sonnet 5.5, Gemini 4 Neon), image and limited video generation, file analysis",
-          "includes_zh": "Pro Search、頂級模型（GPT-6.2 Sol、Claude Sonnet 5.5、Gemini 4 Neon）、生圖與有限的影片生成、檔案分析"
+          "includes_en": "Pro Search, top models (GPT-6.2 Sol, Claude Sonnet 5.6, Gemini 4 Neon), image and limited video generation, file analysis",
+          "includes_zh": "Pro Search、頂級模型（GPT-6.2 Sol、Claude Sonnet 5.6、Gemini 4 Neon）、生圖與有限的影片生成、檔案分析"
         }
       ],
       "notes_en": "Public pricing page shows only '$17/month when billed annually'. Monthly-billing price was not displayed, so totals use $17 as a lower-bound estimate and flag it.",
       "notes_zh": "公開定價頁只顯示「年繳折合每月 $17」，未顯示月繳價；試算以 $17 估算並標註。",
       "affiliate": null,
-      "verified_date": "2026-12-22",
+      "verified_date": "2026-12-23",
       "capability": {
-        "models_en": "Choice of GPT-6.2 Sol, Claude Sonnet 5.5, Gemini 4 Neon and others",
-        "models_zh": "可選 GPT-6.2 Sol、Claude Sonnet 5.5、Gemini 4 Neon 等",
+        "models_en": "Choice of GPT-6.2 Sol, Claude Sonnet 5.6, Gemini 4 Neon and others",
+        "models_zh": "可選 GPT-6.2 Sol、Claude Sonnet 5.6、Gemini 4 Neon 等",
         "strengths_en": "Answers with citations, Pro Search, Research reports, file analysis, Create files and apps, Perplexity Computer, Comet browser agent.",
         "strengths_zh": "附引用來源的回答、Pro Search、Research 報告、檔案分析、Create files and apps、Perplexity Computer、Comet 瀏覽器代理。",
         "weaknesses_en": "Pro limits are described as 'average use' weekly/monthly limits without numbers; monthly-billing price not shown publicly.",
@@ -339,6 +346,17 @@
           "includes_en": "2,250 credits/mo = 187s Gen-4.5; 1 custom voice clone",
           "includes_zh": "每月 2,250 點＝187 秒 Gen-4.5；1 個自訂聲音複製",
           "gen45_seconds": 187
+        },
+        {
+          "id": "max",
+          "name": "Max",
+          "name_zh": "Max",
+          "monthly": 95,
+          "annual_monthly": 76,
+          "annual_total": 912,
+          "includes_en": "9,500 credits/mo = 791s Gen-4.5; credits roll over 1 month, 20 parallel generations, 3 custom voice clones, 500GB storage",
+          "includes_zh": "每月 9,500 點＝791 秒 Gen-4.5；未用點數可保留 1 個月、20 個同時生成、3 個自訂聲音複製、500GB 空間",
+          "gen45_seconds": 791
         }
       ],
       "affiliate": {
@@ -348,7 +366,7 @@
         "url": "https://runway.com/reward",
         "verified": true
       },
-      "verified_date": "2026-12-22",
+      "verified_date": "2026-12-23",
       "capability": {
         "models_en": "Gen-4.5, Aleph 2.0, plus third-party models such as Seedance 2.6, Kling 4.5, Nano Banana",
         "models_zh": "Gen-4.5、Aleph 2.0，以及 Seedance 2.6、Kling 4.5、Nano Banana 等第三方模型",
@@ -356,10 +374,10 @@
         "strengths_zh": "可控度高的影片生成與編輯，同一工作區可用多種模型，另有語音／音樂生成。",
         "weaknesses_en": "Standard credits are small for regular short-video output.",
         "weaknesses_zh": "如果固定產出短影音，Standard 的點數偏少。",
-        "output_en": "Gen-4.5 costs 60 credits per 5 s. Standard 625 credits ≈ 52 s; Pro 2,250 ≈ 187 s. Gen-4 Image 1080p: 8 credits/image (Standard ≈ 78 images).",
-        "output_zh": "Gen-4.5 每 5 秒 60 點。Standard 625 點≈52 秒；Pro 2,250 點≈187 秒。Gen-4 Image 1080p 每張 8 點（Standard 約 78 張）。",
-        "cp_en": "Standard ≈ $0.29 per generated second of Gen-4.5 at $15 (estimate from official credit rates); Pro ≈ $0.19/s.",
-        "cp_zh": "以官方點數換算估算：Standard 每生成 1 秒 Gen-4.5 約 $0.29（月繳 $15）；Pro 約每秒 $0.19。",
+        "output_en": "Gen-4.5 costs 60 credits per 5 s. Standard 625 credits ≈ 52 s; Pro 2,250 ≈ 187 s; Max 9,500 ≈ 791 s. Gen-4 Image 1080p: 8 credits/image (Standard ≈ 78 images).",
+        "output_zh": "Gen-4.5 每 5 秒 60 點。Standard 625 點≈52 秒；Pro 2,250 點≈187 秒；Max 9,500 點≈791 秒。Gen-4 Image 1080p 每張 8 點（Standard 約 78 張）。",
+        "cp_en": "Standard ≈ $0.29 per generated second of Gen-4.5 at $15 (estimate from official credit rates); Pro ≈ $0.19/s; Max ≈ $0.12/s.",
+        "cp_zh": "以官方點數換算估算：Standard 每生成 1 秒 Gen-4.5 約 $0.29（月繳 $15）；Pro 約每秒 $0.19；Max 約每秒 $0.12。",
         "basis": "official rates + estimate"
       }
     },
@@ -649,12 +667,12 @@
         "url": "https://www.descript.com/affiliate",
         "verified": true
       },
-      "verified_date": "2026-12-22",
+      "verified_date": "2026-12-23",
       "capability": {
         "models_en": "Underlord AI co-editor, Studio Sound, AI speech and voice clones",
         "models_zh": "Underlord AI 共同剪輯、Studio Sound、AI 語音與聲音複製",
-        "strengths_en": "Edit video by editing text, transcription, captions, filler-word removal, clips.",
-        "strengths_zh": "用改文字的方式剪影片、轉錄、字幕、去除口頭禪、切精華片段。",
+        "strengths_en": "Edit video by editing text, transcription, captions, filler-word removal, clips. Edit videos directly inside ChatGPT.",
+        "strengths_zh": "用改文字的方式剪影片、轉錄、字幕、去除口頭禪、切精華片段。可在 ChatGPT 內直接剪片。",
         "weaknesses_en": "AI credits are shared by many AI features; exact credit cost per feature not listed in the summary.",
         "weaknesses_zh": "AI 點數由多種 AI 功能共用；摘要中未列出各功能消耗點數。",
         "output_en": "Hobbyist 10 media hours + 400 AI credits/mo · Creator 30 media hours + 800 AI credits/mo.",
@@ -662,7 +680,9 @@
         "cp_en": "Strong value if you publish talking-head videos regularly: editing, captions and basic voice in one tool.",
         "cp_zh": "如果固定發布口播影片，剪輯、字幕和基本語音一個工具搞定，CP 值高。",
         "basis": "official"
-      }
+      },
+      "notes_en": "Descript can be used directly inside ChatGPT to edit videos (Dec 2026).",
+      "notes_zh": "Descript 可直接在 ChatGPT 內剪輯影片（2026 年 12 月）。"
     },
     {
       "id": "capcut",
