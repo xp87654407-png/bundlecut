@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://bundlecut.com/sitemap.xml
+Sitemap: https://xp87654407-png.github.io/bundlecut/sitemap.xml
