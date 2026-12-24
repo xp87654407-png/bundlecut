@@ -704,17 +704,17 @@
           "includes_zh": "每月 1,200 AI 點數、進階範本與 Pro 功能、1 TB 空間、Seedance 影片生成"
         }
       ],
-      "notes_en": "Official page rendered prices in GBP (Pro £21.99/mo, £199.99/yr) from this computer. USD values are conversions at 1 GBP = 1.2779 USD (open.er-api.com, 2026-12-22) and will differ from US store pricing.",
-      "notes_zh": "官方頁在這台電腦上顯示英鎊價格（Pro 每月 £21.99、每年 £199.99）。美元為換算值（1 英鎊 = 1.2779 美元，open.er-api.com，2026-12-22），可能與美國商店價格不同。",
+      "notes_en": "Official US listed price is Pro $19.99/mo ($179.99/yr, ~$15/mo), while Taiwan sessions render GBP (£21.99/mo, £199.99/yr, converted to $28.10/mo and $255.57/yr at 1 GBP = 1.2779 USD). Actual pricing varies by region and platform.",
+      "notes_zh": "美國官網標價為 Pro 月繳 $19.99、年繳 $179.99（約每月 $15），但從台灣連線官網顯示英鎊價（每月 £21.99、每年 £199.99，依 1 英鎊 = 1.2779 美元換算約 $28.10／月、$255.57／年），實際價格依地區與平台不同。",
       "affiliate": null,
-      "verified_date": "2026-12-22",
+      "verified_date": "2026-12-24",
       "capability": {
         "models_en": "CapCut editing suite with AI features, Seedance 2.5 / 2.0 Mini generation",
         "models_zh": "CapCut 剪輯工具含 AI 功能、Seedance 2.5／2.0 Mini 生成",
         "strengths_en": "Fast short-video editing, templates, captions, built-in AI generation.",
         "strengths_zh": "快速剪短影音、範本、字幕、內建 AI 生成。",
-        "weaknesses_en": "Prices vary by region and platform; this check saw GBP pricing.",
-        "weaknesses_zh": "價格依地區與平台不同；這次查到的是英鎊價格。",
+        "weaknesses_en": "Prices vary by region and platform: official US listing is Pro $19.99/mo ($179.99/yr), while Taiwan sessions see GBP (£21.99/mo, £199.99/yr).",
+        "weaknesses_zh": "價格依地區與平台不同：美國官網標價為 Pro 月繳 $19.99（年繳 $179.99），從台灣連線看到的是英鎊價（每月 £21.99、每年 £199.99）。",
         "output_en": "Pro: 1,200 monthly AI credits; 'generate up to 240 s at 720p or 600 s at 480p with Seedance 2.0 Mini'.",
         "output_zh": "Pro：每月 1,200 AI 點數；官方寫「使用 Seedance 2.0 Mini 最多可生成 240 秒 720p 或 600 秒 480p」。",
         "cp_en": "Good all-in-one editor; overlaps with Descript.",
