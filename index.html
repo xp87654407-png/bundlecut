@@ -28,7 +28,7 @@
 <meta name="twitter:description" content="BundleCut helps you cut overlapping AI subscriptions. Pick your role and monthly budget to get the best-value AI tool stack, audit what you pay for, and compare 18 tools by capability, credits and price. Prices checked 2026-12-22.">
 <link rel="stylesheet" href="assets/site.css">
 <script>
-(function(){try{var t=localStorage.getItem("asa-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var l=localStorage.getItem("asa-lang");if(l==="zh")document.documentElement.lang="zh-Hant";}catch(e){}})();
+(function(){try{var t=localStorage.getItem("asa-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var l=null;try{var q=new URLSearchParams(location.search).get("lang");if(q){q=q.toLowerCase();if(q==="zh"||q==="en")l=q;}}catch(e){}if(!l){try{var sv=localStorage.getItem("asa-lang");if(sv==="zh"||sv==="en")l=sv;}catch(e){}}if(!l){try{var ls=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||navigator.userLanguage||""];for(var i=0;i<ls.length;i++){if(String(ls[i]||"").toLowerCase().indexOf("zh")===0){l="zh";break;}}}catch(e){}}if(l==="zh")document.documentElement.lang="zh-Hant";else if(l==="en")document.documentElement.lang="en";}catch(e){}})();
 </script>
 </head>
 <body>
@@ -604,7 +604,17 @@ function renderAll(){ renderStatic(); updateRangeEnds(); renderControls(); rende
 
 /* ---------- preferences ---------- */
 let THEME = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
-try { const l = localStorage.getItem("asa-lang"); if (l === "zh" || l === "en") LANG = l; } catch (e) {}
+/* initial language: ?lang= param > saved manual choice (asa-lang) > browser languages (any zh* -> zh) > en. Auto-detect is not saved and fires no event. */
+function detectInitialLang(){
+  try { const q = new URLSearchParams(location.search).get("lang"); if (q) { const v = q.toLowerCase(); if (v === "zh" || v === "en") return v; } } catch (e) {}
+  try { const l = localStorage.getItem("asa-lang"); if (l === "zh" || l === "en") return l; } catch (e) {}
+  try {
+    let list = (navigator.languages && navigator.languages.length) ? Array.prototype.slice.call(navigator.languages) : [navigator.language || navigator.userLanguage || ""];
+    if (list.some(x => String(x || "").toLowerCase().indexOf("zh") === 0)) return "zh";
+  } catch (e) {}
+  return "en";
+}
+LANG = detectInitialLang();
 let ROLE = "talking", BUDGET = 40, CAPCAT = "all";
 try { const r = localStorage.getItem("asa-role"); if (r && ROLES[r]) ROLE = r; } catch (e) {}
 
