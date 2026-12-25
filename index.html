@@ -30,6 +30,17 @@
 <script>
 (function(){try{var t=localStorage.getItem("asa-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var l=null;try{var q=new URLSearchParams(location.search).get("lang");if(q){q=q.toLowerCase();if(q==="zh"||q==="en")l=q;}}catch(e){}if(!l){try{var sv=localStorage.getItem("asa-lang");if(sv==="zh"||sv==="en")l=sv;}catch(e){}}if(!l){try{var ls=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||navigator.userLanguage||""];for(var i=0;i<ls.length;i++){if(String(ls[i]||"").toLowerCase().indexOf("zh")===0){l="zh";break;}}}catch(e){}}if(l==="zh")document.documentElement.lang="zh-Hant";else if(l==="en")document.documentElement.lang="en";}catch(e){}})();
 </script>
+<style>
+/* digest entry */
+.digest-entry{padding-top:4px}
+.digest-entry-link{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;padding:14px 18px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink)}
+.digest-entry-link:hover{border-color:var(--indigo-line);text-decoration:none}
+.digest-entry-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
+.digest-entry-copy b{font-size:15px}
+.digest-entry-copy span{color:var(--mut);font-size:13.5px}
+.digest-entry-link .more{flex:none;color:var(--indigo);font-weight:650;font-size:13.5px;white-space:nowrap}
+@media (max-width:560px){.digest-entry-link{flex-direction:column;align-items:flex-start;padding:14px 16px}}
+</style>
 </head>
 <body>
 <header class="topbar">
@@ -120,6 +131,15 @@
   </div>
 </section>
 
+<section class="block digest-entry" id="digestEntry" aria-labelledby="digestEntryTitle">
+  <div class="wrap">
+    <a class="digest-entry-link" href="./digest.html" data-digest-entry="after_tools">
+      <span class="digest-entry-copy"><b id="digestEntryTitle" data-i18n="digestEntryTitle"></b><span data-i18n="digestEntryText"></span></span>
+      <span class="more" data-i18n="digestEntryMore"></span>
+    </a>
+  </div>
+</section>
+
 <section class="block" id="caps">
   <div class="wrap">
     <div class="sec-head">
@@ -192,7 +212,7 @@
 <footer class="site">
   <div class="wrap cols">
     <div data-i18n="footer"></div>
-    <div><a href="#recommend" data-i18n="navRec"></a> · <a href="#audit" data-i18n="navAudit"></a> · <a href="compare/dreamina-vs-kling-vs-runway.html">Dreamina vs Kling vs Runway</a> · <a href="compare/google-ai-pro-vs-chatgpt-plus-vs-grok.html">Google AI Pro vs ChatGPT Plus vs Grok</a> · <a href="compare/make-vs-n8n-vs-ai-agents.html">Make vs n8n vs AI Agents</a></div>
+    <div><a href="#recommend" data-i18n="navRec"></a> · <a href="#audit" data-i18n="navAudit"></a> · <a href="compare/dreamina-vs-kling-vs-runway.html">Dreamina vs Kling vs Runway</a> · <a href="compare/google-ai-pro-vs-chatgpt-plus-vs-grok.html">Google AI Pro vs ChatGPT Plus vs Grok</a> · <a href="compare/make-vs-n8n-vs-ai-agents.html">Make vs n8n vs AI Agents</a> · <a href="./digest.html" data-digest-entry="footer" data-i18n="digestEntryNav"></a></div>
   </div>
 </footer>
 <div class="livebar" id="livebar" hidden aria-live="polite">
@@ -636,7 +656,7 @@ en: {
  light: "Light", dark: "Dark",
  auditKicker: "Overlap audit", capsKicker: "Capability & value", s3sub: "Every plan below was checked on the official pricing page on 2026-12-22. Regular prices, promotions excluded.",
  cmpKicker: "Comparisons", cmpTitle: "Head-to-head comparisons", cmpSub: "Real prices and credit conversions for the decisions people actually search for.",
- cmpTagVideo: "AI video", cmpTagBundle: "AI assistants", cmpTagAuto: "Automation", cmpMore: "Read the comparison →",
+ cmpTagVideo: "AI video", cmpTagBundle: "AI assistants", cmpTagAuto: "Automation", cmpMore: "Read the comparison →", digestEntryTitle: "AI Community Digest", digestEntryText: "Free weekly picks: community consensus, practical workflows, and subscription pitfalls.", digestEntryMore: "Read Issue #01 →", digestEntryNav: "AI Community Digest",
  cmp1: "Credits, and the real cost per generated second where official rates allow it.",
  cmp2: "Main AI assistants from $8 to $30, and what each bundle includes.",
  cmp3: "Workflow automation tools vs open-ended AI agents: which one to use for what.",
@@ -663,7 +683,7 @@ zh: {
  light: "淺色", dark: "深色",
  auditKicker: "套餐重疊瘦身", capsKicker: "模型能力與 CP 值", s3sub: "以下每個方案都在 2026-12-22 依官方定價頁核對，記錄原價，不含促銷。",
  cmpKicker: "對決比較", cmpTitle: "熱門工具對決比較", cmpSub: "針對大家真正會搜尋的選擇題，整理真實價格與點數換算。",
- cmpTagVideo: "AI 影片", cmpTagBundle: "AI 助理", cmpTagAuto: "自動化", cmpMore: "閱讀比較 →",
+ cmpTagVideo: "AI 影片", cmpTagBundle: "AI 助理", cmpTagAuto: "自動化", cmpMore: "閱讀比較 →", digestEntryTitle: "AI 社群實戰日報", digestEntryText: "免費每週精選：社群共識、實戰用法與訂閱避雷。", digestEntryMore: "看第 1 期 →", digestEntryNav: "AI 社群實戰日報",
  cmp1: "比較點數，以及官方點數率能換算時的每秒真實成本。",
  cmp2: "每月 $8～$30 的主力 AI 助理，以及各套餐綁售的功能。",
  cmp3: "自動化工作流工具 vs 開放式 AI Agent：什麼情況該用哪一個。",
@@ -1452,6 +1472,10 @@ document.getElementById("livebarBtn").addEventListener("click", () => {
   setTimeout(updateLiveBar, 700);
 });
 
+document.addEventListener("click", (e) => {
+  const de = e.target.closest("[data-digest-entry]");
+  if (de) trackEvent("click_digest_entry", { placement: de.getAttribute("data-digest-entry"), lang: LANG });
+});
 function trackEvent(name, params) { try { if (typeof window.gtag === "function") { window.gtag("event", name, params || {}); } } catch (x) {} }
 document.addEventListener("click", (e) => {
   const rb = e.target.closest("[data-role]");
