@@ -121,14 +121,14 @@
           "monthly": 200,
           "annual_monthly": null,
           "annual_total": null,
-          "includes_en": "10x Pro weekly usage, Fable, $200/mo API credits",
-          "includes_zh": "Pro 每週用量 10 倍、Fable、每月 $200 API 額度"
+          "includes_en": "10x Pro weekly usage, Fable up to half weekly limit, $200/mo API credits",
+          "includes_zh": "Pro 每週用量 10 倍、Fable（最多用每週上限一半）、每月 $200 API 額度"
         }
       ],
       "notes_en": "Max and Ultra are billed monthly.",
       "notes_zh": "Max 與 Ultra 只提供月繳。",
       "affiliate": null,
-      "verified_date": "2026-12-23",
+      "verified_date": "2026-12-28",
       "capability": {
         "models_en": "Claude Opus 5.6 / Sonnet 5.6 / Haiku; Max and Ultra add Fable (up to half the weekly limit)",
         "models_zh": "Claude Opus 5.6／Sonnet 5.6／Haiku；Max 與 Ultra 另含 Fable（最多用每週上限一半）",
@@ -138,8 +138,8 @@
         "weaknesses_zh": "不以生圖／生影片為主；用量以時間區間計算（每 5 小時與每週）。",
         "output_en": "Pro: more usage than Free every 5 hours and weekly. Max: 5x Pro usage. Ultra: 10x Pro weekly usage. No token counts published.",
         "output_zh": "Pro：每 5 小時與每週用量高於免費版。Max：Pro 的 5 倍。Ultra：每週用量為 Pro 的 10 倍。官方未公布 token 數。",
-        "cp_en": "Strong for writing, document work and coding; Pro annual ($16.67/mo) is one of the cheaper $20-class assistants.",
-        "cp_zh": "寫作、文件與程式很強；Pro 年繳折合每月 $16.67，是 20 美元級助理中較便宜的。",
+        "cp_en": "Strong for writing, document work and coding; Pro annual ($16.67/mo) is one of the cheaper $20-class assistants. Fable is capped at half of weekly usage, even on the $200 Ultra plan. On Pro, Fable runs on extra usage credits. For most people Opus 5.6 is enough, so upgrading to Ultra just for Fable is usually unnecessary.",
+        "cp_zh": "寫作、文件與程式很強；Pro 年繳折合每月 $16.67，是 20 美元級助理中較便宜的。Fable 最多只能用到每週用量的一半，每月 $200 的 Ultra 也一樣。Pro 要用 Fable，得另外買用量額度。多數人用 Opus 5.6 就夠了，不必只為了 Fable 升級到 Ultra。",
         "basis": "official (no token numbers published)"
       },
       "promo": {
@@ -304,7 +304,7 @@
       "notes_en": "grok.com/plans (checked 2026-12-22). Usage is one shared weekly pool across Chat, Imagine, Voice and Build, shown as a percentage; no token numbers are published. X Premium+ includes SuperGrok access and Grok Bot per X Help, but X Premium pricing is localized ('starting at $3/month'), so no single USD price is listed.",
       "notes_zh": "grok.com/plans（2026-12-22 查證）。用量是 Chat、Imagine、Voice、Build 共用的每週額度池，以百分比顯示，官方未公布 token 數字。依 X 說明中心，X Premium+ 含 SuperGrok 與 Grok Bot，但 X Premium 價格依地區而異（「每月 $3 起」），因此不列單一美元價格。",
       "affiliate": null,
-      "verified_date": "2026-12-22",
+      "verified_date": "2026-12-28",
       "capability": {
         "models_en": "Latest Grok models (Grok 4.7 is the current first-party model in Grok Build); Grok Imagine for images and video",
         "models_zh": "最新 Grok 模型（Grok Build 目前的第一方模型為 Grok 4.7）；Grok Imagine 生圖與影片",
@@ -317,6 +317,13 @@
         "cp_en": "Plus at $8 is the cheapest paid assistant here; Premium $30 makes sense if you also want Grok Bot and X features.",
         "cp_zh": "Plus 每月 $8 是這裡最便宜的付費助理；如果也想用 Grok Bot 和 X 功能，Premium $30 才合適。",
         "basis": "official (relative usage only)"
+      },
+      "promo": {
+        "en": "Grok Bot only: weekly limit 2x until Jan 4",
+        "zh": "只限 Grok Bot：每週用量加倍，至 1/4",
+        "expires": "2027-01-04",
+        "detail_en": "Temporary Grok Bot holiday note: Grok Bot weekly usage limits are doubled through Jan 4, 2027. This applies to Grok Bot only. Listed prices are unchanged.",
+        "detail_zh": "Grok Bot 限時提醒：Grok Bot 的每週用量上限加倍，至 2027/1/4。只限 Grok Bot。標價不變。"
       }
     },
     {
@@ -700,19 +707,19 @@
           "listed_currency": "GBP",
           "listed_monthly": 21.99,
           "listed_annual_total": 199.99,
-          "includes_en": "1,200 monthly AI credits, premium templates and Pro features, 1 TB storage, Seedance video generation",
-          "includes_zh": "每月 1,200 AI 點數、進階範本與 Pro 功能、1 TB 空間、Seedance 影片生成"
+          "includes_en": "1,200 monthly AI credits, premium templates and Pro features, 1 TB storage, Seedance video generation, Kling 4.5 Preview",
+          "includes_zh": "每月 1,200 AI 點數、進階範本與 Pro 功能、1 TB 空間、Seedance 影片生成、Kling 4.5 Preview"
         }
       ],
       "notes_en": "Official US listed price is Pro $19.99/mo ($179.99/yr, ~$15/mo), while Taiwan sessions render GBP (£21.99/mo, £199.99/yr, converted to $28.10/mo and $255.57/yr at 1 GBP = 1.2779 USD). Actual pricing varies by region and platform.",
       "notes_zh": "美國官網標價為 Pro 月繳 $19.99、年繳 $179.99（約每月 $15），但從台灣連線官網顯示英鎊價（每月 £21.99、每年 £199.99，依 1 英鎊 = 1.2779 美元換算約 $28.10／月、$255.57／年），實際價格依地區與平台不同。",
       "affiliate": null,
-      "verified_date": "2026-12-24",
+      "verified_date": "2026-12-28",
       "capability": {
-        "models_en": "CapCut editing suite with AI features, Seedance 2.6 / 2.5 / 2.0 Mini generation",
-        "models_zh": "CapCut 剪輯工具含 AI 功能、Seedance 2.6／2.5／2.0 Mini 生成",
-        "strengths_en": "Fast short-video editing, templates, captions, built-in AI generation.",
-        "strengths_zh": "快速剪短影音、範本、字幕、內建 AI 生成。",
+        "models_en": "CapCut editing suite with AI features, Seedance 2.6 / 2.5 / 2.0 Mini generation, Kling 4.5 Preview",
+        "models_zh": "CapCut 剪輯工具含 AI 功能、Seedance 2.6／2.5／2.0 Mini 生成、Kling 4.5 Preview",
+        "strengths_en": "Fast short-video editing, templates, captions, built-in AI generation. Built-in Kling 4.5 Preview + Seedance 2.6.",
+        "strengths_zh": "快速剪短影音、範本、字幕、內建 AI 生成。內建 Kling 4.5 Preview + Seedance 2.6。",
         "weaknesses_en": "Prices vary by region and platform: official US listing is Pro $19.99/mo ($179.99/yr), while Taiwan sessions see GBP (£21.99/mo, £199.99/yr).",
         "weaknesses_zh": "價格依地區與平台不同：美國官網標價為 Pro 月繳 $19.99（年繳 $179.99），從台灣連線看到的是英鎊價（每月 £21.99、每年 £199.99）。",
         "output_en": "Pro: 1,200 monthly AI credits; 'generate up to 240 s at 720p or 600 s at 480p with Seedance 2.0 Mini'.",
@@ -1143,8 +1150,21 @@
       "min_count": 2,
       "title_en": "Two or more dedicated AI video generators",
       "title_zh": "同時訂兩個以上專門的 AI 影片生成工具",
-      "detail_en": "Runway, Kling and Dreamina all generate AI video clips (Dreamina also makes images). Unless you need a specific model from each, keeping one and using its credits fully is usually cheaper. Compare by your own credit quotes, because each tool prices credits differently.",
-      "detail_zh": "Runway、Kling、Dreamina 都能生成 AI 影片片段（Dreamina 也能生圖）。除非你需要各自特定的模型，通常留一個、把點數用好用滿比較省。各家點數計價方式不同，建議用自己任務的點數報價來比較。"
+      "detail_en": "Runway, Kling and Dreamina all generate AI video clips (Dreamina also makes images). Unless you need a specific model from each, keeping one and using its credits fully is usually cheaper. Compare by your own credit quotes, because each tool prices credits differently. If you already pay for CapCut Pro, it includes Kling 4.5 Preview and Seedance 2.6, so a separate Kling subscription may be unnecessary.",
+      "detail_zh": "Runway、Kling、Dreamina 都能生成 AI 影片片段（Dreamina 也能生圖）。除非你需要各自特定的模型，通常留一個、把點數用好用滿比較省。各家點數計價方式不同，建議用自己任務的點數報價來比較。如果你已經訂了 CapCut Pro，裡面已有 Kling 4.5 Preview 和 Seedance 2.6，可能不用另外訂 Kling。"
+    },
+    {
+      "id": "capcut_kling",
+      "type": "bundle_may_cover",
+      "severity": "low",
+      "bundle": "capcut",
+      "covered": [
+        "kling"
+      ],
+      "title_en": "CapCut Pro includes Kling 4.5 Preview and Seedance 2.6",
+      "title_zh": "CapCut Pro 已內含 Kling 4.5 Preview 與 Seedance 2.6",
+      "detail_en": "If you already pay for CapCut Pro, it includes Kling 4.5 Preview and Seedance 2.6, so a separate Kling subscription may be unnecessary. Check your own credit use before cancelling.",
+      "detail_zh": "如果你已經訂了 CapCut Pro，裡面已有 Kling 4.5 Preview 和 Seedance 2.6，可能不用另外訂 Kling。取消前請先看自己的點數用量。"
     },
     {
       "id": "grok_imagine",
