@@ -174,8 +174,8 @@
           "monthly": 19.99,
           "annual_monthly": 16.67,
           "annual_total": 199.99,
-          "includes_en": "Gemini Neon, Gemini in Docs/Sheets/Drive, Google Flow, Gemini Notebook, Deep Research, 5 TB storage, YouTube Premium Lite (select countries)",
-          "includes_zh": "Gemini Neon、Docs/Sheets/Drive 內的 Gemini、Google Flow、Gemini Notebook、Deep Research、5 TB 空間、YouTube Premium Lite（部分國家）",
+          "includes_en": "Gemini Neon, Gemini in Docs/Sheets/Drive, Google Flow, Gemini Notebook, Deep Research, 5 TB storage, YouTube Premium Lite (select countries), expanded rate limits in Google Antigravity",
+          "includes_zh": "Gemini Neon、Docs/Sheets/Drive 內的 Gemini、Google Flow、Gemini Notebook、Deep Research、5 TB 空間、YouTube Premium Lite（部分國家）、Google Antigravity 較高的速率上限",
           "storage": "5 TB"
         },
         {
@@ -204,12 +204,12 @@
       "notes_en": "Storage is 5 TB on AI Pro as of the check date (not 2 TB). Flow credits per comparison table: Plus 1,000 / Pro 10,000 / Ultra 5x 25,000 per month.",
       "notes_zh": "查證日 AI Pro 內含 5 TB 空間（不是 2 TB）。比較表的 Flow 點數：Plus 每月 1,000／Pro 10,000／Ultra 5x 25,000。",
       "affiliate": null,
-      "verified_date": "2026-12-22",
+      "verified_date": "2026-12-29",
       "capability": {
         "models_en": "Gemini Neon (Pro), Gemini Carbon (Ultra), Nano Banana 3 images, Gemini Omni video, Veo 3 in Google Photos",
         "models_zh": "Gemini Neon（Pro）、Gemini Carbon（Ultra）、Nano Banana 3 生圖、Gemini Omni 影片、Google Photos 內的 Veo 3",
-        "strengths_en": "Bundle value: Gemini, Deep Research, Gemini Notebook, Flow video credits, 5 TB storage (Pro), Gemini inside Gmail/Docs, YouTube Premium Lite (select countries).",
-        "strengths_zh": "套餐價值：Gemini、Deep Research、Gemini Notebook、Flow 影片點數、5 TB 空間（Pro）、Gmail／Docs 內的 Gemini、YouTube Premium Lite（部分國家）。",
+        "strengths_en": "Bundle value: Gemini, Deep Research, Gemini Notebook, Flow video credits, 5 TB storage (Pro), Gemini inside Gmail/Docs, YouTube Premium Lite (select countries). Google AI Pro also includes expanded rate limits in Google Antigravity, Google's AI coding tool.",
+        "strengths_zh": "套餐價值：Gemini、Deep Research、Gemini Notebook、Flow 影片點數、5 TB 空間（Pro）、Gmail／Docs 內的 Gemini、YouTube Premium Lite（部分國家）。Google AI Pro 也包含 Google 的 AI 寫程式工具 Antigravity 的較高速率上限。",
         "weaknesses_en": "Several features are limited to select countries; Flow credits are not published as seconds.",
         "weaknesses_zh": "部分功能只在特定國家提供；Flow 點數沒有公布可換算的秒數。",
         "output_en": "Google Flow credits/month: AI Plus 1,000 · AI Pro 10,000 · Ultra 5x 25,000 (comparison table). Seconds per credit not published.",
@@ -471,7 +471,7 @@
       "notes_en": "Regular prices. Page showed first-month (monthly) and yearly promos (34% off), which are not used.",
       "notes_zh": "記錄原價；頁面顯示的首月與年繳促銷（34% off）不採用。",
       "affiliate": null,
-      "verified_date": "2026-12-25",
+      "verified_date": "2026-12-29",
       "capability": {
         "models_en": "Kling 4.5 Preview, Kling 4.0 Dolby Vision, Video 2.6 voice control, Kling Image 4.0",
         "models_zh": "Kling 4.5 Preview、Kling 4.0 Dolby Vision、Video 2.6 語音控制、Kling Image 4.0",
@@ -518,7 +518,7 @@
       "notes_en": "Official US web regular renewal prices (Dreamina FAQ, reviewed Nov 17, 2026). The live plan cards on this computer showed GBP prices with first-period promos, which are not used. Annual renewals: Basic $167.99/yr, Standard $409.99/yr. Higher tiers: Advanced $79 (8,645 credits) / $159 (17,600), Ultra $520 (59,000). A separate '1-month' tab showed Basic $18, Standard $42.",
       "notes_zh": "官方美國網頁版原價續訂價（Dreamina FAQ，2026-11-17 核對）。這台電腦看到的方案卡顯示英鎊價格與首期優惠，不採用。年繳續訂：Basic 每年 $167.99、Standard 每年 $409.99。更高方案：Advanced $79（8,645 點）／$159（17,600 點）、Ultra $520（59,000 點）。另一個「1-month」分頁顯示 Basic $18、Standard $42。",
       "affiliate": null,
-      "verified_date": "2026-12-22",
+      "verified_date": "2026-12-29",
       "capability": {
         "models_en": "Seedance 2.5 / 2.0 video series, Seedream 5.0 / 5.5 images, Nano Banana Pro / Nano Banana 3, GPT Image",
         "models_zh": "Seedance 2.5／2.0 影片系列、Seedream 5.0／5.5 生圖、Nano Banana Pro／Nano Banana 3、GPT Image",
@@ -1165,6 +1165,19 @@
       "title_zh": "CapCut Pro 已內含 Kling 4.5 Preview 與 Seedance 2.6",
       "detail_en": "If you already pay for CapCut Pro, it includes Kling 4.5 Preview and Seedance 2.6, so a separate Kling subscription may be unnecessary. Check your own credit use before cancelling.",
       "detail_zh": "如果你已經訂了 CapCut Pro，裡面已有 Kling 4.5 Preview 和 Seedance 2.6，可能不用另外訂 Kling。取消前請先看自己的點數用量。"
+    },
+    {
+      "id": "capcut_dreamina",
+      "type": "bundle_may_cover",
+      "severity": "low",
+      "bundle": "capcut",
+      "covered": [
+        "dreamina"
+      ],
+      "title_en": "CapCut Pro already includes Seedance 2.6",
+      "title_zh": "CapCut Pro 已內建 Seedance 2.6",
+      "detail_en": "CapCut Pro already includes Seedance 2.6. If you already pay for CapCut Pro and mainly use Seedance, check whether you also need Dreamina's other models and image tools before adding a separate Dreamina plan. This is a reminder only.",
+      "detail_zh": "CapCut Pro 已內建 Seedance 2.6。如果你已經訂了 CapCut Pro，而且主要用 Seedance，另外訂 Dreamina 前，先確認會不會用到 Dreamina 的其他模型或生圖工具。這裡只是提醒。"
     },
     {
       "id": "grok_imagine",
