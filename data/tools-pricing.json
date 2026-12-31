@@ -73,7 +73,7 @@
       "notes_en": "Official FAQ: individual Go/Plus are monthly plans only.",
       "notes_zh": "官方 FAQ：個人版 Go／Plus 只有月繳方案。",
       "affiliate": null,
-      "verified_date": "2026-12-30",
+      "verified_date": "2027-01-01",
       "capability": {
         "models_en": "GPT-6.3 and GPT-6 family; Pro adds the frontier Pro model",
         "models_zh": "GPT-6.3 與 GPT-6 系列；Pro 另有 Pro 旗艦模型",
@@ -86,7 +86,9 @@
         "cp_en": "Good value as a single main assistant if you use research, images and tasks together.",
         "cp_zh": "如果研究、生圖和任務功能都會用到，作為單一主力助理 CP 值不錯。",
         "basis": "official (no token numbers published)"
-      }
+      },
+      "developer_privacy_note_zh": "桌面版的 Git 差異功能先前會上傳本機程式碼，OpenAI 已停用此功能。寫程式建議優先用 CLI；用桌面版前先確認隱私設定，專案資料夾不要放 .env 金鑰",
+      "developer_privacy_note_en": "The desktop app's Git diff feature previously uploaded local code. OpenAI has disabled that feature. For coding, prefer the CLI. If you use the desktop app, check privacy settings and keep .env keys out of project folders."
     },
     {
       "id": "claude",
@@ -128,7 +130,7 @@
       "notes_en": "Max and Ultra are billed monthly.",
       "notes_zh": "Max 與 Ultra 只提供月繳。",
       "affiliate": null,
-      "verified_date": "2026-12-30",
+      "verified_date": "2027-01-01",
       "privacy_note_en": "Anthropic has stopped the desktop device-data test. Update to the latest version.",
       "privacy_note_zh": "Anthropic 已停止桌面版裝置資料測試，請更新到最新版",
       "capability": {
@@ -150,7 +152,9 @@
         "expires": "2027-01-04",
         "detail_en": "Temporary Anthropic promotion: eligible paid plans get up to 2× usage until Jan 4, 2027 (08:00 Taipei time). Monthly prices unchanged.",
         "detail_zh": "Anthropic 限時活動：符合資格的付費方案用量最多加倍，至 2027/1/4 08:00（台北時間）。月費不變。"
-      }
+      },
+      "developer_privacy_note_zh": "寫程式建議優先用 CLI；用桌面版前先確認隱私設定，專案資料夾不要放 .env 金鑰",
+      "developer_privacy_note_en": "For coding, prefer the CLI. If you use the desktop app, check privacy settings and keep .env keys out of project folders."
     },
     {
       "id": "google",
@@ -206,7 +210,7 @@
       "notes_en": "Storage is 5 TB on AI Pro as of the check date (not 2 TB). Flow credits per comparison table: Plus 1,000 / Pro 10,000 / Ultra 5x 25,000 per month.",
       "notes_zh": "查證日 AI Pro 內含 5 TB 空間（不是 2 TB）。比較表的 Flow 點數：Plus 每月 1,000／Pro 10,000／Ultra 5x 25,000。",
       "affiliate": null,
-      "verified_date": "2026-12-29",
+      "verified_date": "2027-01-01",
       "capability": {
         "models_en": "Gemini Neon (Pro), Gemini Carbon (Ultra), Nano Banana 3 images, Gemini Omni video, Veo 3 in Google Photos",
         "models_zh": "Gemini Neon（Pro）、Gemini Carbon（Ultra）、Nano Banana 3 生圖、Gemini Omni 影片、Google Photos 內的 Veo 3",
@@ -219,7 +223,9 @@
         "cp_en": "Best bundle value per dollar if you also use Google storage, Docs and Flow.",
         "cp_zh": "如果雲端空間、Docs 和 Flow 都會用到，每美元的套餐價值最高。",
         "basis": "official"
-      }
+      },
+      "update_note_zh": "1/5 起 Google 新版政策：不要讓人誤解 AI 生成內容的來源，違規可能導致 Google 服務受限。自媒體使用建議標示",
+      "update_note_en": "Starting January 5, Google's updated policy prohibits misrepresenting where AI-generated content came from. Violations may restrict access to Google services. If you publish content, it's a good idea to label AI-generated material."
     },
     {
       "id": "perplexity",
@@ -625,7 +631,7 @@
         "url": "https://elevenlabs.io/affiliates",
         "verified": true
       },
-      "verified_date": "2026-12-22",
+      "verified_date": "2027-01-01",
       "capability": {
         "models_en": "Eleven v4 / v3 text to speech, voice cloning, dubbing, speech to text",
         "models_zh": "Eleven v4／v3 文字轉語音、聲音複製、配音翻譯、語音轉文字",
@@ -638,7 +644,9 @@
         "cp_en": "≈ $0.20 per TTS minute on Starter and ≈ $0.18 on Creator (official 'extra minute' rates shown on the page).",
         "cp_zh": "官方頁顯示的「額外每分鐘」價格：Starter 約每分鐘 $0.20、Creator 約 $0.18。",
         "basis": "official"
-      }
+      },
+      "update_note_zh": "19 個舊預設聲音的使用期限至 2026/12/31，之後改用經授權錄音製作的 Infinity 聲音。這次影響 2026 年 3 月前註冊的帳號，固定使用旁白的創作者請重新試聽新聲音",
+      "update_note_en": "The 19 legacy default voices were available through December 31, 2026. They are being replaced by Infinity voices made from licensed recordings. This affects accounts created before March 2026. If you use a regular narrator, recheck the new voices before your next recording."
     },
     {
       "id": "descript",
