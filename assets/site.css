@@ -497,3 +497,6 @@ body.has-livebar{padding-bottom:72px}
 .chg li{margin:5px 0;line-height:1.6}
 .chg-note{margin-top:6px}
 @media (max-width:560px){.nl-cta{padding:14px}.nl-actions{width:100%}.nl-actions .btn{flex:1 1 auto}.news-actions .btn{flex:1 1 100%}.chg{padding:16px}}
+
+/* 2027-01-01c: let capability card headers wrap on phones (fixes English 390px overflow) */
+@media (max-width:720px){.cap .hd{flex-wrap:wrap}}
