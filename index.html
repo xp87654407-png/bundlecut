@@ -12,20 +12,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BundleCut — AI subscription cutter: best AI tool stack for your budget</title>
-<meta name="description" content="BundleCut helps you cut overlapping AI subscriptions. Pick your role and monthly budget to get the best-value AI tool stack, audit what you pay for, and compare 18 tools by capability, credits and price. Prices checked 2026-12-22.">
+<meta name="description" content="BundleCut helps you cut overlapping AI subscriptions. Pick your role and monthly budget to get the best-value AI tool stack, audit what you pay for, and compare 18 tools by capability, credits and price. Prices checked 2026-12-22. Content updated 2027-01-01.">
 <meta name="color-scheme" content="dark light">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://xp87654407-png.github.io/bundlecut/">
 <meta property="og:site_name" content="BundleCut">
 <meta property="og:title" content="BundleCut — AI subscription cutter: best AI tool stack for your budget">
-<meta property="og:description" content="BundleCut helps you cut overlapping AI subscriptions. Pick your role and monthly budget to get the best-value AI tool stack, audit what you pay for, and compare 18 tools by capability, credits and price. Prices checked 2026-12-22.">
+<meta property="og:description" content="BundleCut helps you cut overlapping AI subscriptions. Pick your role and monthly budget to get the best-value AI tool stack, audit what you pay for, and compare 18 tools by capability, credits and price. Prices checked 2026-12-22. Content updated 2027-01-01.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://xp87654407-png.github.io/bundlecut/">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="zh_TW">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="BundleCut — AI subscription cutter: best AI tool stack for your budget">
-<meta name="twitter:description" content="BundleCut helps you cut overlapping AI subscriptions. Pick your role and monthly budget to get the best-value AI tool stack, audit what you pay for, and compare 18 tools by capability, credits and price. Prices checked 2026-12-22.">
+<meta name="twitter:description" content="BundleCut helps you cut overlapping AI subscriptions. Pick your role and monthly budget to get the best-value AI tool stack, audit what you pay for, and compare 18 tools by capability, credits and price. Prices checked 2026-12-22. Content updated 2027-01-01.">
 <link rel="stylesheet" href="assets/site.css">
 <script>
 (function(){try{var t=localStorage.getItem("asa-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var l=null;try{var q=new URLSearchParams(location.search).get("lang");if(q){q=q.toLowerCase();if(q==="zh"||q==="en")l=q;}}catch(e){}if(!l){try{var sv=localStorage.getItem("asa-lang");if(sv==="zh"||sv==="en")l=sv;}catch(e){}}if(!l){try{var ls=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||navigator.userLanguage||""];for(var i=0;i<ls.length;i++){if(String(ls[i]||"").toLowerCase().indexOf("zh")===0){l="zh";break;}}}catch(e){}}if(l==="zh")document.documentElement.lang="zh-Hant";else if(l==="en")document.documentElement.lang="en";}catch(e){}})();
@@ -112,7 +112,7 @@ html:not([lang^="zh"]) .digest-topbar .dtb-en,html[lang^="zh"] .digest-topbar .d
     <div class="hero-copy">
       <h1><span data-i18n="h1a"></span> <span class="hl nowrap" data-i18n="h1b"></span></h1>
       <p class="lead" data-i18n="lead"></p>
-      <p class="meta-line"><span><b>18</b> <span data-i18n="chipTools"></span></span><span data-i18n="chipChecked"></span><span data-i18n="chipNoLogin"></span><span data-i18n="chipLang"></span></p>
+      <p class="meta-line"><span><b>18</b> <span data-i18n="chipTools"></span></span><span><span data-i18n="chipChecked"></span> · <span class="date-log"><a href="changelog.html" data-i18n="changelogLink"></a></span></span><span data-i18n="chipNoLogin"></span><span data-i18n="chipLang"></span></p>
     </div>
   </div>
 </section>
@@ -236,18 +236,16 @@ html:not([lang^="zh"]) .digest-topbar .dtb-en,html[lang^="zh"] .digest-topbar .d
   <div class="wrap">
     <div class="news">
       <div>
-        <span class="tag am" data-i18n="newsTag"></span>
+        <span class="tag em" data-i18n="newsTag"></span>
         <h2 style="margin-top:10px" data-i18n="newsTitle"></h2>
         <p data-i18n="newsText"></p>
       </div>
       <div>
-        <form id="newsForm" novalidate>
-          <input type="email" id="newsEmail" data-i18n-ph="newsPh" aria-label="Email" autocomplete="email">
-          <button class="btn primary" type="submit" data-i18n="newsBtn"></button>
-        </form>
-        <div class="msg" id="newsMsg"></div>
-        <div class="beehiiv-slot" data-beehiiv-embed="placeholder" data-i18n="newsSlot"></div>
-        <p class="digest-alert-link" style="margin-top:10px;font-size:13.5px"><a href="./digest.html" data-digest-entry="alert_section" data-i18n="digestAlertLink"></a></p>
+        <div class="news-actions">
+          <a class="btn primary" href="https://bundlecut.substack.com/subscribe" target="_blank" rel="noopener noreferrer" data-digest-signup="footer_subscribe" data-i18n="newsBtn"></a>
+          <a class="btn" href="./digest.html" data-digest-entry="alert_section" data-i18n="digestAlertLink"></a>
+        </div>
+        <p class="news-fine" data-i18n="newsFine"></p>
       </div>
     </div>
   </div>
@@ -257,7 +255,7 @@ html:not([lang^="zh"]) .digest-topbar .dtb-en,html[lang^="zh"] .digest-topbar .d
 <footer class="site">
   <div class="wrap cols">
     <div data-i18n="footer"></div>
-    <div><a href="#recommend" data-i18n="navRec"></a> · <a href="#audit" data-i18n="navAudit"></a> · <a href="compare/dreamina-vs-kling-vs-runway.html">Dreamina vs Kling vs Runway</a> · <a href="compare/google-ai-pro-vs-chatgpt-plus-vs-grok.html">Google AI Pro vs ChatGPT Plus vs Grok</a> · <a href="compare/make-vs-n8n-vs-ai-agents.html">Make vs n8n vs AI Agents</a> · <a href="./digest.html" data-digest-entry="footer" data-i18n="digestEntryNav"></a></div>
+    <div><a href="#recommend" data-i18n="navRec"></a> · <a href="#audit" data-i18n="navAudit"></a> · <a href="compare/dreamina-vs-kling-vs-runway.html">Dreamina vs Kling vs Runway</a> · <a href="compare/google-ai-pro-vs-chatgpt-plus-vs-grok.html">Google AI Pro vs ChatGPT Plus vs Grok</a> · <a href="compare/make-vs-n8n-vs-ai-agents.html">Make vs n8n vs AI Agents</a> · <a href="./digest.html" data-digest-entry="footer" data-i18n="digestEntryNav"></a> · <a href="changelog.html" data-i18n="changelogLink"></a></div>
   </div>
 </footer>
 <div class="livebar" id="livebar" hidden aria-live="polite">
@@ -398,7 +396,7 @@ function analyze(sel, billing, shorts, voiceMin){
 const I18N = {
 en: {
  title: "BundleCut", tagline: "See what your AI subscriptions really cost, where bundles overlap, and what a leaner creator stack could look like.",
- proto: "Prototype · prices checked 2026-12-22 on official pricing pages · estimates only",
+ proto: "Prototype · prices checked 2026-12-22 · content updated 2027-01-01 · estimates only",
  langLabel: "Language", billing: "Billing", monthly: "Monthly", annual: "Annual",
  s1: "Your AI subscriptions", s1sub: "Turn on what you pay for, then pick the plan.",
  usage: "Your monthly output", shorts: "Short videos per month", voice: "Voiceover minutes per month",
@@ -424,7 +422,7 @@ en: {
 },
 zh: {
  title: "BundleCut", tagline: "看清楚你的 AI 訂閱實際花多少、哪些套餐功能重疊，以及更精簡的創作者工具組合長什麼樣。",
- proto: "原型 · 價格於 2026-12-22 依官方定價頁核對 · 僅為估算",
+ proto: "原型 · 價格查證 2026-12-22／內容更新 2027-01-01 · 僅為估算",
  langLabel: "語言", billing: "付款週期", monthly: "月繳", annual: "年繳",
  s1: "你的 AI 訂閱清單", s1sub: "打開你有付費的工具，再選擇方案。",
  usage: "你的每月產量", shorts: "每月短影音支數", voice: "每月配音分鐘數",
@@ -587,7 +585,7 @@ function renderDash(){
   setTimeout(() => { if (typeof updateLiveBar === "function") updateLiveBar(); }, 0);
   const r = analyze(SEL, BILLING, SHORTS, VOICE);
   const el = document.getElementById("dash");
-  if (!r.count) { el.innerHTML = '<div class="empty-audit"><p>' + esc(t("emptyAudit")) + '</p><button type="button" class="btn-link" data-example-link>' + esc(t("example")) + '</button></div>'; updateLiveBar(); return; }
+  if (!r.count) { el.innerHTML = '<div class="empty-audit"><p>' + esc(t("emptyAudit")) + '</p><button type="button" class="btn-link" data-example-link>' + esc(t("example")) + '</button></div>' + (SHARE_ACTIVE && Object.keys(SEL).length === 0 && new URLSearchParams(location.search).has('tools') ? shareRowHtml() : ''); updateLiveBar(); return; }
   const stat = (lab, val, sub, cls) => '<div class="stat ' + (cls || "") + '"><div class="lab">' + esc(lab) + '</div><div class="val">' + val + '</div><div class="sub">' + sub + '</div></div>';
   let h = '<div class="stats">' +
     stat(t("now") + " · " + t("perMonth"), moneyHtml(r.monthly), (LANG === "zh" ? "" : t("approx") + " " + twd(r.monthly) + " · ") + r.count + " " + t("subs")) +
@@ -612,6 +610,8 @@ function renderDash(){
   h += '</ul>';
   if (LANG === "zh") h += '<p class="fx-note">' + esc(t("fxNote")) + '</p>';
   if (r.usage.length) h += '<h3>' + esc(t("usageTitle")) + '</h3><ul class="usage">' + r.usage.map(u => '<li>' + esc(USAGE_TEXT[u.kind][LANG](u)) + '</li>').join("") + '</ul>';
+  h += shareRowHtml();
+  h += nlCtaHtml('audit');
   el.innerHTML = h;
 }
 
@@ -633,7 +633,7 @@ function renderTable(){
       const toolCell6 = first6
         ? '<div class="tg-name">' + esc(x.name) + promoBadge(x) + capcutTag(x) + rankTag(x) + '</div><span class="tg-cat">' + esc(cats6[x.category]) + '</span>' + (x.plans.length > 1 ? '<div class="tg-count">' + x.plans.length + (LANG === "zh" ? " 個方案" : " plans") + '</div>' : '')
         : '<span class="tg-cont" aria-hidden="true">↳</span><span class="sr-only">' + esc(x.name) + ' </span>';
-      rows.push('<tr class="tg cat-' + x.category + band6() + (first6 ? ' tg-first' : ' tg-next') + '"><td class="tg-tool">' + toolCell6 + '</td><td>' + esc(p.name) + '</td><td class="num">' + m + listed + '</td><td class="num">' + a + '</td><td>' + esc(LANG === "zh" ? p.includes_zh : p.includes_en) + (x.affiliate && x.affiliate.verified ? '<div class="afftag">' + esc(t("affiliate")) + ": " + esc(LANG === "zh" ? x.affiliate.terms_zh : x.affiliate.terms_en) + '</div>' : '') + '</td><td><a href="' + x.url + '" target="_blank" rel="noopener">' + esc(t("source")) + '</a><div class="muted">' + x.verified_date + '</div></td></tr>');
+      rows.push('<tr class="tg cat-' + x.category + band6() + (first6 ? ' tg-first' : ' tg-next') + '"><td class="tg-tool">' + toolCell6 + '</td><td>' + esc(p.name) + '</td><td class="num">' + m + listed + '</td><td class="num">' + a + '</td><td>' + esc(LANG === "zh" ? p.includes_zh : p.includes_en) + (x.affiliate && x.affiliate.verified ? '<div class="afftag">' + esc(t("affiliate")) + ": " + esc(LANG === "zh" ? x.affiliate.terms_zh : x.affiliate.terms_en) + '</div>' : '') + '</td><td><a href="' + x.url + '" target="_blank" rel="noopener">' + esc(t("source")) + '</a><div class="muted">' + u('verifiedPrefix') + ' ' + x.verified_date + '</div></td></tr>');
       first6 = false;
     });
     if (!first6) g6++;
@@ -660,7 +660,7 @@ function renderCaps(){
       (x.id === "claude" && x.privacy_note_en ? '<div class="claude-note claude-privacy-note small">' + esc(zh ? x.privacy_note_zh : x.privacy_note_en) + '</div>' : '') +
       (x.update_note_en ? '<div class="claude-note claude-privacy-note tool-update-note small">' + esc(zh ? x.update_note_zh : x.update_note_en) + '</div>' : '') +
       (ROLE === "developer" && x.developer_privacy_note_en ? '<div class="claude-note claude-privacy-note developer-privacy-note small">' + esc(zh ? x.developer_privacy_note_zh : x.developer_privacy_note_en) + '</div>' : '') +
-      '<div class="basis">' + esc(t("basis")) + ': ' + esc(c.basis) + ' · <a href="' + x.url + '" target="_blank" rel="noopener">' + esc(t("source")) + '</a> · ' + x.verified_date + '</div></div>';
+      '<div class="basis">' + esc(t("basis")) + ': ' + esc(c.basis) + ' · <a href="' + x.url + '" target="_blank" rel="noopener">' + esc(t("source")) + '</a> · ' + u('verifiedPrefix') + ' ' + x.verified_date + '</div></div>';
   }).join("");
 }
 
@@ -713,10 +713,10 @@ try { const r = localStorage.getItem("asa-role"); if (r && ROLES[r]) ROLE = r; }
 const UI = {
 en: {
  brandSub: "AI subscription cutter",
- eyebrow: "Prices checked on official pages · 2026-12-22",
+ eyebrow: "Prices checked 2026-12-22 · Content updated 2027-01-01",
  h1a: "Build the AI stack you need,", h1b: "without paying twice.",
  lead: "Choose your role and monthly budget to get a best-value AI tool stack in seconds. Already paying for several tools? Audit the overlap and see what you can cut.",
- chipTools: "AI tools compared", chipChecked: "Official prices · checked 2026-12-25", chipNoLogin: "No sign-up", chipLang: "EN / 繁中",
+ chipTools: "AI tools compared", chipChecked: "Prices checked 2026-12-22 · Content updated 2027-01-01", chipNoLogin: "No sign-up", chipLang: "EN / 繁中",
  ctaAudit: "Audit my current subscriptions", ctaCompare: "Head-to-head comparisons",
  navRec: "Recommend", navAudit: "Overlap audit", navCaps: "Capability & value", navAgent: "AI agents", navCompare: "Comparisons", navPrices: "Prices",
  recKicker: "Smart Stack Recommender", recTitle: "Best-value stack for your budget", recSub: "Pick what you do and drag the budget. The stack updates instantly and always stays within budget.",
@@ -726,24 +726,24 @@ en: {
  useStack: "Check this stack in the audit", official: "Official", affSlot: "Affiliate link slot",
  annualHint: "Annual billing would bring this stack to about", annualHint2: "/mo.",
  light: "Light", dark: "Dark",
- auditKicker: "Overlap audit", capsKicker: "Capability & value", s3sub: "Every plan below was checked on the official pricing page on 2026-12-22. Regular prices, promotions excluded.",
+ auditKicker: "Overlap audit", capsKicker: "Capability & value", s3sub: "Prices checked 2026-12-22 on official pricing pages. Content updated 2027-01-01. Regular prices, promotions excluded.",
  cmpKicker: "Comparisons", cmpTitle: "Head-to-head comparisons", cmpSub: "Real prices and credit conversions for the decisions people actually search for.",
- cmpTagVideo: "AI video", cmpTagBundle: "AI assistants", cmpTagAuto: "Automation", cmpMore: "Read the comparison →", digestEntryTitle: "AI Community Digest", digestEntryText: "Free weekly picks: community consensus, practical workflows, and subscription pitfalls.", digestEntryMore: "Read Issue #01 →", digestEntryNav: "AI Community Digest", digestAlertLink: "Read the latest newsletter issue →",
+ cmpTagVideo: "AI video", cmpTagBundle: "AI assistants", cmpTagAuto: "Automation", cmpMore: "Read the comparison →", digestEntryTitle: "AI Community Digest", digestEntryText: "Free weekly picks: community consensus, practical workflows, and subscription pitfalls.", digestEntryMore: "Read Issue #01 →", digestEntryNav: "AI Community Digest", digestAlertLink: "See the newsletter page →",
  cmp1: "Credits, and the real cost per generated second where official rates allow it.",
  cmp2: "Main AI assistants from $8 to $30, and what each bundle includes.",
  cmp3: "Workflow automation tools vs open-ended AI agents: which one to use for what.",
- newsTag: "Coming soon", newsTitle: "Monthly AI Price & Bundle Change Alert",
- newsText: "One short email a month: which AI plans changed price, which bundles added features you already pay for elsewhere, and what you could cancel.",
- newsPh: "you@example.com", newsBtn: "Notify me", newsSlot: "beehiiv embed slot (not connected yet)",
- newsOk: "Thanks! Alerts aren't live yet, so nothing was sent or stored.", newsBad: "Please enter a valid email address.",
+ newsTag: "Free newsletter", newsTitle: "Weekly AI picks, plus a free savings-issue preview",
+ newsText: "The free weekly picks round up the week's important AI price and plan changes. The paid savings issue ($3/mo) works out what overlapping subscriptions cost you. It is not open for payment yet, and the full sample is free to read.",
+ newsBtn: "Subscribe free on Substack →", newsFine: "Opens BundleCut's Substack page in a new tab. Free, and you can unsubscribe anytime.", changelogLink: "Changelog", verifiedPrefix: "Updated",
+
  basisOfficial: "official", basisEst: "includes estimate"
 },
 zh: {
  brandSub: "AI 訂閱瘦身站",
- eyebrow: "價格依官方定價頁核對 · 2026-12-22",
+ eyebrow: "價格查證 2026-12-22／內容更新 2027-01-01",
  h1a: "配出你需要的 AI 工具組合，", h1b: "不再重複付錢。",
  lead: "選好你的角色和每月預算，幾秒內得到 CP 值最高的 AI 工具組合。已經訂了好幾個工具？檢查哪些功能重疊、哪些可以停訂。",
- chipTools: "款 AI 工具比較", chipChecked: "官方價格 · 查證日 2026-12-25", chipNoLogin: "免註冊", chipLang: "EN / 繁中",
+ chipTools: "款 AI 工具比較", chipChecked: "價格查證 2026-12-22／內容更新 2027-01-01", chipNoLogin: "免註冊", chipLang: "EN / 繁中",
  ctaAudit: "檢查我目前的訂閱", ctaCompare: "看工具對決比較",
  navRec: "一鍵配組合", navAudit: "重疊瘦身", navCaps: "能力與 CP 值", navAgent: "AI 代理", navCompare: "對決比較", navPrices: "價格表",
  recKicker: "預算一鍵配組合", recTitle: "這個預算內 CP 值最高的組合", recSub: "選你的用途、拖拉預算，組合會即時更新，而且一定控制在預算內。",
@@ -753,16 +753,16 @@ zh: {
  useStack: "把這套組合放進瘦身檢查", official: "官方", affSlot: "聯盟連結位子",
  annualHint: "如果改年繳，這套組合每月約", annualHint2: "。",
  light: "淺色", dark: "深色",
- auditKicker: "套餐重疊瘦身", capsKicker: "模型能力與 CP 值", s3sub: "以下每個方案都在 2026-12-22 依官方定價頁核對，記錄原價，不含促銷。",
+ auditKicker: "套餐重疊瘦身", capsKicker: "模型能力與 CP 值", s3sub: "價格於 2026-12-22 依官方定價頁查證，內容更新 2027-01-01。記錄原價，不含促銷。",
  cmpKicker: "對決比較", cmpTitle: "熱門工具對決比較", cmpSub: "針對大家真正會搜尋的選擇題，整理真實價格與點數換算。",
- cmpTagVideo: "AI 影片", cmpTagBundle: "AI 助理", cmpTagAuto: "自動化", cmpMore: "閱讀比較 →", digestEntryTitle: "AI 社群實戰日報", digestEntryText: "免費每週精選：社群共識、實戰用法與訂閱避雷。", digestEntryMore: "看第 1 期 →", digestEntryNav: "AI 社群實戰日報", digestAlertLink: "先看最新一期電子報專頁 →",
+ cmpTagVideo: "AI 影片", cmpTagBundle: "AI 助理", cmpTagAuto: "自動化", cmpMore: "閱讀比較 →", digestEntryTitle: "AI 社群實戰日報", digestEntryText: "免費每週精選：社群共識、實戰用法與訂閱避雷。", digestEntryMore: "看第 1 期 →", digestEntryNav: "AI 社群實戰日報", digestAlertLink: "看電子報專頁 →",
  cmp1: "比較點數，以及官方點數率能換算時的每秒真實成本。",
  cmp2: "每月 $8～$30 的主力 AI 助理，以及各套餐綁售的功能。",
  cmp3: "自動化工作流工具 vs 開放式 AI Agent：什麼情況該用哪一個。",
- newsTag: "即將推出", newsTitle: "每月 AI 漲降價與套餐異動警報",
- newsText: "每月一封簡短電子報：哪些 AI 方案漲價或降價、哪些套餐新增了你已經在別處付費的功能，以及你可以停訂什麼。",
- newsPh: "you@example.com", newsBtn: "通知我", newsSlot: "beehiiv 嵌入位子（尚未串接）",
- newsOk: "謝謝！警報功能尚未上線，所以沒有送出或儲存任何資料。", newsBad: "請輸入有效的 Email。",
+ newsTag: "免費電子報", newsTitle: "每週 AI 精選，省錢特刊可先免費試閱",
+ newsText: "免費每週精選整理當週重要的 AI 漲降價與方案變動。付費省錢特刊每月 NT$99（$3），會幫你算出重複訂閱花了多少，目前還沒開放付費，完整樣張可以先免費看。",
+ newsBtn: "免費訂閱（前往 Substack）→", newsFine: "會在新分頁開啟 BundleCut 的 Substack 訂閱頁。完全免費，隨時可退訂。", changelogLink: "更新紀錄", verifiedPrefix: "資料更新",
+
  basisOfficial: "官方資料", basisEst: "含估算"
 }};
 const u = (k) => UI[LANG][k];
@@ -1175,6 +1175,7 @@ function stackRow(x, zh) {
 function renderRec() {
   renderPrefs(); renderKeep();
   const zh = LANG === "zh";
+  document.getElementById("budget").value = BUDGET;
   document.getElementById("budgetV").textContent = LANG === "zh" ? "約 " + twd(BUDGET) + u("perMo") : usd(BUDGET) + u("perMo");
   document.getElementById("budgetTwd").textContent = LANG === "zh" ? "(" + usd(BUDGET) + ")" : t("approx") + " " + twd(BUDGET);
   const R = recommendV5(ROLE, BUDGET, BILLING, PREF, KEEP);
@@ -1188,6 +1189,7 @@ function renderRec() {
     const fs = a.findings.filter(f => f.severity !== "info");
     h += '<div class="why"><div class="box out"><h4>' + esc(v("keptOverlap")) + '</h4>' + (fs.length ? '<ul>' + fs.map(f => '<li>' + esc(RULE_TEXT[f.rule][LANG](Object.assign({ shorts: SHORTS }, f), L)) + '</li>').join("") + '</ul>' : '<p class="small">' + esc(v("keptNoOverlap")) + '</p>') + '</div></div>';
     h += '<div class="actions"><button class="btn primary" id="useStack">' + esc(u("useStack")) + ' →</button></div>';
+    h += nlCtaHtml('rec');
     el.innerHTML = h;
     window.__recStack = R.kept;
     return;
@@ -1236,6 +1238,7 @@ function renderRec() {
     if (R.alt) h += '<p class="alt"><b>' + esc(u("altTitle")) + ':</b> ' + R.alt.items.map(x => esc(labelTP(x.tool, x.plan))).join(" + ") + ' · ' + M(R.alt.total) + esc(u("perMo")) + '</p>';
   }
   h += '<div class="actions"><button class="btn primary" id="useStack">' + esc(u("useStack")) + ' →</button></div>';
+  h += nlCtaHtml('rec');
   el.innerHTML = h;
   window.__recStack = items;
 }
@@ -1465,7 +1468,7 @@ function setTab(name, opts){
     const ws = document.getElementById("workspace");
     requestAnimationFrame(() => ws.scrollIntoView({ behavior: opts.instant ? "auto" : "smooth", block: "start" }));
   }
-  if (opts.hash) { try { history.replaceState(null, "", "#" + ACTIVE_TAB); } catch (x) {} }
+  if (opts.hash) { try { history.replaceState(null, "", location.pathname + location.search + "#" + ACTIVE_TAB); } catch (x) {} }
   if (typeof updateLiveBar === "function") setTimeout(updateLiveBar, 0);
 }
 function tabFromHash(){
@@ -1597,13 +1600,138 @@ document.addEventListener("input", (e) => {
   if (e.target.id === "search") { QUERY = e.target.value; renderTable(); }
   if (e.target.id === "budget") { BUDGET = +e.target.value; renderRec(); }
 });
-document.getElementById("newsForm").addEventListener("submit", (e) => {
-  e.preventDefault();
-  const v = document.getElementById("newsEmail").value.trim();
-  const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
-  document.getElementById("newsMsg").textContent = ok ? u("newsOk") : u("newsBad");
+
+/* ================= 2027-01-01b: newsletter CTAs under results, shareable result URL ================= */
+const NL_SUBSTACK = "https://bundlecut.substack.com/subscribe";
+function nlDigestHref(){ return "./digest.html?lang=" + LANG; }
+function nlCtaHtml(kind){
+  const zh = LANG === "zh";
+  let title, text;
+  if (kind === "rec") {
+    title = zh ? "方案之後還會再變" : "Plans keep changing after you pick a stack";
+    text = zh ? "免費每週精選會整理當週重要的 AI 漲降價與方案變動。之後想調整組合時，可以先看電子報再決定。"
+              : "The free weekly picks round up the week's important AI price and plan changes, handy when you revisit this stack later.";
+  } else {
+    const r = analyze(SEL, BILLING, SHORTS, VOICE);
+    if (r.saving > 0) {
+      title = zh ? "這次健檢找到每月可省 " + twd(r.saving) + "（" + usd(r.saving) + "）" : "This audit found about " + usd(r.saving) + " a month you could save";
+      text = zh ? "省錢特刊會把重複訂閱拆成哪個留、哪個退，樣張目前可免費看。免費每週精選則整理當週重要的 AI 漲降價與方案變動。"
+                : "The savings issue breaks down which overlapping subscription to keep and which to cancel, and the sample is free to read. The free weekly picks cover the week's important AI price and plan changes.";
+    } else {
+      title = zh ? "想每週知道這些工具有沒有改價格或方案？" : "Want to know when these tools change prices or plans?";
+      text = zh ? "免費每週精選會整理當週重要的 AI 漲降價與方案變動，也會寫每則變動影響哪些人。"
+                : "The free weekly picks round up the week's important AI price and plan changes, and say who each change affects.";
+    }
+  }
+  const place = kind === "rec" ? "after_recommend" : "after_audit";
+  return '<aside class="nl-cta nl-inline" aria-label="' + esc(zh ? "電子報" : "Newsletter") + '">' +
+    '<div class="nl-copy"><span class="tag em">' + esc(zh ? "免費電子報" : "Free newsletter") + '</span><h3>' + esc(title) + '</h3><p>' + esc(text) + '</p></div>' +
+    '<div class="nl-actions"><a class="btn primary" href="' + nlDigestHref() + '" data-digest-entry="' + place + '">' + esc(zh ? "看電子報專頁 →" : "See the newsletter page →") + '</a>' +
+    '<a class="btn" href="' + NL_SUBSTACK + '" target="_blank" rel="noopener noreferrer" data-digest-signup="' + place + '">' + esc(zh ? "免費訂閱 Substack" : "Subscribe free on Substack") + '</a></div></aside>';
+}
+function shareRowHtml(){
+  const zh = LANG === "zh";
+  return '<div class="share-row"><button type="button" class="btn" id="copyShareLink">' + esc(zh ? "複製結果網址" : "Copy link") + '</button><span class="share-msg" id="shareMsg" role="status" aria-live="polite"></span></div>';
+}
+
+const SHARE_KEYS = ["tab", "role", "budget", "pref", "keep", "tools", "purposes", "bill", "shorts", "voice"];
+let SHARE_ACTIVE = false;
+function shareParamsNow(){
+  const p = new URLSearchParams(location.search);
+  const langParam = p.get("lang");
+  SHARE_KEYS.forEach(k => p.delete(k));
+  if (langParam != null) p.set("lang", langParam);
+  p.set("tab", ACTIVE_TAB);
+  p.set("role", ROLE);
+  p.set("budget", String(BUDGET));
+  if (PREF !== "auto") p.set("pref", PREF);
+  const keep = Object.keys(KEEP);
+  if (keep.length) p.set("keep", keep.map(id => id + ":" + KEEP[id]).join(","));
+  const ids = Object.keys(SEL);
+  if (ids.length) p.set("tools", ids.map(id => id + ":" + SEL[id]).join(","));
+  if (PURPOSES_SEL.length) p.set("purposes", PURPOSES_SEL.join(","));
+  if (BILLING !== "monthly") p.set("bill", BILLING);
+  if (SHORTS !== 12) p.set("shorts", String(SHORTS));
+  if (VOICE !== 20) p.set("voice", String(VOICE));
+  return p;
+}
+function shareUrlNow(forCopy){
+  const p = shareParamsNow();
+  if (forCopy) p.set("lang", LANG);
+  const qs = p.toString();
+  return location.origin + location.pathname + (qs ? "?" + qs : "") + "#" + ACTIVE_TAB;
+}
+function syncShareUrl(){
+  if (!SHARE_ACTIVE) return;
+  try { history.replaceState(null, "", location.pathname + "?" + shareParamsNow().toString() + location.hash); } catch (x) {}
+}
+function parseToolPlans(str){
+  const out = {};
+  String(str || "").split(",").forEach(part => {
+    if (!part) return;
+    const bits = part.split(":");
+    const id = bits[0];
+    const tool = DATA.tools.find(x => x.id === id);
+    if (!tool) return;
+    const pid = bits[1] && tool.plans.some(pp => pp.id === bits[1]) ? bits[1] : tool.plans[0].id;
+    out[id] = pid;
+  });
+  return out;
+}
+function restoreShareState(){
+  let p;
+  try { p = new URLSearchParams(location.search); } catch (e) { return; }
+  if (!SHARE_KEYS.some(k => p.has(k))) return;
+  SHARE_ACTIVE = true;
+  const role = p.get("role"); if (role && ROLES[role]) ROLE = role;
+  const budget = parseInt(p.get("budget"), 10); if (!isNaN(budget)) BUDGET = Math.min(120, Math.max(10, budget));
+  const pref = p.get("pref"); if (pref && PREFS.some(x => x.id === pref)) PREF = pref;
+  if (p.has("keep")) KEEP = parseToolPlans(p.get("keep"));
+  if (p.has("tools")) SEL = parseToolPlans(p.get("tools"));
+  if (p.has("purposes") || p.has("tools")) {
+    const valid = PURPOSES.map(x => x.id).filter(id => id !== "general");
+    PURPOSES_SEL = String(p.get("purposes") || "").split(",").filter((id, i, arr) => valid.includes(id) && arr.indexOf(id) === i);
+  }
+  const bill = p.get("bill"); if (bill === "annual" || bill === "monthly") BILLING = bill;
+  const sh = parseInt(p.get("shorts"), 10); if (!isNaN(sh)) SHORTS = Math.min(60, Math.max(0, sh));
+  const vo = parseInt(p.get("voice"), 10); if (!isNaN(vo)) VOICE = Math.min(240, Math.max(0, Math.round(vo / 5) * 5));
+  const tab = p.get("tab");
+  if (tab === "audit" || tab === "recommend") { try { history.replaceState(null, "", location.pathname + location.search + "#" + tab); } catch (x) {} }
+  else if (p.has("tools") && !location.hash) { try { history.replaceState(null, "", location.pathname + location.search + "#audit"); } catch (x) {} }
+}
+function fallbackCopy(text){
+  const ta = document.createElement("textarea");
+  ta.value = text; ta.setAttribute("readonly", "");
+  ta.style.position = "fixed"; ta.style.top = "0"; ta.style.left = "0"; ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch (x) { ok = false; }
+  document.body.removeChild(ta);
+  return ok;
+}
+function copyShareLink(){
+  SHARE_ACTIVE = true;
+  const url = shareUrlNow(true);
+  syncShareUrl();
+  const msg = document.getElementById("shareMsg");
+  const done = (ok) => { if (msg) msg.textContent = ok ? (LANG === "zh" ? "已複製網址" : "Link copied") : (LANG === "zh" ? "無法自動複製，請直接複製網址列的網址" : "Couldn't copy automatically. Copy the address from the address bar."); };
+  if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+    navigator.clipboard.writeText(url).then(() => done(true), () => done(fallbackCopy(url)));
+  } else done(fallbackCopy(url));
+  trackEvent("share_result_copy", { tab: ACTIVE_TAB, lang: LANG });
+}
+document.addEventListener("click", (e) => {
+  const ds = e.target.closest("[data-digest-signup]");
+  if (ds) trackEvent("click_digest_signup", { link_url: ds.href, lang: LANG, link_position: ds.getAttribute("data-digest-signup") });
+  if (e.target.closest("#copyShareLink")) { copyShareLink(); return; }
+  if (e.target.closest("[data-role],[data-purpose],[data-pref],[data-keep],#keepAllBtn,#syncAudit,#clearKeep,[data-toggle],[data-bill],#example,[data-example-link],#clear,#useStack,.tabbtn")) { SHARE_ACTIVE = true; setTimeout(syncShareUrl, 0); }
 });
-SEL = {};
+document.addEventListener("change", (e) => { if (e.target.dataset.plan || e.target.dataset.keepplan) { SHARE_ACTIVE = true; setTimeout(syncShareUrl, 0); } });
+document.addEventListener("input", (e) => { if (["shorts", "voice", "budget"].includes(e.target.id)) { SHARE_ACTIVE = true; setTimeout(syncShareUrl, 0); } });
+
+restoreShareState();
+expandIfHiddenSelected();
 renderAll();
 updateLiveBar();
 setTab("recommend");
