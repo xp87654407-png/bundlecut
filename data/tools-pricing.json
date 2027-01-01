@@ -312,7 +312,7 @@
       "notes_en": "grok.com/plans (checked 2026-12-22). Usage is one shared weekly pool across Chat, Imagine, Voice and Build, shown as a percentage; no token numbers are published. X Premium+ includes SuperGrok access and Grok Bot per X Help, but X Premium pricing is localized ('starting at $3/month'), so no single USD price is listed.",
       "notes_zh": "grok.com/plans（2026-12-22 查證）。用量是 Chat、Imagine、Voice、Build 共用的每週額度池，以百分比顯示，官方未公布 token 數字。依 X 說明中心，X Premium+ 含 SuperGrok 與 Grok Bot，但 X Premium 價格依地區而異（「每月 $3 起」），因此不列單一美元價格。",
       "affiliate": null,
-      "verified_date": "2026-12-28",
+      "verified_date": "2027-01-02",
       "capability": {
         "models_en": "Latest Grok models (Grok 4.7 is the current first-party model in Grok Build); Grok Imagine for images and video",
         "models_zh": "最新 Grok 模型（Grok Build 目前的第一方模型為 Grok 4.7）；Grok Imagine 生圖與影片",
@@ -332,7 +332,9 @@
         "expires": "2027-01-04",
         "detail_en": "Temporary Grok Bot holiday note: Grok Bot weekly usage limits are doubled through Jan 4, 2027. This applies to Grok Bot only. Listed prices are unchanged.",
         "detail_zh": "Grok Bot 限時提醒：Grok Bot 的每週用量上限加倍，至 2027/1/4。只限 Grok Bot。標價不變。"
-      }
+      },
+      "update_note_zh": "Grok 5 於 2026/12/31 開放封閉 beta，需另外申請。僅限 beta 期間，Grok 5 API 價格暫時五折。訂閱方案的價格不變。",
+      "update_note_en": "Grok 5 entered closed beta on Dec 31, 2026 (access by application). Grok 5 API pricing is temporarily 50% off only during the beta. Subscription prices are unchanged."
     },
     {
       "id": "runway",
